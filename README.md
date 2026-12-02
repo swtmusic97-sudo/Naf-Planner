@@ -14,6 +14,9 @@ En **Campañas** o **Resultados** → **Importar informe de Meta**: sube el CSV 
 calcula CTR, CPM, CPC, coste por compra o lead, ROAS, frecuencia, hook rate y hold rate. Volver a importar el mismo periodo
 actualiza los números en vez de duplicarlos. Moneda por defecto: USD.
 
+Para comparar meses, exporta con **Desglose → Por tiempo → Mes** (o un archivo por mes). En Resultados puedes filtrar
+por campaña y mes, y ver la tabla "Comparar" mes a mes o por campaña.
+
 Cada anuncio se enlaza a su **pieza** de Contenido (solo, si el anuncio en Meta se llama igual que la pieza). Las piezas en
 pauta pasan a "Publicada". Como cada pieza viene de un **guion** con su ángulo, persona y dolor, Resultados muestra
 "¿Qué está funcionando?" por ángulo, persona, dolor, tipo o guion.
