@@ -23,6 +23,22 @@ Formato:
 - Relaciones: `BrandId`, `Campaign`, `Sprint`, `Signal`, `Story`… guardan el `id` del registro relacionado.
 - Fechas: `YYYY-MM-DD`.
 
+## Marcas (clientes)
+
+`DB.brands` guarda un registro por cliente. Campos (todos texto; vacío si no se sabe, nunca inventar):
+
+- Básicos: `id` (`brands_` + base36), `Name`, `Color` (Azul, Verde, Ámbar, Rojo, Morado, Verde azulado, Rosa, Gris), `Notes`.
+- Audiencia: `WhoHelp` (a quién ayuda), `AudienceMoment` (en qué momento están), `WantChange` (qué intentan cambiar),
+  `ProblemWords` (palabras que usan para su problema), `AlreadyTried` (qué ya intentaron).
+- Punto de vista: `Believe`, `NotBelieve`, `UsefulTension`, `CanProve` (qué puede probar), `MustNotClaim` (qué NO debe afirmar).
+- Oferta: `Offer`, `Promise`, `MainCTA`, `SuccessSignal`.
+- Voz: `SoundsLike`, `AvoidSounding`, `WordsWeUse`, `WordsWeAvoid`.
+- Producción: `P_Logo`, `P_Colors` (HEX), `P_Fonts`, `P_Style`, `P_Refs`, `P_DontLook`, `P_Address`, `P_Contact`,
+  `P_ShootRules`, `P_Platforms`, `P_MusicVoice`, `P_Approval` (quién aprueba y cómo), `P_History` (proyectos y aprendizajes).
+
+Si una marca ya existe (mismo nombre), completa sus campos vacíos en vez de duplicarla.
+Otros registros (ideas, campañas, contenido, resultados) apuntan a la marca con `BrandId`.
+
 ## Al editar datos
 
 1. Trabaja sobre `origin/datos` recién descargado (el usuario puede haber guardado hace un momento).
