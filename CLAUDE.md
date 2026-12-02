@@ -16,7 +16,7 @@ Cuando el usuario pide guiones o creatividades, Claude los escribe siguiendo `me
 - **Rellena siempre `Angle`, `Persona` y `Pain`**: con eso la app calcula qué ángulo, persona y dolor funcionan en Meta.
   Reutiliza los textos de `Persona` y `Pain` que ya existan para ese cliente (mismas palabras) para que se agrupen.
 - Una variante = un registro aparte (p. ej. "Miedo a quedar artificial · v2").
-- Usa el perfil de la marca (`DB.brands`) y solo los `assets` con `RightsStatus` Autorizado o Propio como prueba.
+- Usa el perfil de la marca (`DB.brands`): como prueba, solo lo que diga `CanProve`; respeta `MustNotClaim`.
 
 La cadena es: idea (`signals`) → guion (`scripts`) → pieza (`stories`, con `ScriptId`) → anuncio medido (`results`, con `Story`).
 Las piezas solo se crean cuando el usuario lo pide (normalmente las crea él con "→ Crear pieza" cuando el guion se va a producir).
@@ -42,7 +42,8 @@ Formato:
   Lista, Programada, Publicada, Archivada. Las piezas tienen además `ScriptId`, `Owner` (responsable) y `DueDate` (fecha límite).
 - `campaigns` tiene `Budget` (presupuesto de pauta en USD), `StartDate`, `EndDate`.
 - `meetings` (reuniones): `Title`, `BrandId`, `Date`, `Agreements`, `NextSteps`, `Notes`, `Attendees`, `Campaign`, `DocUrl`.
-- `sprints` ya no se usa en la app (se conserva en el JSON; no lo borres ni lo llenes).
+- `sprints` y `assets` ya no se usan en la app (se conservan en el JSON; no los borres ni los llenes).
+  Tampoco se usan `signals.Strength` ni `results.RepurposeQueue`.
 - Relaciones: `BrandId`, `Campaign`, `Sprint`, `Signal`, `Story`… guardan el `id` del registro relacionado.
 - Fechas: `YYYY-MM-DD`.
 
