@@ -1,6 +1,12 @@
 # Naf-Planner — notas para Claude
 
-La app es `index.html` (HTML + JS sin build). Se publica desde esta rama de código.
+La app es `index.html` (HTML + JS sin build). Se publica en Netlify desde esta rama de código.
+Es un planificador (clientes, ideas, campañas, contenido, resultados de Meta Ads); no tiene IA dentro.
+Cuando el usuario pide guiones o creatividades, Claude los escribe siguiendo `metodos/` y los guarda en los datos:
+- Guiones UGC: método `metodos/guionista-avatarhype.md`. Se guardan como `stories` (campo `Script` con el guion completo,
+  `Hook`, `CTA`, `Stage` "Redacción", `BrandId`, y `Signal`/`Campaign` si aplica).
+- Creatividades en imagen: método `metodos/imagenes-ads-visual-architect.md`. Los prompts van en `stories.ImagePrompts`.
+- Usa el perfil de la marca (`DB.brands`) y solo los `assets` con `RightsStatus` Autorizado o Propio como prueba.
 
 ## Datos del usuario
 

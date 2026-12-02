@@ -1,6 +1,6 @@
 # Naf-Planner
 
-Planificador de contenido como página web en un solo archivo (`index.html`): marcas, ideas, campañas, sprints, contenido, calendario, assets y resultados, más el **Guionista** (guiones UGC) y **Imágenes** (prompts visuales) con IA.
+Planificador de contenido como página web en un solo archivo (`index.html`): marcas, ideas, campañas, sprints, contenido, calendario, assets y resultados, resultados y métricas de Meta Ads. Es el lugar donde se planifica; los guiones e ideas los escribe Claude y los guarda aquí.
 
 ## Cómo usarlo
 
@@ -29,7 +29,7 @@ actualiza los números en vez de duplicarlos. Moneda por defecto: USD.
 Las imágenes adjuntas en la pestaña Imágenes no se suben a GitHub (solo el texto de las conversaciones).
 También puedes hacer copias manuales con **Exportar / Importar datos (JSON)**.
 
-## IA (Guionista e Imágenes)
+## Métodos de escritura
 
-Menú lateral → **⚙ Ajustes de IA (API key)** → pega una API key de <https://console.anthropic.com/settings/keys> y elige el modelo.
-La key se queda solo en ese navegador y se envía únicamente a `api.anthropic.com`.
+Los métodos que usa Claude para escribir guiones y creatividades están en `metodos/`
+(AvatarHype para guiones UGC, Ads Visual Architect para imágenes). No se publican en la web.
