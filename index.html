@@ -345,7 +345,7 @@ table.perf tr.best td, .report tr.best td{background:rgba(46,125,50,.08);}
       <input type="file" id="importFile" accept=".json" style="display:none" onchange="importAll(event)">
       <button onclick="openImportPasteModal()">…o pegar JSON aquí</button>
       <button id="syncStatus" onclick="onSyncStatusClick()" style="text-align:left;">☁ Guardar en la nube (desactivado)</button>
-      <div class="mono" style="color:#5a6a5f;font-size:.66rem;margin-top:8px;text-align:center;" title="Compara esto con lo que Claude te diga en el chat para saber si este link ya tiene el código más reciente.">BUILD 2026-12-02.6</div>
+      <div class="mono" style="color:#5a6a5f;font-size:.66rem;margin-top:8px;text-align:center;" title="Compara esto con lo que Claude te diga en el chat para saber si este link ya tiene el código más reciente.">BUILD 2026-12-02.7</div>
     </div>
   </aside>
 
@@ -1048,7 +1048,8 @@ function suggestedActions(){
   if(waiting.length){
     actions.push({text:`${waiting.length} pieza(s) esperando aprobación del cliente.`, label:'Ver contenido', action:"switchView('stories')"});
   }
-  const unlinkedAds = res.filter(r=>isAdResult(r) && !r.Story);
+  const since = new Date(Date.now()-60*864e5).toISOString().slice(0,10);
+  const unlinkedAds = res.filter(r=>isAdResult(r) && !r.Story && (r.MetaTo||r.PublishedOn||'')>=since);
   if(unlinkedAds.length){
     actions.push({text:`${unlinkedAds.length} anuncio(s) importado(s) sin enlazar a su pieza: no cuentan en "qué ángulo gana".`, label:'Enlazar', action:"switchView('results')"});
   }
@@ -1321,7 +1322,7 @@ function compareTable(ads){
   else ads.forEach(r=>{ const k = r.Campaign || ''; (groups[k] = groups[k]||[]).push(r); });
   let rows = Object.entries(groups).map(([k, rs])=>({k, label: cmpKey==='month' ? (k==='(sin fecha)'?k:ymLabel(k)) : (k?titleOf('campaigns',k):'Sin campaña'), n:new Set(rs.map(r=>r.Result)).size, m:metaMetrics(sumMeta(rs))}));
   const useRoas = rows.some(r=>r.m.roas!==null);
-  if(cmpKey==='month') rows.sort((a,b)=>a.k.localeCompare(b.k)); else rows.sort((a,b)=>(b.m.spend||0)-(a.m.spend||0));
+  if(cmpKey==='month') rows.sort((a,b)=>(a.k==='(sin fecha)')-(b.k==='(sin fecha)') || a.k.localeCompare(b.k)); else rows.sort((a,b)=>(b.m.spend||0)-(a.m.spend||0));
   const main = m => useRoas ? m.roas : m.cpa;
   const delta = (cur, prev) => {
     if(cmpKey!=='month' || prev==null || cur==null || !prev) return '';
@@ -1335,8 +1336,9 @@ function compareTable(ads){
     <div class="tabs"><button class="${cmpKey==='month'?'on':''}" onclick="cmpKey='month';renderApp()">Mes a mes</button><button class="${cmpKey==='campaign'?'on':''}" onclick="cmpKey='campaign';renderApp()">Por campaña</button></div>
     <div class="scrollx"><table class="perf"><thead><tr><th>${cmpKey==='month'?'Mes':'Campaña'}</th><th>Anuncios</th><th>Inversión</th><th>Resultados</th><th>${useRoas?'ROAS':'Coste por resultado'}</th><th>CTR</th><th>CPM</th><th>Frecuencia</th></tr></thead><tbody>
       ${rows.map((r,i)=>`<tr><td>${esc(r.label)}</td><td>${r.n}</td><td>${fmtMoney(r.m.spend,r.m.cur)}</td><td>${r.m.conv!==null?fmtNum(r.m.conv):'—'}</td>
-        <td><b>${useRoas?fmtX(r.m.roas):fmtMoney(r.m.cpa,r.m.cur)}</b> ${i?delta(main(r.m), main(rows[i-1].m)):''}</td><td>${fmtPct(r.m.ctr)}</td><td>${fmtMoney(r.m.cpm,r.m.cur)}</td><td>${fmtNum(r.m.freq,2)}</td></tr>`).join('')}
+        <td><b>${useRoas?fmtX(r.m.roas):fmtMoney(r.m.cpa,r.m.cur)}</b> ${i && r.k!=='(sin fecha)' && rows[i-1].k!=='(sin fecha)'?delta(main(r.m), main(rows[i-1].m)):''}</td><td>${fmtPct(r.m.ctr)}</td><td>${fmtMoney(r.m.cpm,r.m.cur)}</td><td>${fmtNum(r.m.freq,2)}</td></tr>`).join('')}
     </tbody></table></div>
+    ${cmpKey==='month'&&groups['(sin fecha)']?`<p class="rnote">${new Set(groups['(sin fecha)'].map(r=>r.Result)).size} anuncio(s) no tienen fecha (Inicio del informe), así que no entran en ningún mes.</p>`:''}
     ${cmpKey==='month'&&spans?`<p class="rnote">${spans} informe(s) abarcan más de un mes y se cuentan en el mes en que empiezan. Para separarlos bien, en Meta exporta con <b>Desglose → Por tiempo → Mes</b>, o un archivo por mes.</p>`:''}
   </div>`;
 }
