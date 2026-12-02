@@ -247,6 +247,7 @@ details.advsec .field:last-child{margin-bottom:0;}
       <input type="file" id="importFile" accept=".json" style="display:none" onchange="importAll(event)">
       <button onclick="openImportPasteModal()">…o pegar JSON aquí</button>
       <button onclick="openAISettings()">⚙ Ajustes de IA (API key)</button>
+      <button id="syncStatus" onclick="onSyncStatusClick()" style="text-align:left;">☁ Guardar en la nube (desactivado)</button>
       <div class="mono" style="color:#5a6a5f;font-size:.66rem;margin-top:8px;text-align:center;" title="Compara esto con lo que Claude te diga en el chat para saber si este link ya tiene el código más reciente.">BUILD 2026-12-02.1</div>
     </div>
   </aside>
@@ -4745,6 +4746,275 @@ function openAISettings(){
 }
 </script>
 <script>
+/* ======================= SINCRONIZACIÓN CON GITHUB =======================
+   Los datos se guardan en el repo privado del usuario (archivo naf-data.json en
+   una rama aparte, "datos"). Así no se pierden, quedan con historial y Claude
+   puede leerlos y editarlos desde Claude Code. */
+const SYNC_DEFAULT = { repo:'swtmusic97-sudo/Naf-Planner', branch:'datos', path:'naf-data.json' };
+const SYNC = { sha:null, rev:0, timer:null, busy:false, conflict:false, status:'off', msg:'', lastOk:null, remoteNewer:false };
+function syncCfg(){ return { token:aiGet('gh_token',''), repo:aiGet('gh_repo',SYNC_DEFAULT.repo), branch:aiGet('gh_branch',SYNC_DEFAULT.branch), path:SYNC_DEFAULT.path }; }
+function syncOn(){ return !!syncCfg().token; }
+function lsGet(k){ try{ return localStorage.getItem('np_sync_'+k); }catch(e){ return null; } }
+function lsSet(k,v){ try{ if(v===null||v===undefined) localStorage.removeItem('np_sync_'+k); else localStorage.setItem('np_sync_'+k, v); }catch(e){} }
+
+function b64encUtf8(str){ const b=new TextEncoder().encode(str); let s=''; for(let i=0;i<b.length;i+=0x8000) s+=String.fromCharCode.apply(null,b.subarray(i,i+0x8000)); return btoa(s); }
+function b64decUtf8(b64){ const s=atob(String(b64).replace(/\s/g,'')); const b=new Uint8Array(s.length); for(let i=0;i<s.length;i++) b[i]=s.charCodeAt(i); return new TextDecoder().decode(b); }
+function encPath(p){ return p.split('/').map(encodeURIComponent).join('/'); }
+
+async function gh(method, url, body){
+  const c = syncCfg();
+  const headers = { 'Authorization':'Bearer '+c.token, 'Accept':'application/vnd.github+json', 'X-GitHub-Api-Version':'2022-11-28' };
+  if(body) headers['Content-Type'] = 'application/json';
+  const r = await fetch('https://api.github.com'+url, { method, headers, body: body?JSON.stringify(body):undefined, cache:'no-store' });
+  let data = null; try{ data = await r.json(); }catch(e){}
+  return { status:r.status, ok:r.ok, data };
+}
+function ghError(r){
+  const m = (r.data && r.data.message) || ('HTTP '+r.status);
+  if(r.status===401) return new Error('El token de GitHub no es válido o caducó. Crea uno nuevo en "Guardar en la nube".');
+  if(r.status===403) return new Error('El token no tiene permiso para escribir en el repo ('+m+').');
+  return new Error('GitHub: '+m);
+}
+
+/* Lee naf-data.json. Devuelve {sha, payload} o null si todavía no existe. */
+async function cloudFetch(){
+  const c = syncCfg();
+  const r = await gh('GET', `/repos/${c.repo}/contents/${encPath(c.path)}?ref=${encodeURIComponent(c.branch)}`);
+  if(r.status===404){
+    const repo = await gh('GET', `/repos/${c.repo}`);
+    if(!repo.ok) throw new Error('No encuentro el repo "'+c.repo+'" con ese token. Revisa el nombre y que el token tenga acceso a ese repo.');
+    return null;
+  }
+  if(!r.ok) throw ghError(r);
+  let content = r.data.content;
+  if(!content || r.data.encoding!=='base64'){
+    const b = await gh('GET', `/repos/${c.repo}/git/blobs/${r.data.sha}`);
+    if(!b.ok) throw ghError(b);
+    content = b.data.content;
+  }
+  return { sha:r.data.sha, payload:JSON.parse(b64decUtf8(content)) };
+}
+
+/* Crea la rama de datos (vacía, sin el código de la app) si no existe. */
+async function ensureDataBranch(){
+  const c = syncCfg();
+  const ref = await gh('GET', `/repos/${c.repo}/git/ref/heads/${encodeURIComponent(c.branch)}`);
+  if(ref.ok) return;
+  const readme = 'Datos de Naf Planner.\n\nEsta rama solo guarda naf-data.json, que la app escribe automáticamente.\nNo la borres: aquí viven tus marcas, ideas, contenido y conversaciones.\n';
+  const tree = await gh('POST', `/repos/${c.repo}/git/trees`, { tree:[{ path:'LEEME.md', mode:'100644', type:'blob', content:readme }] });
+  if(!tree.ok) throw ghError(tree);
+  const commit = await gh('POST', `/repos/${c.repo}/git/commits`, { message:'Crear rama de datos de Naf Planner', tree:tree.data.sha, parents:[] });
+  if(!commit.ok) throw ghError(commit);
+  const mk = await gh('POST', `/repos/${c.repo}/git/refs`, { ref:'refs/heads/'+c.branch, sha:commit.data.sha });
+  if(!mk.ok && mk.status!==422) throw ghError(mk);
+}
+
+function stripImages(chats){
+  return JSON.parse(JSON.stringify(chats||[], (k,v)=> (v && v.type==='image' && v.source && v.source.type==='base64')
+    ? { type:'text', text:'[Imagen de referencia adjunta en su momento — las imágenes no se guardan en la nube]' } : v));
+}
+function cloudPayload(){
+  return { app:'naf-planner', version:1, updatedAt:new Date().toISOString(), DB, CHATS, IMG_CHATS:stripImages(IMG_CHATS) };
+}
+function emptyDB(){ return { brands:[], signals:[], campaigns:[], sprints:[], stories:[], assets:[], results:[] }; }
+function hasLocalData(){ return Object.values(DB).some(a=>Array.isArray(a)&&a.length) || CHATS.length || IMG_CHATS.length; }
+async function applyCloudPayload(p){
+  DB = Object.assign(emptyDB(), p.DB||{});
+  Object.keys(DB).forEach(k=>{ if(!Array.isArray(DB[k])) DB[k]=[]; });
+  CHATS = Array.isArray(p.CHATS) ? p.CHATS : [];
+  IMG_CHATS = Array.isArray(p.IMG_CHATS) ? p.IMG_CHATS : [];
+  try{
+    await window.storage.set('cp_db', JSON.stringify(DB), true);
+    await window.storage.set('cp_chats', JSON.stringify(CHATS), true);
+    await window.storage.set('cp_img_chats', JSON.stringify(IMG_CHATS), true);
+  }catch(e){}
+}
+function mergeCloudPayload(p){ // une nube + este navegador; si un registro está en ambos, gana este navegador
+  const mergeArr = (local, remote)=>{ const ids = new Set(local.map(r=>r&&r.id)); return local.concat((remote||[]).filter(r=>r&&r.id&&!ids.has(r.id))); };
+  const rdb = p.DB||{};
+  Object.keys(DB).forEach(k=>{ DB[k] = mergeArr(DB[k], rdb[k]); });
+  CHATS = mergeArr(CHATS, p.CHATS); IMG_CHATS = mergeArr(IMG_CHATS, p.IMG_CHATS);
+}
+
+function setSync(status, msg){ SYNC.status = status; SYNC.msg = msg||''; if(status==='ok') SYNC.lastOk = new Date(); renderSyncStatus(); }
+function renderSyncStatus(){
+  const el = document.getElementById('syncStatus'); if(!el) return;
+  const map = {
+    off:['#8fa398','☁ Guardar en la nube (desactivado)'],
+    pending:['#c98a2c','☁ Cambios sin subir…'],
+    saving:['#c98a2c','☁ Guardando en GitHub…'],
+    ok:['#7fc29b','☁ Guardado en GitHub'+(SYNC.lastOk?' · '+SYNC.lastOk.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'}):'')],
+    newer:['#7fb4d9','☁ Hay cambios nuevos · toca para cargarlos'],
+    conflict:['#e48a72','☁ Conflicto · toca para resolver'],
+    error:['#e48a72','☁ Error al guardar · toca para ver'],
+  };
+  const [color, label] = map[SYNC.status] || map.off;
+  el.style.color = color; el.style.borderColor = color;
+  el.textContent = label; el.title = SYNC.msg || '';
+}
+function onSyncStatusClick(){
+  if(SYNC.status==='conflict') return openConflictModal();
+  if(SYNC.status==='newer') return cloudRefresh(true);
+  if(SYNC.status==='error'){ showErrorBanner(SYNC.msg); }
+  openSyncSettings();
+}
+
+function cloudSchedulePush(){
+  if(!syncOn()) return;
+  SYNC.rev++; lsSet('dirty','1');
+  if(SYNC.conflict) return;
+  clearTimeout(SYNC.timer);
+  SYNC.timer = setTimeout(cloudPush, 1500);
+  setSync('pending');
+}
+async function cloudPush(force){
+  if(!syncOn() || (SYNC.conflict && !force)) return;
+  if(SYNC.busy){ clearTimeout(SYNC.timer); SYNC.timer = setTimeout(cloudPush, 1500); return; }
+  SYNC.busy = true; setSync('saving');
+  const rev = SYNC.rev;
+  try{
+    const c = syncCfg();
+    const body = { message:'Naf Planner: guardar datos', content:b64encUtf8(JSON.stringify(cloudPayload(), null, 1)), branch:c.branch };
+    if(SYNC.sha) body.sha = SYNC.sha;
+    const url = `/repos/${c.repo}/contents/${encPath(c.path)}`;
+    let r = await gh('PUT', url, body);
+    if(r.status===404 || (r.status===422 && /branch/i.test((r.data&&r.data.message)||''))){ await ensureDataBranch(); r = await gh('PUT', url, body); }
+    if(r.status===409 || r.status===422){ SYNC.busy=false; return enterConflict(); }
+    if(!r.ok) throw ghError(r);
+    SYNC.sha = r.data.content.sha; lsSet('sha', SYNC.sha);
+    if(SYNC.rev===rev){ lsSet('dirty', null); setSync('ok'); }
+  }catch(e){
+    setSync('error', e&&e.message?e.message:String(e));
+  }finally{
+    SYNC.busy = false;
+    if(SYNC.rev!==rev && !SYNC.conflict){ clearTimeout(SYNC.timer); SYNC.timer = setTimeout(cloudPush, 1500); }
+  }
+}
+function enterConflict(){ SYNC.conflict = true; clearTimeout(SYNC.timer); setSync('conflict', 'Los datos en GitHub cambiaron (por ejemplo, Claude los editó) mientras tenías cambios sin subir.'); openConflictModal(); }
+function openConflictModal(){
+  const body = document.getElementById('modalBody');
+  body.innerHTML = `
+    <h3>Hay dos versiones de tus datos</h3>
+    <p style="font-size:.9rem;color:var(--muted);margin:0 0 12px;">Los datos guardados en GitHub cambiaron (por ejemplo, porque Claude los editó o porque usaste la app en otro dispositivo) y en este navegador también hay cambios sin subir. Elige qué hacer:</p>
+    <div style="display:flex;flex-direction:column;gap:8px;">
+      <button type="button" class="btn" onclick="resolveConflict('merge')">Combinar ambas (recomendado)</button>
+      <button type="button" class="btn secondary" onclick="resolveConflict('cloud')">Quedarme con la versión de GitHub</button>
+      <button type="button" class="btn secondary" onclick="resolveConflict('local')">Quedarme con la de este navegador</button>
+    </div>
+    <p style="font-size:.78rem;color:var(--muted);margin:12px 0 0;">Combinar junta todo: lo que exista en los dos lados se queda con la versión de este navegador. GitHub guarda el historial, así que una versión anterior siempre se puede recuperar.</p>`;
+  document.getElementById('modalOverlay').classList.add('open');
+}
+async function resolveConflict(mode){
+  try{
+    const res = await cloudFetch();
+    SYNC.sha = res ? res.sha : null;
+    if(mode==='cloud' && res){ await applyCloudPayload(res.payload); lsSet('sha', SYNC.sha); lsSet('dirty', null); SYNC.conflict=false; closeModal(); renderApp(); setSync('ok'); showToast('Cargada la versión de GitHub'); return; }
+    if(mode==='merge' && res){ mergeCloudPayload(res.payload); await window.storage.set('cp_db', JSON.stringify(DB), true); await window.storage.set('cp_chats', JSON.stringify(CHATS), true); await window.storage.set('cp_img_chats', JSON.stringify(IMG_CHATS), true); }
+    SYNC.conflict = false; closeModal(); renderApp();
+    await cloudPush(true);
+    if(SYNC.status==='ok') showToast(mode==='merge'?'Versiones combinadas y guardadas':'Guardada la versión de este navegador');
+  }catch(e){ setSync('error', e.message); showErrorBanner(e.message); }
+}
+
+/* Al abrir la app: GitHub es la fuente de verdad. */
+async function cloudBoot(){
+  if(!syncOn()){ setSync('off'); return; }
+  try{
+    setSync('saving');
+    const res = await cloudFetch();
+    const dirty = lsGet('dirty')==='1', lastSha = lsGet('sha');
+    if(!res){ SYNC.sha = null; if(hasLocalData()) { SYNC.rev++; await cloudPush(); } else setSync('ok'); return; }
+    SYNC.sha = res.sha;
+    if(dirty && res.sha===lastSha){ SYNC.rev++; await cloudPush(); return; }      // cambios locales sin subir y la nube no cambió
+    if(dirty && res.sha!==lastSha){ SYNC.conflict = true; setSync('conflict'); setTimeout(openConflictModal, 300); return; }
+    await applyCloudPayload(res.payload); lsSet('sha', res.sha); setSync('ok');
+  }catch(e){ setSync('error', e&&e.message?e.message:String(e)); }
+}
+function isUserBusy(){
+  if(document.getElementById('modalOverlay').classList.contains('open')) return true;
+  const a = document.activeElement;
+  return !!(a && (a.tagName==='TEXTAREA' || a.tagName==='INPUT') && a.value);
+}
+/* Revisa si los datos cambiaron en GitHub (p. ej. Claude los editó) y los carga. */
+async function cloudRefresh(manual){
+  if(!syncOn() || SYNC.busy || SYNC.conflict || lsGet('dirty')==='1') return;
+  try{
+    const c = syncCfg();
+    const r = await gh('GET', `/repos/${c.repo}/contents/${encPath(c.path)}?ref=${encodeURIComponent(c.branch)}`);
+    if(!r.ok || !r.data || r.data.sha===SYNC.sha){ if(manual) setSync('ok'); return; }
+    if(!manual && isUserBusy()){ setSync('newer'); return; }
+    const res = await cloudFetch(); if(!res) return;
+    SYNC.sha = res.sha; lsSet('sha', res.sha);
+    await applyCloudPayload(res.payload); renderApp(); setSync('ok');
+    showToast('Datos actualizados desde GitHub');
+  }catch(e){}
+}
+document.addEventListener('visibilitychange', ()=>{ if(document.visibilityState==='visible') cloudRefresh(false); });
+window.addEventListener('focus', ()=>cloudRefresh(false));
+setInterval(()=>{ if(document.visibilityState==='visible') cloudRefresh(false); }, 60000);
+window.addEventListener('beforeunload', e=>{ if(syncOn() && lsGet('dirty')==='1' && (SYNC.busy || SYNC.status==='pending')){ e.preventDefault(); e.returnValue=''; } });
+
+function openSyncSettings(){
+  const c = syncCfg();
+  const body = document.getElementById('modalBody');
+  const field = 'width:100%;padding:9px 12px;border:1px solid var(--line);border-radius:var(--radius);margin-bottom:12px;';
+  body.innerHTML = `
+    <h3>Guardar en la nube (GitHub)</h3>
+    <p style="font-size:.88rem;color:var(--muted);margin:0 0 10px;">Tus datos se guardan en tu repo privado de GitHub, en el archivo <code>${esc(c.path)}</code> de la rama <code>${esc(c.branch)}</code>. Así no se pierden, los ves igual en cualquier dispositivo y Claude puede leerlos y editarlos.</p>
+    <details style="margin:0 0 12px;font-size:.85rem;"><summary style="cursor:pointer;font-weight:700;">Cómo crear el token (2 minutos)</summary>
+      <ol style="margin:8px 0 0;padding-left:20px;line-height:1.6;">
+        <li>Abre <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com/settings/personal-access-tokens/new</a>.</li>
+        <li>Nombre: <i>Naf Planner</i>. Expiración: la que prefieras (por ejemplo, 1 año).</li>
+        <li><b>Repository access</b> → <i>Only select repositories</i> → elige <b>Naf-Planner</b>.</li>
+        <li><b>Permissions</b> → <b>Contents</b> → <i>Read and write</i>.</li>
+        <li>Pulsa <b>Generate token</b>, cópialo y pégalo aquí.</li>
+      </ol></details>
+    <label class="mono" style="display:block;margin-bottom:5px;">Token de GitHub</label>
+    <input id="ghTokenInput" type="password" autocomplete="off" value="${esc(c.token)}" placeholder="github_pat_..." style="${field}">
+    <label class="mono" style="display:block;margin-bottom:5px;">Repositorio</label>
+    <input id="ghRepoInput" type="text" value="${esc(c.repo)}" style="${field}">
+    <p id="syncTestMsg" style="font-size:.84rem;margin:0;min-height:1.2em;"></p>
+    <div class="modalfoot">
+      <div>${c.token?'<button type="button" class="btn secondary" onclick="disconnectSync()">Desconectar</button>':''}</div>
+      <div style="display:flex;gap:8px;">
+        <button type="button" class="btn secondary" onclick="closeModal()">Cancelar</button>
+        <button type="button" class="btn" id="syncConnectBtn" onclick="connectSync()">Conectar</button>
+      </div>
+    </div>`;
+  document.getElementById('modalOverlay').classList.add('open');
+}
+function disconnectSync(){ aiSet('gh_token',''); lsSet('sha',null); lsSet('dirty',null); SYNC.sha=null; SYNC.conflict=false; setSync('off'); closeModal(); showToast('Desconectado. Los datos siguen en GitHub y en este navegador.'); }
+async function connectSync(){
+  const msg = document.getElementById('syncTestMsg'), btn = document.getElementById('syncConnectBtn');
+  const token = document.getElementById('ghTokenInput').value.trim();
+  const repo = document.getElementById('ghRepoInput').value.trim().replace(/^https?:\/\/github\.com\//,'').replace(/\.git$/,'').replace(/\/$/,'');
+  if(!token){ msg.style.color='var(--red)'; msg.textContent='Pega el token primero.'; return; }
+  const prev = { token:aiGet('gh_token',''), repo:aiGet('gh_repo','') };
+  aiSet('gh_token', token); aiSet('gh_repo', repo);
+  btn.disabled = true; msg.style.color='var(--muted)'; msg.textContent='Comprobando…';
+  try{
+    const r = await gh('GET', `/repos/${repo}`);
+    if(!r.ok) throw (r.status===404 ? new Error('No encuentro ese repo con este token. ¿Le diste acceso a Naf-Planner?') : ghError(r));
+    if(r.data.permissions && !r.data.permissions.push) throw new Error('El token solo puede leer. Dale permiso Contents → Read and write.');
+    await ensureDataBranch();
+    const res = await cloudFetch();
+    lsSet('dirty', null); SYNC.conflict = false;
+    if(res && hasLocalData()){
+      SYNC.sha = res.sha; lsSet('sha', res.sha); lsSet('dirty','1');
+      closeModal(); enterConflict(); return;
+    }
+    if(res){ SYNC.sha = res.sha; lsSet('sha', res.sha); await applyCloudPayload(res.payload); renderApp(); setSync('ok'); closeModal(); showToast('Conectado: datos cargados desde GitHub'); return; }
+    SYNC.sha = null; SYNC.rev++; await cloudPush(true);
+    if(SYNC.status!=='ok') throw new Error(SYNC.msg||'No se pudo guardar');
+    closeModal(); showToast('Conectado: tus datos ya se guardan en GitHub');
+  }catch(e){
+    aiSet('gh_token', prev.token); aiSet('gh_repo', prev.repo);
+    msg.style.color='var(--red)'; msg.textContent = e&&e.message?e.message:String(e);
+    if(!prev.token) setSync('off');
+  }finally{ btn.disabled = false; }
+}
+</script>
+<script>
 /* ======================= COLORES DE MARCA ======================= */
 const BRAND_COLORS = ['Azul','Verde','Ámbar','Rojo','Morado','Verde azulado','Rosa','Gris'];
 const BRAND_COLOR_HEX = {'Azul':'#2f5d7c','Verde':'#225c43','Ámbar':'#c98a2c','Rojo':'#d95436',
@@ -4960,6 +5230,7 @@ function persistDB(){
   saveTimer = setTimeout(async ()=>{
     try{
       await window.storage.set('cp_db', JSON.stringify(DB), true);
+      cloudSchedulePush();
     }catch(e){
       console.error('storage error', e);
       showErrorBanner('No se pudo guardar en el almacenamiento persistente (los cambios se ven ahora, pero podrían perderse al recargar): '+(e&&e.message?e.message:e));
@@ -4968,9 +5239,11 @@ function persistDB(){
 }
 async function persistChats(){
   try{ await window.storage.set('cp_chats', JSON.stringify(CHATS), true); }catch(e){ console.error('storage error', e); }
+  cloudSchedulePush();
 }
 async function persistImgChats(){
   try{ await window.storage.set('cp_img_chats', JSON.stringify(IMG_CHATS), true); }catch(e){ console.error('storage error', e); }
+  cloudSchedulePush();
 }
 
 /* ======================= UTIL ======================= */
@@ -6392,6 +6665,7 @@ window.addEventListener('unhandledrejection', e=>{ showErrorBanner((e.reason&&e.
 (async function init(){
   try{
     await loadAll();
+    await cloudBoot();
     renderApp();
   }catch(e){
     showErrorBanner('No se pudo iniciar: '+(e&&e.message?e.message:e));
