@@ -14,6 +14,7 @@
   --radius:3px;
 }
 *{box-sizing:border-box;}
+[hidden]{display:none!important;}
 body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 Arial,Helvetica,sans-serif;}
 h1,h2,h3{font-family:Georgia,'Times New Roman',serif;letter-spacing:-.01em;margin:0;}
 .mono{font:700 .68rem/1.2 "Courier New",monospace;letter-spacing:.08em;text-transform:uppercase;}
@@ -184,6 +185,32 @@ details.advsec .field:last-child{margin-bottom:0;}
 .pbar i{display:block;height:100%;background:var(--green);}
 .pbar.amber i{background:var(--amber);}
 .cwarn{font-size:.75rem;color:var(--amber);margin-top:8px;}
+/* Meta Ads */
+.metabox{border-top:1px solid var(--line);margin-top:10px;padding-top:10px;}
+.metabox .mt{font:700 .68rem "Courier New",monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--blue);}
+.metarank{font-size:.76rem;display:grid;gap:3px;margin:2px 0 10px;}
+.metarank .up{color:var(--green);font-weight:700;} .metarank .down{color:var(--red);font-weight:700;}
+.mchips{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px;}
+.mchips span{font:700 .68rem "Courier New",monospace;background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:1px 7px;white-space:nowrap;}
+.mchips span.hl{background:#e6efe9;border-color:var(--green);color:var(--green);}
+.metacalc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:4px 0 12px;}
+.metacalc div{background:var(--paper);border-radius:6px;padding:6px 8px;min-width:0;}
+.metacalc b{display:block;font-size:.95rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.metacalc span{font-size:.66rem;color:var(--muted);}
+@media(max-width:600px){.metacalc{grid-template-columns:repeat(2,minmax(0,1fr));}}
+.modal.wide{max-width:880px;}
+.steps{font-size:.86rem;line-height:1.55;padding-left:20px;margin:0 0 14px;}
+.dropzone{display:flex;flex-direction:column;align-items:center;gap:4px;border:2px dashed var(--line);border-radius:6px;padding:26px 14px;cursor:pointer;text-align:center;}
+.dropzone.over,.dropzone:hover{border-color:var(--blue);background:#eef3f6;}
+.dropzone input{display:none;} .dropzone span{font-size:.8rem;color:var(--muted);}
+.colsfound{display:flex;flex-wrap:wrap;gap:5px;}
+.colsfound span{font-size:.72rem;border-radius:20px;padding:2px 8px;border:1px solid var(--line);}
+.colsfound .ok{color:var(--green);border-color:var(--green);} .colsfound .no{color:var(--muted);}
+.campmap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;align-items:center;margin-bottom:6px;font-size:.84rem;}
+.campmap span{overflow-wrap:anywhere;}
+@media(max-width:600px){.campmap{grid-template-columns:1fr;}}
+.scrollx{overflow-x:auto;}
+.imptable td,.imptable th{white-space:nowrap;}
 .imgtypebar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:8px 18px;border-top:1px solid var(--line);font-size:.8rem;color:var(--muted);}
 .imgtypebar select{padding:5px 8px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);font-size:.8rem;}
 .aifillnote{font-size:.78rem;color:var(--blue);background:#eaf1f5;border:1px solid #cddce4;border-radius:var(--radius);padding:8px 10px;margin-bottom:14px;}
@@ -5109,16 +5136,26 @@ const SCHEMA = {
       {key:'Result', label:'Resultado', type:'text', required:true, hint:'Un nombre corto para este registro.'},
       {key:'BrandId', label:'Marca', type:'relation', relationTo:'brands', hint:'A qué marca o negocio pertenece.'},
       {key:'Story', label:'Historia', type:'relation', relationTo:'stories', hint:'La pieza publicada que estás midiendo.'},
-      {key:'Verdict', label:'Veredicto', type:'select', options:['Reutilizar','Refinar','Retirar'], defaultFirst:true, hint:'La lección accionable.'},
-      {key:'PublishedOn', label:'Publicado el', type:'date', advanced:true, hint:'Cuándo se publicó.'},
+      {key:'Campaign', label:'Campaña', type:'relation', relationTo:'campaigns', hint:'La campaña a la que pertenece. Al importar de Meta se rellena sola.'},
+      {key:'Verdict', label:'Veredicto', type:'select', options:['Reutilizar','Refinar','Retirar'], hint:'La lección accionable. Déjalo vacío si aún no lo has decidido.'},
+      {key:'ReachOrViews', label:'Alcance / vistas', type:'number', group:'metrics', hint:'Cuántas personas la vieron. En Meta: Alcance.'},
+      {key:'Clicks', label:'Clics', type:'number', group:'metrics', hint:'Cuántos clics generó. En Meta: Clics en el enlace.'},
+      {key:'Leads', label:'Leads', type:'number', group:'metrics', hint:'Cuántos leads generó. En Meta: Clientes potenciales.'},
+      {key:'Sales', label:'Ventas / compras', type:'number', group:'metrics', hint:'Cuántas ventas generó. En Meta: Compras.'},
+      {key:'Saves', label:'Guardados', type:'number', group:'metrics', hint:'Cuántos guardados recibió.'},
+      {key:'RepliesOrComments', label:'Respuestas / comentarios', type:'number', group:'metrics', hint:'Cuántas respuestas generó.'},
+      {key:'Spend', label:'Inversión (importe gastado)', type:'number', group:'meta', hint:'Lo que gastaste en este anuncio en el periodo.'},
+      {key:'Currency', label:'Moneda', type:'text', group:'meta', hint:'Código de 3 letras. Por defecto USD (dólares). Otras: EUR, MXN, COP, DOP…'},
+      {key:'Impressions', label:'Impresiones', type:'number', group:'meta', hint:'Cuántas veces se mostró.'},
+      {key:'PurchaseValue', label:'Valor de las compras', type:'number', group:'meta', hint:'En Meta: Valor de conversión de compras. Sirve para calcular el ROAS.'},
+      {key:'Video3s', label:'Reproducciones de 3 s', type:'number', group:'meta', hint:'Cuántos vieron al menos 3 segundos. Sirve para el hook rate.'},
+      {key:'ThruPlays', label:'ThruPlays', type:'number', group:'meta', hint:'Reproducciones hasta el final o 15 s. Sirve para el hold rate.'},
+      {key:'MetaCampaignName', label:'Campaña en Meta', type:'text', group:'meta', hint:'El nombre de la campaña en el Administrador de anuncios.'},
+      {key:'AdSetName', label:'Conjunto de anuncios', type:'text', group:'meta', hint:'El conjunto de anuncios en Meta.'},
+      {key:'MetaTo', label:'Periodo hasta', type:'date', group:'meta', hint:'Último día del periodo medido (el primero es "Publicado / desde").'},
+      {key:'PublishedOn', label:'Publicado / desde', type:'date', advanced:true, hint:'Cuándo se publicó, o el primer día del periodo medido.'},
       {key:'PrimaryKPI', label:'KPI principal', type:'text', advanced:true, hint:'La métrica que más importa.'},
       {key:'KPIResult', label:'Resultado del KPI', type:'number', advanced:true, hint:'El valor que obtuvo.'},
-      {key:'ReachOrViews', label:'Alcance / vistas', type:'number', advanced:true, hint:'Cuántas personas la vieron.'},
-      {key:'Saves', label:'Guardados', type:'number', advanced:true, hint:'Cuántos guardados recibió.'},
-      {key:'RepliesOrComments', label:'Respuestas / comentarios', type:'number', advanced:true, hint:'Cuántas respuestas generó.'},
-      {key:'Clicks', label:'Clics', type:'number', advanced:true, hint:'Cuántos clics generó.'},
-      {key:'Leads', label:'Leads', type:'number', advanced:true, hint:'Cuántos leads generó.'},
-      {key:'Sales', label:'Ventas', type:'number', advanced:true, hint:'Cuántas ventas generó.'},
       {key:'AudienceLanguage', label:'Lenguaje de la audiencia', type:'textarea', advanced:true, hint:'Lo que la audiencia dijo en comentarios — puede alimentar nuevas ideas.'},
       {key:'NextTest', label:'Próxima prueba', type:'text', advanced:true, hint:'Qué probarías distinto.'},
       {key:'RepurposeQueue', label:'Cola de reutilización', type:'text', advanced:true, hint:'Si debería reciclarse en otro formato o canal.'},
@@ -5594,23 +5631,23 @@ function storyCalendar(){
 
 /* ======================= RESULTADOS (Learning Loop) ======================= */
 function viewResults(){
-  const verdicts = ['Reutilizar','Refinar','Retirar'];
   const all = DB.results.filter(inBrand);
+  const verdicts = (all.some(r=>!r.Verdict) ? [''] : []).concat(['Reutilizar','Refinar','Retirar']);
   return `
   <div class="viewhead">
     <div><span class="mono eyebrow">Learning Loop</span><h2>Resultados</h2></div>
-    <button class="btn" onclick="openModal('results')">+ Nuevo resultado</button>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;"><button class="btn secondary" onclick="openMetaImport()">Importar informe de Meta</button>
+    <button class="btn" onclick="openModal('results')">+ Nuevo resultado</button></div>
   </div>
   <div class="board">
     ${verdicts.map(v=>{
-      const items = all.filter(r=>r.Verdict===v);
-      const noVerdict = v===verdicts[0] ? all.filter(r=>!r.Verdict) : [];
-      const list = [...items, ...noVerdict];
-      return `<div class="col"><h4><span>${esc(v)}</span><span>${items.length}</span></h4>
+      const list = all.filter(r=>(r.Verdict||'')===v);
+      return `<div class="col"><h4><span>${esc(v||'Por decidir')}</span><span>${list.length}</span></h4>
         <div class="cardlist" data-verdict="${esc(v)}">
         ${list.map(r=>`<div class="card" data-id="${r.id}" onclick="openModal('results','${r.id}')">
           <div class="t">${esc(r.Result)}</div>
-          <div class="meta">${r.Story?`<span>${esc(titleOf('stories',r.Story))}</span>`:''}${r.PublishedOn?`<span>${fmtDate(r.PublishedOn)}</span>`:''}</div>
+          <div class="meta">${r.Story?`<span>${esc(titleOf('stories',r.Story))}</span>`:''}${r.Campaign?`<span>${esc(titleOf('campaigns',r.Campaign))}</span>`:''}${r.PublishedOn?`<span>${fmtDate(r.PublishedOn)}${r.MetaTo&&r.MetaTo!==r.PublishedOn?' – '+fmtDate(r.MetaTo):''}</span>`:''}</div>
+          ${resultChips(r)}
         </div>`).join('') || '<p class="empty">Vacío</p>'}
         </div>
       </div>`;
@@ -5628,9 +5665,9 @@ function viewGenericTable(entity, columns, opts){
     <button class="btn" onclick="openModal('${entity}')">+ Nuevo</button>
   </div>`}
   <div class="panel">
-    ${rows.length? `<table><thead><tr>${columns.map(c=>`<th>${esc(fieldLabel(entity,c))}</th>`).join('')}<th></th></tr></thead>
+    ${rows.length? `<div class="scrollx"><table><thead><tr>${columns.map(c=>`<th>${esc(fieldLabel(entity,c))}</th>`).join('')}<th></th></tr></thead>
     <tbody>${rows.map(r=>`<tr>${columns.map(c=>`<td>${renderCell(entity,c,r[c])}</td>`).join('')}
-      <td class="actions"><button onclick="openModal('${entity}','${r.id}')">Editar</button></td></tr>`).join('')}</tbody></table>`
+      <td class="actions"><button onclick="openModal('${entity}','${r.id}')">Editar</button></td></tr>`).join('')}</tbody></table></div>`
     : `<p class="empty">Todavía no hay ${esc(s.label.toLowerCase())}.</p>`}
   </div>`;
 }
@@ -5659,7 +5696,7 @@ function sumField(rows, field){ return rows.reduce((a,r)=>a+(Number(r[field])||0
 function campaignSummary(c){
   const stories = DB.stories.filter(st=>st.Campaign===c.id);
   const ids = new Set(stories.map(st=>st.id));
-  const results = DB.results.filter(r=>ids.has(r.Story));
+  const results = DB.results.filter(r=>r.Campaign===c.id || ids.has(r.Story));
   const published = stories.filter(st=>st.Stage==='Publicada');
   const measuredIds = new Set(results.map(r=>r.Story));
   const unmeasured = published.filter(st=>!measuredIds.has(st.id));
@@ -5699,20 +5736,316 @@ function viewCampaigns(){
         <div><b>${m.leads}</b><span>leads</span></div>
         <div><b>${m.sales}</b><span>ventas</span></div>
       </div>
+      ${campaignMetaHtml(m.results)}
       ${bar}
       <div style="font-size:.74rem;color:var(--muted);margin-top:8px;">Veredictos: ${m.verdicts.Reutilizar} reutilizar · ${m.verdicts.Refinar} refinar · ${m.verdicts.Retirar} retirar</div>
       ${m.unmeasured.length?`<div class="cwarn">${m.unmeasured.length} pieza(s) publicada(s) sin resultado registrado.</div>`:''}
-      ${!m.stories.length?`<div class="cwarn">Ninguna pieza vinculada. En Contenido, abre una pieza → Campaña.</div>`:''}
+      ${!m.stories.length && !m.results.length?`<div class="cwarn">Ninguna pieza vinculada. En Contenido, abre una pieza → Campaña.</div>`:''}
     </div>`;
   }).join('');
   return `
   <div class="viewhead">
     <div><span class="mono eyebrow">Avance vs meta</span><h2>Campañas</h2>
-    <p class="sub">Suma los resultados de las piezas vinculadas a cada campaña y los compara con su objetivo numérico.</p></div>
-    <button class="btn" onclick="openModal('campaigns')">+ Nueva campaña</button>
+    <p class="sub">Suma los resultados de las piezas y anuncios de cada campaña y los compara con su objetivo numérico.</p></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;"><button class="btn secondary" onclick="openMetaImport()">Importar informe de Meta</button>
+    <button class="btn" onclick="openModal('campaigns')">+ Nueva campaña</button></div>
   </div>
   ${camps.length?`<div class="cmpgrid">${cards}</div>`:''}
   ${viewGenericTable('campaigns', ['Campaign','Objective','Status','StartDate'], {noHead:true})}`;
+}
+
+/* ======================= META ADS: métricas e importación ======================= */
+function numOrNull(v){ if(v===undefined||v===null||v==='') return null; const n = Number(v); return isFinite(n)?n:null; }
+function fmtNum(v, d){ if(v===null||v===undefined||!isFinite(v)) return '—'; return Number(v).toLocaleString('es-US',{maximumFractionDigits:d===undefined?0:d, minimumFractionDigits:d||0}); }
+function fmtMoney(v, cur){
+  if(v===null||v===undefined||!isFinite(v)) return '—';
+  try{ return Number(v).toLocaleString('es-US',{style:'currency',currency:(cur||'USD').toUpperCase(),minimumFractionDigits:2,maximumFractionDigits:2}); }
+  catch(e){ return fmtNum(v,2)+' '+(cur||''); }
+}
+function fmtPct(v){ return (v===null||!isFinite(v)) ? '—' : fmtNum(v*100,2)+'%'; }
+function fmtX(v){ return (v===null||!isFinite(v)) ? '—' : fmtNum(v,2)+'x'; }
+function div(a,b){ return (a===null||b===null||!b) ? null : a/b; }
+/* Calcula las métricas de Meta a partir de los números en bruto (de un resultado o de una suma). */
+function metaMetrics(r){
+  const g = k=>numOrNull(r[k]);
+  const m = { spend:g('Spend'), imp:g('Impressions'), reach:g('ReachOrViews'), clicks:g('Clicks'), sales:g('Sales'), leads:g('Leads'),
+    value:g('PurchaseValue'), v3:g('Video3s'), thru:g('ThruPlays'), cur:r.Currency||'USD' };
+  m.conv = (m.sales||0)>0 ? m.sales : ((m.leads||0)>0 ? m.leads : (m.sales!==null ? m.sales : m.leads));
+  m.convLabel = (m.sales||0)>0 || (m.leads===null && m.sales!==null) ? 'compra' : 'lead';
+  m.ctr = div(m.clicks, m.imp); m.cpm = m.imp ? div(m.spend, m.imp)*1000 : null; m.cpc = div(m.spend, m.clicks);
+  m.cpa = (m.conv||0)>0 ? div(m.spend, m.conv) : null; m.roas = (m.value||0)>0 ? div(m.value, m.spend) : null;
+  m.freq = div(m.imp, m.reach); m.hook = div(m.v3, m.imp); m.hold = div(m.thru, m.v3);
+  return m;
+}
+function isAdResult(r){ return (numOrNull(r.Spend)||0)>0; }
+const META_SUM_KEYS = ['Spend','Impressions','ReachOrViews','Clicks','Sales','Leads','PurchaseValue','Video3s','ThruPlays'];
+function sumMeta(rows){
+  const o = { Currency:(rows.find(r=>r.Currency)||{}).Currency||'USD' };
+  META_SUM_KEYS.forEach(k=>{ const vals = rows.map(r=>numOrNull(r[k])).filter(v=>v!==null); o[k] = vals.length ? vals.reduce((a,b)=>a+b,0) : null; });
+  return o;
+}
+function metaCalcHtml(m){
+  const cell = (label, val, tip)=>`<div title="${esc(tip)}"><b>${val}</b><span>${label}</span></div>`;
+  return `<div class="metacalc">
+    ${cell('CTR (enlace)', fmtPct(m.ctr), 'Clics en el enlace / impresiones')}
+    ${cell('CPM', fmtMoney(m.cpm,m.cur), 'Coste por 1.000 impresiones')}
+    ${cell('CPC', fmtMoney(m.cpc,m.cur), 'Coste por clic en el enlace')}
+    ${cell('Coste por '+m.convLabel, fmtMoney(m.cpa,m.cur), 'Inversión / '+(m.convLabel==='compra'?'compras':'leads'))}
+    ${cell('ROAS', fmtX(m.roas), 'Valor de las compras / inversión')}
+    ${cell('Frecuencia', fmtNum(m.freq,2), 'Impresiones / alcance')}
+    ${cell('Hook rate', fmtPct(m.hook), 'Reproducciones de 3 s / impresiones: cuántos se quedan tras el gancho')}
+    ${cell('Hold rate', fmtPct(m.hold), 'ThruPlays / reproducciones de 3 s: cuántos siguen viendo después del gancho')}
+  </div>`;
+}
+function updateMetaCalc(){
+  const form = document.getElementById('entityForm'), box = document.getElementById('metaCalcBox');
+  if(!form || !box) return;
+  const fd = new FormData(form), o = {};
+  META_SUM_KEYS.concat(['Currency']).forEach(k=>{ const v = fd.get(k); if(v!==null) o[k] = v; });
+  box.innerHTML = metaCalcHtml(metaMetrics(o));
+}
+function resultChips(r){
+  if(!isAdResult(r)) return '';
+  const m = metaMetrics(r);
+  const main = m.roas!==null ? `ROAS ${fmtX(m.roas)}` : (m.cpa!==null ? `${fmtMoney(m.cpa,m.cur)}/${m.convLabel}` : `CTR ${fmtPct(m.ctr)}`);
+  return `<div class="mchips"><span>${fmtMoney(m.spend,m.cur)}</span><span class="hl">${main}</span>${m.ctr!==null&&m.roas!==null?`<span>CTR ${fmtPct(m.ctr)}</span>`:''}${m.hook!==null?`<span>Hook ${fmtPct(m.hook)}</span>`:''}</div>`;
+}
+/* Resumen Meta de una campaña: totales + mejor y peor anuncio. */
+function campaignMetaHtml(results){
+  const ads = results.filter(isAdResult);
+  if(!ads.length) return '';
+  const tot = metaMetrics(sumMeta(ads));
+  const byAd = {};
+  ads.forEach(r=>{ const k = r.Result||'(sin nombre)'; (byAd[k] = byAd[k]||[]).push(r); });
+  const ranked = Object.entries(byAd).map(([name, rows])=>({name, m:metaMetrics(sumMeta(rows))}));
+  let rank = '';
+  if(ranked.length>=2){
+    let key, better, show;
+    if(ranked.some(a=>a.m.roas!==null)){ key='roas'; better=(a,b)=>b-a; show=a=>'ROAS '+fmtX(a.m.roas); }
+    else if(ranked.some(a=>a.m.cpa!==null)){ key='cpa'; better=(a,b)=>a-b; show=a=>fmtMoney(a.m.cpa,a.m.cur)+'/'+a.m.convLabel; }
+    else { key='ctr'; better=(a,b)=>b-a; show=a=>'CTR '+fmtPct(a.m.ctr); }
+    const list = ranked.filter(a=>a.m[key]!==null).sort((a,b)=>better(a.m[key],b.m[key]));
+    if(list.length>=2) rank = `<div class="metarank"><div><span class="up">▲ Mejor</span> ${esc(list[0].name)} · <b>${show(list[0])}</b></div><div><span class="down">▼ Peor</span> ${esc(list[list.length-1].name)} · <b>${show(list[list.length-1])}</b></div></div>`;
+  }
+  const main = tot.roas!==null ? ['ROAS', fmtX(tot.roas)] : ['Coste por '+tot.convLabel, fmtMoney(tot.cpa,tot.cur)];
+  return `<div class="metabox"><div class="mt">Meta Ads · ${ranked.length} anuncio${ranked.length===1?'':'s'}</div>
+    <div class="cnums">
+      <div><b>${fmtMoney(tot.spend,tot.cur)}</b><span>inversión</span></div>
+      <div><b>${main[1]}</b><span>${main[0]}</span></div>
+      <div><b>${fmtNum(tot.conv)}</b><span>${tot.convLabel==='compra'?'compras':'leads'}</span></div>
+      <div><b>${fmtPct(tot.ctr)}</b><span>CTR</span></div>
+      <div><b>${fmtMoney(tot.cpm,tot.cur)}</b><span>CPM</span></div>
+      <div><b>${fmtPct(tot.hook)}</b><span>hook rate</span></div>
+    </div>${rank}</div>`;
+}
+
+/* ---------- Importar el informe exportado del Administrador de anuncios ---------- */
+let META_IMPORT = null;
+function normHeader(h){ return String(h||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim(); }
+const META_COLS = [
+  ['campaign', [/^nombre de la campana$/, /^campaign name$/, /^campana$/]],
+  ['adset',    [/^nombre del conjunto de anuncios$/, /^ad set name$/]],
+  ['ad',       [/^nombre del anuncio$/, /^ad name$/]],
+  ['start',    [/^inicio del informe$/, /^reporting starts$/, /^dia$/, /^day$/]],
+  ['end',      [/^fin del informe$/, /^reporting ends$/]],
+  ['spend',    [/^importe gastado/, /^amount spent/, /^gasto/]],
+  ['imp',      [/^impresiones$/, /^impressions$/]],
+  ['reach',    [/^alcance$/, /^reach$/]],
+  ['clicks',   [/^clics en el enlace$/, /^link clicks$/, /^clics todos$/, /^clicks all$/]],
+  ['sales',    [/^compras$/, /^purchases$/, /^compras en el sitio web$/, /^website purchases$/]],
+  ['leads',    [/^clientes potenciales$/, /^leads$/, /^clientes potenciales en el sitio web$/, /^website leads$/, /^clientes potenciales de meta$/, /^meta leads$/]],
+  ['value',    [/^valor de conversion de compras$/, /^purchases conversion value$/, /^purchase conversion value$/, /^valor de conversion de compras en el sitio web$/, /^website purchases conversion value$/]],
+  ['roas',     [/^roas de compras/, /^purchase roas/, /^roas de compras en el sitio web/, /^website purchase roas/]],
+  ['v3',       [/reproducciones de (video de )?3 segundos/, /3 second video (plays|views)/]],
+  ['thru',     [/^thruplays?$/, /^reproducciones thruplay$/]],
+  ['results',  [/^resultados$/, /^results$/]],
+  ['resultType',[/^indicador de resultado$/, /^result indicator$/, /^tipo de resultado$/, /^result type$/]],
+];
+const META_COL_LABELS = { campaign:'Campaña', adset:'Conjunto de anuncios', ad:'Anuncio', start:'Inicio del informe', end:'Fin del informe', spend:'Importe gastado',
+  imp:'Impresiones', reach:'Alcance', clicks:'Clics en el enlace', sales:'Compras', leads:'Clientes potenciales', value:'Valor de conversión de compras', v3:'Reproducciones de 3 s', thru:'ThruPlays' };
+function mapMetaHeaders(headers){
+  const map = {}, norms = headers.map(normHeader);
+  META_COLS.forEach(([key, pats])=>{
+    for(const p of pats){ const i = norms.findIndex((n,idx)=>p.test(n) && !Object.values(map).includes(idx)); if(i>=0){ map[key] = i; break; } }
+  });
+  let currency = null;
+  if(map.spend!==undefined){ const m = String(headers[map.spend]).match(/\(([A-Za-z]{3})\)/); if(m) currency = m[1].toUpperCase(); }
+  return { map, currency };
+}
+function parseNum(v){
+  if(v===undefined||v===null) return null;
+  if(typeof v==='number') return isFinite(v)?v:null;
+  let s = String(v).trim(); if(!s || s==='-' || s==='—') return null;
+  s = s.replace(/[^\d,.\-]/g,''); if(!s) return null;
+  const c = s.lastIndexOf(','), d = s.lastIndexOf('.');
+  if(c>=0 && d>=0){ s = c>d ? s.replace(/\./g,'').replace(',','.') : s.replace(/,/g,''); }
+  else if(c>=0){ s = (s.split(',').length>2) ? s.replace(/,/g,'') : s.replace(',','.'); }
+  else if(d>=0 && s.split('.').length>2){ s = s.replace(/\./g,''); }
+  const n = parseFloat(s); return isFinite(n)?n:null;
+}
+function parseDateCell(v){
+  if(v===undefined||v===null||v==='') return '';
+  if(v instanceof Date && !isNaN(v)) return `${v.getFullYear()}-${String(v.getMonth()+1).padStart(2,'0')}-${String(v.getDate()).padStart(2,'0')}`;
+  const s = String(v).trim();
+  let m = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/); if(m) return `${m[1]}-${m[2].padStart(2,'0')}-${m[3].padStart(2,'0')}`;
+  m = s.match(/^(\d{1,2})[\/.\-](\d{1,2})[\/.\-](\d{4})/); if(m) return `${m[3]}-${m[2].padStart(2,'0')}-${m[1].padStart(2,'0')}`;
+  return '';
+}
+function parseCSV(text){
+  text = String(text).replace(/^﻿/,'');
+  const firstLine = text.split(/\r?\n/)[0] || '';
+  const delim = [',',';','\t'].map(d=>[d, firstLine.split(d).length]).sort((a,b)=>b[1]-a[1])[0][0];
+  const rows = []; let row = [], field = '', q = false;
+  for(let i=0;i<text.length;i++){
+    const ch = text[i];
+    if(q){ if(ch==='"'){ if(text[i+1]==='"'){ field+='"'; i++; } else q=false; } else field+=ch; continue; }
+    if(ch==='"') q = true;
+    else if(ch===delim){ row.push(field); field=''; }
+    else if(ch==='\n' || ch==='\r'){ if(ch==='\r' && text[i+1]==='\n') i++; row.push(field); rows.push(row); row=[]; field=''; }
+    else field += ch;
+  }
+  if(field!=='' || row.length){ row.push(field); rows.push(row); }
+  return rows.filter(r=>r.some(c=>String(c).trim()!==''));
+}
+function loadSheetJS(){
+  if(window.XLSX) return Promise.resolve(window.XLSX);
+  return new Promise((resolve, reject)=>{
+    const s = document.createElement('script');
+    s.src = 'https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';
+    s.onload = ()=>resolve(window.XLSX); s.onerror = ()=>reject(new Error('No se pudo cargar el lector de Excel. Exporta el informe como CSV.'));
+    document.head.appendChild(s);
+  });
+}
+async function readMetaFile(file){
+  if(/\.(xlsx|xls)$/i.test(file.name)){
+    const XLSX = await loadSheetJS();
+    const wb = XLSX.read(await file.arrayBuffer(), {type:'array', cellDates:true});
+    const ws = wb.Sheets[wb.SheetNames[0]];
+    return XLSX.utils.sheet_to_json(ws, {header:1, raw:true, defval:''}).filter(r=>r.some(c=>String(c).trim()!==''));
+  }
+  return parseCSV(await file.text());
+}
+function openMetaImport(){
+  const body = document.getElementById('modalBody');
+  body.classList.add('wide');
+  body.innerHTML = `
+    <h3>Importar informe de Meta Ads</h3>
+    <ol class="steps">
+      <li>En el <b>Administrador de anuncios</b>, abre la pestaña <b>Anuncios</b> y elige el periodo.</li>
+      <li>En <b>Columnas</b>, incluye: Importe gastado, Impresiones, Alcance, Clics en el enlace, Compras o Clientes potenciales, Valor de conversión de compras, Reproducciones de 3 segundos y ThruPlays. Si te falta alguna, la app calcula lo que pueda.</li>
+      <li>Pulsa <b>Informes → Exportar datos de la tabla</b> y elige <b>.csv</b> o <b>.xlsx</b>.</li>
+      <li>Sube el archivo aquí.</li>
+    </ol>
+    <label class="dropzone" id="metaDrop">
+      <input type="file" accept=".csv,.tsv,.txt,.xlsx,.xls" onchange="handleMetaFile(this.files[0])">
+      <b>Elegir archivo</b><span>o arrástralo aquí (.csv o .xlsx)</span>
+    </label>
+    <p id="metaImportMsg" style="font-size:.85rem;margin:10px 0 0;min-height:1.2em;"></p>
+    <div class="modalfoot"><div></div><button type="button" class="btn secondary" onclick="closeModal()">Cancelar</button></div>`;
+  const dz = document.getElementById('metaDrop');
+  dz.addEventListener('dragover', e=>{ e.preventDefault(); dz.classList.add('over'); });
+  dz.addEventListener('dragleave', ()=>dz.classList.remove('over'));
+  dz.addEventListener('drop', e=>{ e.preventDefault(); dz.classList.remove('over'); if(e.dataTransfer.files[0]) handleMetaFile(e.dataTransfer.files[0]); });
+  document.getElementById('modalOverlay').classList.add('open');
+}
+async function handleMetaFile(file){
+  const msg = document.getElementById('metaImportMsg');
+  if(!file) return;
+  msg.style.color = 'var(--muted)'; msg.textContent = 'Leyendo '+file.name+'…';
+  try{
+    const rows = await readMetaFile(file);
+    if(rows.length<2) throw new Error('El archivo está vacío o no tiene filas de datos.');
+    const headers = rows[0].map(h=>String(h));
+    const { map, currency } = mapMetaHeaders(headers);
+    if(map.spend===undefined && map.imp===undefined) throw new Error('No reconozco las columnas. ¿Es una exportación de la tabla del Administrador de anuncios? Debe tener al menos "Importe gastado" o "Impresiones".');
+    if(map.ad===undefined && map.adset===undefined && map.campaign===undefined) throw new Error('Falta una columna con el nombre del anuncio, del conjunto o de la campaña.');
+    const get = (r,k)=> map[k]===undefined ? undefined : r[map[k]];
+    const items = [];
+    rows.slice(1).forEach(r=>{
+      const campaign = String(get(r,'campaign')||'').trim(), adset = String(get(r,'adset')||'').trim(), ad = String(get(r,'ad')||'').trim();
+      const name = ad || adset || campaign;
+      if(!name || /^(total|resultados totales|total results)/i.test(normHeader(name))) return;
+      const it = { campaign, adset, ad, name, start:parseDateCell(get(r,'start')), end:parseDateCell(get(r,'end')),
+        Spend:parseNum(get(r,'spend')), Impressions:parseNum(get(r,'imp')), ReachOrViews:parseNum(get(r,'reach')), Clicks:parseNum(get(r,'clicks')),
+        Sales:parseNum(get(r,'sales')), Leads:parseNum(get(r,'leads')), PurchaseValue:parseNum(get(r,'value')),
+        Video3s:parseNum(get(r,'v3')), ThruPlays:parseNum(get(r,'thru')), Currency:currency||'USD' };
+      const roas = parseNum(get(r,'roas'));
+      if(it.PurchaseValue===null && roas!==null && it.Spend) it.PurchaseValue = Math.round(roas*it.Spend*100)/100;
+      const res = parseNum(get(r,'results')), rtype = normHeader(get(r,'resultType'));
+      if(res!==null){
+        if(it.Sales===null && /compra|purchase/.test(rtype)) it.Sales = res;
+        else if(it.Leads===null && /lead|cliente/.test(rtype)) it.Leads = res;
+      }
+      if(it.Spend===null && it.Impressions===null) return;
+      items.push(it);
+    });
+    if(!items.length) throw new Error('No encontré filas con datos de anuncios.');
+    META_IMPORT = { file:file.name, items, map };
+    renderMetaPreview();
+  }catch(e){ msg.style.color = 'var(--red)'; msg.textContent = e&&e.message?e.message:String(e); }
+}
+function metaKey(brandId, it){ return [brandId||'', it.campaign, it.adset, it.ad||it.name, it.start, it.end].join('|'); }
+function renderMetaPreview(){
+  const { items, map, file } = META_IMPORT;
+  const brandId = META_IMPORT.brandId!==undefined ? META_IMPORT.brandId : (currentBrand!=='all' ? currentBrand : (DB.brands[0]?DB.brands[0].id:''));
+  META_IMPORT.brandId = brandId;
+  const found = Object.keys(META_COL_LABELS).filter(k=>map[k]!==undefined), missing = Object.keys(META_COL_LABELS).filter(k=>map[k]===undefined);
+  const camps = [...new Set(items.map(it=>it.campaign||'(sin campaña)'))];
+  const brandCamps = DB.campaigns.filter(c=>!brandId || !c.BrandId || c.BrandId===brandId);
+  META_IMPORT.campMap = META_IMPORT.campMap || {};
+  camps.forEach(n=>{
+    if(META_IMPORT.campMap[n]!==undefined) return;
+    const hit = brandCamps.find(c=>(c.MetaCampaignNames||[]).includes(n) || normHeader(c.Campaign)===normHeader(n));
+    META_IMPORT.campMap[n] = hit ? hit.id : (n==='(sin campaña)' ? '' : '__new');
+  });
+  const existing = new Set(DB.results.map(r=>r.MetaKey).filter(Boolean));
+  const updates = items.filter(it=>existing.has(metaKey(brandId,it))).length;
+  const tot = metaMetrics(sumMeta(items));
+  const body = document.getElementById('modalBody');
+  body.innerHTML = `
+    <h3>Revisa antes de importar</h3>
+    <p style="font-size:.86rem;color:var(--muted);margin:0 0 12px;"><b>${esc(file)}</b>: ${items.length} fila(s) · inversión total ${fmtMoney(tot.spend,tot.cur)}. ${updates?`<b>${updates}</b> ya estaban importadas y se actualizarán (mismo anuncio y periodo).`:'Todas son nuevas.'}</p>
+    <div class="colsfound">${found.map(k=>`<span class="ok">✓ ${esc(META_COL_LABELS[k])}</span>`).join('')}${missing.map(k=>`<span class="no">✗ ${esc(META_COL_LABELS[k])}</span>`).join('')}</div>
+    <div class="field" style="margin-top:12px;"><label>Marca</label><select onchange="META_IMPORT.brandId=this.value;META_IMPORT.campMap=null;renderMetaPreview()">
+      <option value="">— Sin marca —</option>${DB.brands.map(b=>`<option value="${b.id}" ${b.id===brandId?'selected':''}>${esc(b.Name)}</option>`).join('')}</select></div>
+    <div class="field"><label>Campañas de Meta → campañas de la app</label>
+      ${camps.map(n=>`<div class="campmap"><span>${esc(n)}</span><select onchange="META_IMPORT.campMap[${esc(JSON.stringify(n))}]=this.value">
+        ${n!=='(sin campaña)'?`<option value="__new" ${META_IMPORT.campMap[n]==='__new'?'selected':''}>+ Crear campaña "${esc(n)}"</option>`:''}
+        ${brandCamps.map(c=>`<option value="${c.id}" ${META_IMPORT.campMap[n]===c.id?'selected':''}>${esc(c.Campaign)}</option>`).join('')}
+        <option value="" ${META_IMPORT.campMap[n]===''?'selected':''}>Sin campaña</option></select></div>`).join('')}
+    </div>
+    <div class="scrollx"><table class="imptable"><thead><tr><th>Anuncio</th><th>Inversión</th><th>Resultados</th><th>CTR</th><th>ROAS</th></tr></thead><tbody>
+      ${items.slice(0,8).map(it=>{ const m = metaMetrics(it); return `<tr><td>${esc(it.name)}</td><td>${fmtMoney(m.spend,m.cur)}</td><td>${m.conv!==null?fmtNum(m.conv)+' '+m.convLabel+(m.conv===1?'':'s'):'—'}</td><td>${fmtPct(m.ctr)}</td><td>${fmtX(m.roas)}</td></tr>`; }).join('')}
+      ${items.length>8?`<tr><td colspan="5" style="color:var(--muted);">…y ${items.length-8} más</td></tr>`:''}
+    </tbody></table></div>
+    <div class="modalfoot"><button type="button" class="btn secondary" onclick="openMetaImport()">← Otro archivo</button>
+      <div style="display:flex;gap:8px;"><button type="button" class="btn secondary" onclick="closeModal()">Cancelar</button>
+      <button type="button" class="btn" onclick="applyMetaImport()">Importar ${items.length} anuncio(s)</button></div></div>`;
+}
+function applyMetaImport(){
+  const { items, brandId, campMap } = META_IMPORT;
+  const campIds = {};
+  Object.entries(campMap).forEach(([name, val])=>{
+    if(val==='__new'){
+      const c = { id:uid('campaigns'), Campaign:name, BrandId:brandId||'', Status:'Activa', Objective:'', MetaCampaignNames:[name] };
+      DB.campaigns.push(c); campIds[name] = c.id;
+    } else {
+      campIds[name] = val;
+      const c = val && byId('campaigns', val);
+      if(c && name!=='(sin campaña)'){ c.MetaCampaignNames = [...new Set([...(c.MetaCampaignNames||[]), name])]; }
+    }
+  });
+  let added = 0, updated = 0;
+  items.forEach(it=>{
+    const key = metaKey(brandId, it);
+    let r = DB.results.find(x=>x.MetaKey===key);
+    if(r) updated++; else { r = { id:uid('results'), Verdict:'' }; DB.results.push(r); added++; }
+    Object.assign(r, { Result:it.name, BrandId:brandId||'', Campaign:campIds[it.campaign||'(sin campaña)']||'', MetaKey:key,
+      MetaCampaignName:it.campaign, AdSetName:it.adset, PublishedOn:it.start||r.PublishedOn||'', MetaTo:it.end, Currency:it.Currency });
+    META_SUM_KEYS.forEach(k=>{ if(it[k]!==null && it[k]!==undefined) r[k] = it[k]; });
+  });
+  persistDB(); closeModal(); renderApp();
+  showToast(`Meta Ads: ${added} anuncio(s) nuevo(s)${updated?`, ${updated} actualizado(s)`:''}`);
 }
 
 /* ======================= MARCAS (lista + ficha de cliente) ======================= */
@@ -5895,12 +6228,15 @@ function openModal(entity, id, prefill){
   const hasBrandField = s.fields.some(f=>f.key==='BrandId');
   const brandDefault = (hasBrandField && currentBrand!=='all' && !id) ? {BrandId: currentBrand} : {};
   const record = id ? byId(entity, id) : Object.assign({}, brandDefault, prefill||{});
-  const core = s.fields.filter(f=>!f.advanced);
-  const adv = s.fields.filter(f=>f.advanced);
-  const advHasValue = adv.some(f=>{
+  const core = s.fields.filter(f=>!f.advanced && !f.group);
+  const adv = s.fields.filter(f=>f.advanced && !f.group);
+  const metrics = s.fields.filter(f=>f.group==='metrics');
+  const meta = s.fields.filter(f=>f.group==='meta');
+  const filled = list=>list.some(f=>{
     const v = record[f.key];
     return Array.isArray(v) ? v.length>0 : (v!==undefined && v!==null && String(v).trim()!=='');
   });
+  const advHasValue = filled(adv);
   const body = document.getElementById('modalBody');
   body.innerHTML = `
     <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;">
@@ -5910,6 +6246,8 @@ function openModal(entity, id, prefill){
     <div id="aiFillNote" class="aifillnote" hidden></div>
     <form id="entityForm" novalidate>
       ${core.map(f=>fieldHtml(entity, f, record)).join('')}
+      ${metrics.length? `<details class="advsec" ${filled(metrics)?'open':''}><summary>Métricas (${metrics.length})</summary>${metrics.map(f=>fieldHtml(entity, f, record)).join('')}</details>` : ''}
+      ${meta.length? `<details class="advsec" ${filled(meta)?'open':''}><summary>Meta Ads: inversión, vídeo y cálculos</summary><div id="metaCalcBox"></div>${meta.map(f=>fieldHtml(entity, f, record)).join('')}</details>` : ''}
       ${adv.length? `<details class="advsec" id="advDetails" ${advHasValue?'open':''}><summary>Más detalles (${adv.length})</summary>${adv.map(f=>fieldHtml(entity, f, record)).join('')}</details>` : ''}
       <div class="modalfoot">
         <div>${id?`<button type="button" class="btn danger small" onclick="deleteRecord('${entity}','${id}')">Eliminar</button>`:''}</div>
@@ -5919,9 +6257,10 @@ function openModal(entity, id, prefill){
         </div>
       </div>
     </form>`;
+  if(meta.length){ document.getElementById('entityForm').addEventListener('input', updateMetaCalc); updateMetaCalc(); }
   document.getElementById('modalOverlay').classList.add('open');
 }
-function closeModal(){ document.getElementById('modalOverlay').classList.remove('open'); }
+function closeModal(){ document.getElementById('modalOverlay').classList.remove('open'); const b = document.getElementById('modalBody'); setTimeout(()=>{ if(!document.getElementById('modalOverlay').classList.contains('open')) b.classList.remove('wide'); }, 200); }
 function openConfirm(message, onYes){
   const body = document.getElementById('modalBody');
   body.innerHTML = `
@@ -5975,7 +6314,7 @@ function fieldHtml(entity, f, record){
     </div></div>`;
   }
   const type = f.type==='number'?'number':(f.type==='date'?'date':'text');
-  return `<div class="field">${labelHtml(f)}<input type="${type}" name="${f.key}" value="${esc(val)}" ${f.min?`min="${f.min}"`:''} ${f.max?`max="${f.max}"`:''} ${f.required?'required':''}></div>`;
+  return `<div class="field">${labelHtml(f)}<input type="${type}" name="${f.key}" value="${esc(val)}" ${type==='number'?'step="any"':''} ${f.min?`min="${f.min}"`:''} ${f.max?`max="${f.max}"`:''} ${f.required?'required':''}></div>`;
 }
 function revealAdvancedIfFilled(){
   const det = document.getElementById('advDetails');

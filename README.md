@@ -7,6 +7,13 @@ Planificador de contenido como página web en un solo archivo (`index.html`): ma
 - **Publicado:** conecta este repo a Netlify (Add new site → Import from GitHub). Sin build command y sin publish directory. El repo puede seguir privado.
 - **En tu ordenador:** abre `index.html` con el navegador.
 
+## Meta Ads
+
+En **Campañas** o **Resultados** → **Importar informe de Meta**: sube el CSV o Excel exportado del Administrador de anuncios
+(pestaña Anuncios → Informes → Exportar datos de la tabla). Cada anuncio queda como un resultado enlazado a su campaña, y la app
+calcula CTR, CPM, CPC, coste por compra o lead, ROAS, frecuencia, hook rate y hold rate. Volver a importar el mismo periodo
+actualiza los números en vez de duplicarlos. Moneda por defecto: USD.
+
 ## Dónde se guardan los datos
 
 1. **En el navegador**, siempre, como copia rápida.
