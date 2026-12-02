@@ -1,6 +1,6 @@
 # Naf-Planner
 
-Planificador de contenido como página web en un solo archivo (`index.html`): marcas, ideas, campañas, sprints, contenido, calendario, assets y resultados, resultados y métricas de Meta Ads. Es el lugar donde se planifica; los guiones e ideas los escribe Claude y los guarda aquí.
+Planificador de contenido como página web en un solo archivo (`index.html`): clientes, ideas, guiones, contenido (con etapas de producción, responsable y fecha límite), calendario, campañas con presupuesto, resultados y métricas de Meta Ads, reuniones e informe mensual por cliente. Es el lugar donde se planifica; los guiones e ideas los escribe Claude y los guarda aquí.
 
 ## Cómo usarlo
 
@@ -13,6 +13,15 @@ En **Campañas** o **Resultados** → **Importar informe de Meta**: sube el CSV 
 (pestaña Anuncios → Informes → Exportar datos de la tabla). Cada anuncio queda como un resultado enlazado a su campaña, y la app
 calcula CTR, CPM, CPC, coste por compra o lead, ROAS, frecuencia, hook rate y hold rate. Volver a importar el mismo periodo
 actualiza los números en vez de duplicarlos. Moneda por defecto: USD.
+
+Cada anuncio se enlaza a su **pieza** de Contenido (solo, si el anuncio en Meta se llama igual que la pieza). Las piezas en
+pauta pasan a "Publicada". Como cada pieza viene de un **guion** con su ángulo, persona y dolor, Resultados muestra
+"¿Qué está funcionando?" por ángulo, persona, dolor, tipo o guion.
+
+## Flujo de trabajo
+
+Idea → **Guion** (lo escribe Claude) → **Pieza** (Grabación → Edición → Aprobación cliente → Publicada, con responsable y
+fecha límite) → **Anuncio** importado de Meta → **Informe mensual** del cliente (imprimir o PDF, o copiar el resumen para WhatsApp).
 
 ## Dónde se guardan los datos
 

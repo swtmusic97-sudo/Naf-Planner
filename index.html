@@ -97,7 +97,7 @@ td.actions button:hover{text-decoration:underline;}
 
 /* Kanban board */
 .board{display:flex;gap:14px;overflow-x:auto;padding-bottom:10px;}
-.col{flex:0 0 250px;background:#efe9dc;border-radius:var(--radius);padding:10px;}
+.col{flex:0 0 220px;background:#efe9dc;border-radius:var(--radius);padding:10px;}
 .col h4{font:700 .74rem "Courier New",monospace;text-transform:uppercase;letter-spacing:.05em;
   color:var(--muted);padding:6px 6px 10px;display:flex;justify-content:space-between;}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
@@ -250,6 +250,73 @@ details.advsec .field:last-child{margin-bottom:0;}
 #modalOverlay.open .modal{transform:translateY(0);opacity:1;}
 #toastMsg{transition:opacity .2s ease, transform .2s ease;}
 #errBanner{animation:fadeInUp .2s ease;}
+
+/* ---- Guiones, producción, informe, reuniones ---- */
+.pbar.over i{background:var(--red);}
+.filters{display:flex;gap:8px;align-items:flex-start;flex-wrap:wrap;}
+.filters .searchbox{flex:1 1 240px;width:auto;}
+.ownersel{padding:9px 10px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);font-size:.86rem;}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px;}
+.tabs button{border:1px solid var(--line);background:var(--surface);border-radius:99px;padding:5px 12px;font-size:.8rem;cursor:pointer;color:var(--ink);}
+.tabs button.on{background:var(--ink);color:var(--surface);border-color:var(--ink);}
+.scriptgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px;}
+.scard{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px;display:flex;flex-direction:column;gap:8px;min-width:0;}
+.scard .sct{font-weight:700;cursor:pointer;line-height:1.3;}
+.scard .sct:hover{text-decoration:underline;}
+.scard .meta{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:.76rem;color:var(--muted);}
+.scard blockquote{margin:0;padding:6px 10px;border-left:3px solid var(--blue);font-size:.86rem;background:var(--paper);overflow-wrap:anywhere;}
+.spd{font-size:.8rem;color:var(--muted);overflow-wrap:anywhere;}
+.sfoot{font-size:.76rem;color:var(--muted);display:flex;flex-direction:column;gap:4px;margin-top:auto;}
+.mchips{display:flex;gap:8px;flex-wrap:wrap;}
+.mchips .hl{font-weight:700;color:var(--ink);}
+.sbtns{display:flex;gap:6px;flex-wrap:wrap;}
+.scriptbody{white-space:pre-wrap;font:inherit;font-size:.9rem;line-height:1.55;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:12px;max-height:55vh;overflow:auto;margin:0 0 10px;overflow-wrap:anywhere;}
+textarea.big{min-height:260px;}
+.sref{font-size:.72rem;color:var(--muted);margin-top:4px;overflow-wrap:anywhere;}
+.sref.warn{color:var(--amber);}
+.ideabtns{display:flex;gap:6px;margin-top:6px;}
+.ideabtns .btn{flex:1;}
+.calpill.done{opacity:.6;}
+table.perf tr.best td, .report tr.best td{background:rgba(46,125,50,.08);}
+.unlinked{margin-top:12px;font-size:.84rem;}
+.unlinked summary{cursor:pointer;color:var(--amber);font-weight:600;}
+.linkrow{display:grid;grid-template-columns:1fr minmax(160px,240px);gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line);}
+.linkrow span{overflow-wrap:anywhere;}
+.linkrow select{width:100%;}
+@media(max-width:600px){.linkrow{grid-template-columns:1fr;}}
+.budget{margin:10px 0;font-size:.82rem;}
+.budget .bl{display:flex;justify-content:space-between;gap:8px;margin-bottom:4px;flex-wrap:wrap;}
+.budget .pace{margin-top:5px;color:var(--muted);font-size:.76rem;}
+.meet{cursor:pointer;}
+.meet .mh{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline;}
+.meet .mh h3{margin:0;}
+.meet .mb p{margin:4px 0 8px;white-space:pre-wrap;font-size:.88rem;}
+.meet .mb b{font-size:.76rem;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);}
+.rctl{display:flex;gap:8px;flex-wrap:wrap;align-items:center;}
+.rctl select,.rctl input{padding:8px 10px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);font-size:.86rem;}
+.report{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;}
+.report header h2{margin:4px 0 16px;}
+.report section{margin-top:20px;}
+.report section h3{border-bottom:1px solid var(--line);padding-bottom:6px;}
+.report ul{margin:6px 0;padding-left:18px;font-size:.9rem;line-height:1.6;}
+.rkpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;}
+.rkpis div{border:1px solid var(--line);border-radius:var(--radius);padding:10px;}
+.rkpis b{display:block;font-size:1.25rem;}
+.rkpis span{font-size:.74rem;color:var(--muted);}
+.rcamp{margin:8px 0;font-size:.9rem;}
+.rnote{font-size:.74rem;color:var(--muted);}
+.impscroll{max-height:320px;overflow:auto;}
+.prodtable .badge{white-space:nowrap;}
+.prodtable td{vertical-align:top;}
+.impstory{max-width:200px;font-size:.8rem;padding:4px;}
+.quicklinks{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px;}
+@media print{
+  #sidebar,#menuToggle,.noprint,#toastMsg,#modalOverlay{display:none!important;}
+  body,#app,#content{background:#fff!important;display:block!important;}
+  #content{margin:0!important;padding:0!important;max-width:none!important;}
+  .report{border:none;padding:0;}
+  .report tr,.report li{break-inside:avoid;}
+}
 </style>
 </head>
 <body>
@@ -259,13 +326,13 @@ details.advsec .field:last-child{margin-bottom:0;}
 <div id="app">
   <aside id="sidebar">
     <div class="brand">
-      <span class="mono">Content Planner</span>
+      <span class="mono">Naf Planner</span>
       <h1>Inicio</h1>
     </div>
     <div class="brandbar">
-      <label class="mono">Marca / negocio</label>
+      <label class="mono">Cliente</label>
       <select id="brandSwitch" onchange="currentBrand=this.value;renderApp();"></select>
-      <button type="button" class="btn secondary small" onclick="openModal('brands')">+ Nueva marca</button>
+      <button type="button" class="btn secondary small" onclick="openModal('brands')">+ Nuevo cliente</button>
     </div>
     <nav id="navList"></nav>
     <div class="foot">
@@ -274,7 +341,7 @@ details.advsec .field:last-child{margin-bottom:0;}
       <input type="file" id="importFile" accept=".json" style="display:none" onchange="importAll(event)">
       <button onclick="openImportPasteModal()">…o pegar JSON aquí</button>
       <button id="syncStatus" onclick="onSyncStatusClick()" style="text-align:left;">☁ Guardar en la nube (desactivado)</button>
-      <div class="mono" style="color:#5a6a5f;font-size:.66rem;margin-top:8px;text-align:center;" title="Compara esto con lo que Claude te diga en el chat para saber si este link ya tiene el código más reciente.">BUILD 2026-12-02.3</div>
+      <div class="mono" style="color:#5a6a5f;font-size:.66rem;margin-top:8px;text-align:center;" title="Compara esto con lo que Claude te diga en el chat para saber si este link ya tiene el código más reciente.">BUILD 2026-12-02.4</div>
     </div>
   </aside>
 
@@ -410,7 +477,7 @@ function stripImages(chats){
 function cloudPayload(){
   return { app:'naf-planner', version:1, updatedAt:new Date().toISOString(), DB, CHATS, IMG_CHATS:stripImages(IMG_CHATS) };
 }
-function emptyDB(){ return { brands:[], signals:[], campaigns:[], sprints:[], stories:[], assets:[], results:[] }; }
+function emptyDB(){ return { brands:[], signals:[], campaigns:[], sprints:[], stories:[], scripts:[], assets:[], results:[], meetings:[] }; }
 function hasLocalData(){ return Object.values(DB).some(a=>Array.isArray(a)&&a.length) || CHATS.length || IMG_CHATS.length; }
 async function applyCloudPayload(p){
   DB = Object.assign(emptyDB(), p.DB||{});
@@ -617,16 +684,17 @@ function brandColorHex(b){ return (b && BRAND_COLOR_HEX[b.Color]) || '#8a9189'; 
 
 /* ======================= SCHEMA ======================= */
 const SCHEMA = {
-  brands: { label:'Marcas', singular:'Marca', titleField:'Name',
+  brands: { label:'Clientes', singular:'Cliente', titleField:'Name',
     fields:[
-      {key:'Name', label:'Marca / negocio', type:'text', required:true, hint:'El nombre del negocio o marca para la que planificas contenido.'},
+      {key:'Name', label:'Cliente / marca', type:'text', required:true, hint:'El nombre del negocio o marca del cliente.'},
       {key:'Color', label:'Color', type:'select', options:BRAND_COLORS, defaultFirst:true, hint:'Para reconocerla rápido en el menú y las tarjetas.'},
+      {key:'FilesUrl', label:'Carpeta de archivos (enlace)', type:'text', hint:'Enlace a la carpeta del cliente en Drive, Dropbox u OneDrive. Aparece como botón en su ficha.'},
       {key:'Notes', label:'Notas', type:'textarea', advanced:true, hint:'Cualquier contexto que quieras recordar sobre este negocio.'},
     ]},
   signals: { label:'Ideas', singular:'Idea', titleField:'Signal',
     fields:[
       {key:'Signal', label:'Idea / señal', type:'text', required:true, hint:'Un nombre corto para esta señal, el que reconocerás luego en una lista.'},
-      {key:'BrandId', label:'Marca', type:'relation', relationTo:'brands', hint:'A qué marca o negocio pertenece.'},
+      {key:'BrandId', label:'Cliente', type:'relation', relationTo:'brands', hint:'A qué cliente pertenece.'},
       {key:'ExactWords', label:'Palabras exactas', type:'textarea', hint:'Lo que la audiencia dijo, tal cual, sin pulir. Cópialo de una reseña o comentario real.'},
       {key:'Strength', label:'Fuerza (1-5)', type:'number', min:1, max:5, hint:'Qué tan reutilizable/potente es esta idea. 4-5 = úsala pronto.'},
       {key:'Source', label:'Fuente', type:'text', advanced:true, hint:'Dónde lo escuchaste: reseña, comentario, mensaje de un cliente.'},
@@ -639,55 +707,75 @@ const SCHEMA = {
   campaigns: { label:'Campañas', singular:'Campaña', titleField:'Campaign',
     fields:[
       {key:'Campaign', label:'Campaña', type:'text', required:true, hint:'El nombre con el que vas a identificar esta campaña.'},
-      {key:'BrandId', label:'Marca', type:'relation', relationTo:'brands', hint:'A qué marca o negocio pertenece.'},
+      {key:'BrandId', label:'Cliente', type:'relation', relationTo:'brands', hint:'A qué cliente pertenece.'},
       {key:'Objective', label:'Objetivo', type:'text', hint:'Qué quieres lograr con esta campaña.'},
       {key:'Status', label:'Estado', type:'select', options:['Planeando','Activa','Pausada','Completa'], defaultFirst:true, hint:'En qué punto está la campaña.'},
+      {key:'Budget', label:'Presupuesto de pauta', type:'number', hint:'Lo que se invierte en anuncios en esta campaña (total del periodo). Se compara con lo gastado según los informes de Meta.'},
+      {key:'StartDate', label:'Fecha inicio', type:'date', hint:'Cuándo arranca. Con la fecha fin, sirve para saber si el gasto va al ritmo.'},
+      {key:'EndDate', label:'Fecha fin', type:'date', hint:'Cuándo termina o se revisa.'},
       {key:'Offer', label:'Oferta', type:'text', advanced:true, hint:'Lo que ofreces concretamente.'},
       {key:'Audience', label:'Audiencia', type:'text', advanced:true, hint:'A quién le hablas en esta campaña.'},
       {key:'Promise', label:'Promesa', type:'text', advanced:true, hint:'El resultado que prometes.'},
       {key:'CTA', label:'CTA', type:'text', advanced:true, hint:'La acción concreta que pides.'},
-      {key:'StartDate', label:'Fecha inicio', type:'date', advanced:true, hint:'Cuándo arranca.'},
-      {key:'EndDate', label:'Fecha fin', type:'date', advanced:true, hint:'Cuándo termina o se revisa.'},
       {key:'PrimaryKPI', label:'KPI principal', type:'text', advanced:true, hint:'La métrica que decide si funcionó.'},
       {key:'Target', label:'Objetivo numérico', type:'number', advanced:true, hint:'La meta numérica de ese KPI.'},
     ]},
-  sprints: { label:'Sprints', singular:'Sprint', titleField:'Sprint',
+  stories: { label:'Contenido', singular:'Pieza', titleField:'Story',
     fields:[
-      {key:'Sprint', label:'Sprint', type:'text', required:true, hint:'Un nombre corto para esta semana de trabajo.'},
-      {key:'BrandId', label:'Marca', type:'relation', relationTo:'brands', hint:'A qué marca o negocio pertenece.'},
-      {key:'WeekOf', label:'Semana de', type:'date', hint:'El inicio de la semana que cubre.'},
-      {key:'Capacity', label:'Capacidad', type:'number', hint:'Cuántas piezas puedes publicar realmente esta semana.'},
-      {key:'Status', label:'Estado', type:'select', options:['Planeando','Activa','Completa'], defaultFirst:true, hint:'Solo un sprint debería estar "Activa" por marca a la vez.'},
-      {key:'Focus', label:'Foco', type:'text', advanced:true, hint:'La historia madre o tema de este sprint.'},
-      {key:'Campaign', label:'Campaña', type:'relation', relationTo:'campaigns', advanced:true, hint:'A qué campaña pertenece, si aplica.'},
-      {key:'PlannedPieces', label:'Piezas planeadas', type:'number', advanced:true, hint:'Cuántas te comprometiste a producir.'},
-      {key:'ShippedPieces', label:'Piezas publicadas', type:'number', advanced:true, hint:'Cuántas ya publicaste.'},
-    ]},
-  stories: { label:'Contenido', singular:'Historia', titleField:'Story',
-    fields:[
-      {key:'Story', label:'Historia', type:'text', required:true, hint:'El nombre de esta pieza de contenido.'},
-      {key:'BrandId', label:'Marca', type:'relation', relationTo:'brands', hint:'A qué marca o negocio pertenece.'},
-      {key:'Channel', label:'Canal', type:'select', options:['Instagram','TikTok','Facebook','YouTube','Email','Blog','Otro'], hint:'Dónde se publica.'},
-      {key:'Stage', label:'Etapa', type:'select', options:['Idea','Redacción','Lista','Programada','Publicada','Archivada'], defaultFirst:true, hint:'Puedes moverla desde el selector de la tarjeta en el tablero.'},
+      {key:'Story', label:'Pieza', type:'text', required:true, hint:'El nombre de esta pieza de contenido o anuncio. Usa el mismo nombre que el anuncio en Meta para que se enlacen solos al importar.'},
+      {key:'BrandId', label:'Cliente', type:'relation', relationTo:'brands', hint:'A qué cliente pertenece.'},
+      {key:'Stage', label:'Etapa', type:'select', options:['Idea','Guion','Grabación','Edición','Aprobación cliente','Lista','Programada','Publicada','Archivada'], defaultFirst:true, hint:'En qué punto de la producción está. También puedes moverla en el tablero.'},
+      {key:'ScriptId', label:'Guion', type:'relation', relationTo:'scripts', hint:'El guion o creatividad del que sale esta pieza.'},
+      {key:'Owner', label:'Responsable', type:'text', suggest:true, hint:'Quién tiene que mover esta pieza ahora: quien graba, edita o aprueba.'},
+      {key:'DueDate', label:'Fecha límite', type:'date', hint:'Para cuándo tiene que estar el paso actual.'},
+      {key:'Channel', label:'Canal', type:'select', options:['Instagram','TikTok','Facebook','YouTube','WhatsApp','Email','Blog','Otro'], hint:'Dónde se publica.'},
       {key:'PublishDate', label:'Fecha de publicación', type:'date', hint:'Cuándo sale. Controla dónde aparece en el Calendario.'},
-      {key:'Signal', label:'Idea de origen', type:'relation', relationTo:'signals', advanced:true, hint:'La señal de audiencia que originó esta historia.'},
-      {key:'Campaign', label:'Campaña', type:'relation', relationTo:'campaigns', advanced:true, hint:'La campaña a la que pertenece.'},
-      {key:'Sprint', label:'Sprint', type:'relation', relationTo:'sprints', advanced:true, hint:'La semana en la que la planeas.'},
-      {key:'ParentStory', label:'Historia madre', type:'relation', relationTo:'stories', advanced:true, hint:'Si es una derivada de otra historia, enlázala aquí.'},
+      {key:'Campaign', label:'Campaña', type:'relation', relationTo:'campaigns', hint:'La campaña a la que pertenece.'},
       {key:'Format', label:'Formato', type:'select', options:['Reel/Short','Carrusel','Post estático','Story','Live','Formato largo','Email','Blog'], advanced:true, hint:'El formato concreto.'},
-      {key:'Promise', label:'Promesa', type:'text', advanced:true, hint:'Qué le prometes al espectador.'},
+      {key:'Signal', label:'Idea de origen', type:'relation', relationTo:'signals', advanced:true, hint:'La idea de la audiencia que originó esta pieza.'},
       {key:'Hook', label:'Hook', type:'text', advanced:true, hint:'Las primeras palabras o imagen que frenan el scroll.'},
       {key:'CTA', label:'CTA', type:'text', advanced:true, hint:'La única acción que pides.'},
+      {key:'Promise', label:'Promesa', type:'text', advanced:true, hint:'Qué le prometes al espectador.'},
       {key:'NextAction', label:'Próxima acción', type:'text', advanced:true, hint:'El siguiente paso concreto para avanzar.'},
-      {key:'DerivativeStatus', label:'Tipo', type:'select', options:['Madre','Derivada','Independiente'], advanced:true, hint:'Madre origina otras piezas; Derivada viene de otra historia.'},
-      {key:'AccessibilityCheck', label:'Accesibilidad', type:'select', options:['Pendiente','Hecha'], advanced:true, hint:'Si ya revisaste subtítulos o contraste antes de publicar.'},
-      {key:'Script', label:'Guion completo', type:'textarea', advanced:true, hint:'El guion final, por ejemplo el que te escriba Claude.'},
-      {key:'ImagePrompts', label:'Prompts de imagen', type:'textarea', advanced:true, hint:'Los prompts para generar las creatividades en imagen.'},
+      {key:'FileUrl', label:'Archivo (enlace)', type:'text', advanced:true, hint:'Enlace al video o diseño final.'},
+      {key:'ParentStory', label:'Pieza madre', type:'relation', relationTo:'stories', advanced:true, hint:'Si es una versión o recorte de otra pieza, enlázala aquí.'},
+      {key:'AccessibilityCheck', label:'Subtítulos y contraste', type:'select', options:['Pendiente','Hecha'], advanced:true, hint:'Si ya revisaste subtítulos o contraste antes de publicar.'},
     ]},
-  assets: { label:'Proof & Assets', singular:'Asset', titleField:'Asset',
+  scripts: { label:'Guiones', singular:'Guion', titleField:'Title',
     fields:[
-      {key:'Asset', label:'Asset', type:'text', required:true, hint:'Un nombre corto para identificar esta prueba o material.'},
-      {key:'BrandId', label:'Marca', type:'relation', relationTo:'brands', hint:'A qué marca o negocio pertenece.'},
+      {key:'Title', label:'Título', type:'text', required:true, hint:'Nombre corto, por ejemplo "Miedo a quedar artificial · Botox".'},
+      {key:'BrandId', label:'Cliente', type:'relation', relationTo:'brands', hint:'A qué cliente pertenece.'},
+      {key:'Kind', label:'Tipo', type:'select', options:['Video UGC','Video de marca','Imagen','Carrusel','Texto de anuncio'], defaultFirst:true, hint:'Qué tipo de creatividad es.'},
+      {key:'Status', label:'Estado', type:'select', options:['Borrador','Aprobado','Descartado'], defaultFirst:true, hint:'Aprobado = listo para producir.'},
+      {key:'Angle', label:'Ángulo', type:'select', options:['Problema / dolor','Identidad','Mecanismo','Beneficio / resultado','Rompe-objeciones','Emocional','Estatus / aspiracional','Miedo / pérdida','Tiempo / comodidad','Precio / valor','Comparación','Rompe-mitos','Otro'], hint:'Desde dónde entra el anuncio (los 12 ángulos de AvatarHype).'},
+      {key:'Persona', label:'Persona (a quién le habla)', type:'text', suggest:true, hint:'El tipo de cliente al que va dirigido, por ejemplo "Mujer 35-45 que trabaja y no tiene tiempo".'},
+      {key:'Pain', label:'Dolor o deseo', type:'text', suggest:true, hint:'El problema o deseo concreto desde el que entra.'},
+      {key:'Hook', label:'Hook', type:'text', hint:'Las primeras palabras: lo que frena el scroll.'},
+      {key:'Body', label:'Guion completo', type:'textarea', big:true, hint:'El guion entero (o los prompts, si es una creatividad en imagen).'},
+      {key:'CTA', label:'CTA', type:'text', advanced:true, hint:'La acción que pide.'},
+      {key:'Awareness', label:'Nivel de consciencia', type:'select', options:['1 · No sabe que tiene el problema','2 · Conoce el problema','3 · Conoce soluciones','4 · Conoce el producto','5 · Listo para comprar'], advanced:true, hint:'Qué tanto sabe la audiencia antes de ver el anuncio.'},
+      {key:'Campaign', label:'Campaña', type:'relation', relationTo:'campaigns', advanced:true, hint:'Para qué campaña se escribió.'},
+      {key:'Signal', label:'Idea de origen', type:'relation', relationTo:'signals', advanced:true, hint:'La idea de la audiencia de la que sale.'},
+      {key:'WrittenOn', label:'Escrito el', type:'date', autoToday:true, advanced:true, hint:'Cuándo se escribió.'},
+      {key:'WhyItConverts', label:'Por qué convierte', type:'textarea', advanced:true, hint:'El razonamiento: ángulo, mecanismo o gatillo usado.'},
+      {key:'Notes', label:'Notas', type:'textarea', advanced:true, hint:'Cambios pedidos por el cliente, variantes, etc.'},
+    ]},
+  meetings: { label:'Reuniones', singular:'Reunión', titleField:'Title',
+    fields:[
+      {key:'Title', label:'Tema', type:'text', required:true, hint:'Por ejemplo "Campaña de diciembre".'},
+      {key:'BrandId', label:'Cliente', type:'relation', relationTo:'brands', hint:'Con qué cliente fue.'},
+      {key:'Date', label:'Fecha', type:'date', autoToday:true, hint:'Cuándo fue (o será).'},
+      {key:'Agreements', label:'Acuerdos', type:'textarea', hint:'Lo que se decidió.'},
+      {key:'NextSteps', label:'Próximos pasos', type:'textarea', hint:'Quién hace qué y para cuándo. Aparece en el informe mensual.'},
+      {key:'Notes', label:'Notas', type:'textarea', advanced:true, hint:'Todo lo demás que se habló.'},
+      {key:'Attendees', label:'Asistentes', type:'text', advanced:true, hint:'Quién estuvo.'},
+      {key:'Campaign', label:'Campaña', type:'relation', relationTo:'campaigns', advanced:true, hint:'Si fue sobre una campaña concreta.'},
+      {key:'DocUrl', label:'Documento (enlace)', type:'text', advanced:true, hint:'Enlace al acta o documento de la reunión.'},
+    ]},
+  assets: { label:'Pruebas y material', singular:'Prueba o material', titleField:'Asset',
+    fields:[
+      {key:'Asset', label:'Nombre', type:'text', required:true, hint:'Un nombre corto para identificar esta prueba o material.'},
+      {key:'BrandId', label:'Cliente', type:'relation', relationTo:'brands', hint:'A qué cliente pertenece.'},
       {key:'Type', label:'Tipo', type:'select', options:['Cita','Captura de pantalla','Video','Estadística','Testimonio','Imagen','Otro'], defaultFirst:true, hint:'Qué clase de material es.'},
       {key:'RightsStatus', label:'Estado de derechos', type:'select', options:['Autorizado','Pendiente','Restringido','Propio'], defaultFirst:true, hint:'Nunca uses en contenido publicado algo "Pendiente" o "Restringido".'},
       {key:'Source', label:'Fuente', type:'text', advanced:true, hint:'De dónde salió.'},
@@ -695,14 +783,14 @@ const SCHEMA = {
       {key:'FileOrUrl', label:'Archivo o URL', type:'text', advanced:true, hint:'Dónde está guardado.'},
       {key:'CapturedOn', label:'Capturado el', type:'date', autoToday:true, advanced:true, hint:'Cuándo lo conseguiste.'},
       {key:'Expiry', label:'Expira', type:'date', advanced:true, hint:'Si el permiso tiene fecha límite.'},
-      {key:'RelatedStories', label:'Historias relacionadas', type:'multirelation', relationTo:'stories', advanced:true, hint:'Dónde se usa este asset.'},
+      {key:'RelatedStories', label:'Piezas relacionadas', type:'multirelation', relationTo:'stories', advanced:true, hint:'Dónde se usa este asset.'},
       {key:'Notes', label:'Notas', type:'textarea', advanced:true, hint:'Cualquier detalle adicional.'},
     ]},
   results: { label:'Resultados', singular:'Resultado', titleField:'Result',
     fields:[
       {key:'Result', label:'Resultado', type:'text', required:true, hint:'Un nombre corto para este registro.'},
-      {key:'BrandId', label:'Marca', type:'relation', relationTo:'brands', hint:'A qué marca o negocio pertenece.'},
-      {key:'Story', label:'Historia', type:'relation', relationTo:'stories', hint:'La pieza publicada que estás midiendo.'},
+      {key:'BrandId', label:'Cliente', type:'relation', relationTo:'brands', hint:'A qué cliente pertenece.'},
+      {key:'Story', label:'Pieza', type:'relation', relationTo:'stories', hint:'La pieza (el video o diseño) que estás midiendo. Así se sabe de qué guion y ángulo salió.'},
       {key:'Campaign', label:'Campaña', type:'relation', relationTo:'campaigns', hint:'La campaña a la que pertenece. Al importar de Meta se rellena sola.'},
       {key:'Verdict', label:'Veredicto', type:'select', options:['Reutilizar','Refinar','Retirar'], hint:'La lección accionable. Déjalo vacío si aún no lo has decidido.'},
       {key:'ReachOrViews', label:'Alcance / vistas', type:'number', group:'metrics', hint:'Cuántas personas la vieron. En Meta: Alcance.'},
@@ -732,18 +820,20 @@ const SCHEMA = {
 const NAV_PRIMARY = [
   {view:'desk', label:'Inicio'},
   {view:'signals', label:'Ideas', entity:'signals'},
+  {view:'scripts', label:'Guiones', entity:'scripts'},
   {view:'stories', label:'Contenido', entity:'stories'},
+  {view:'campaigns', label:'Campañas', entity:'campaigns'},
   {view:'results', label:'Resultados', entity:'results'},
+  {view:'report', label:'Informe mensual'},
+  {view:'brands', label:'Clientes', entity:'brands'},
 ];
 const NAV_ADV = [
-  {view:'campaigns', label:'Campañas', entity:'campaigns'},
-  {view:'sprints', label:'Sprints', entity:'sprints'},
-  {view:'assets', label:'Proof & Assets', entity:'assets'},
-  {view:'brands', label:'Marcas', entity:'brands'},
+  {view:'meetings', label:'Reuniones', entity:'meetings'},
+  {view:'assets', label:'Pruebas y material', entity:'assets'},
 ];
 
 /* ======================= STATE ======================= */
-let DB = { brands:[], signals:[], campaigns:[], sprints:[], stories:[], assets:[], results:[] };
+let DB = { brands:[], signals:[], campaigns:[], sprints:[], stories:[], scripts:[], assets:[], results:[], meetings:[] };
 let CHATS = [];
 let IMG_CHATS = [];
 let currentView = 'desk';
@@ -862,7 +952,7 @@ function inBrand(rec){ return currentBrand==='all' || rec.BrandId===currentBrand
 function renderBrandSwitcher(){
   const el = document.getElementById('brandSwitch');
   if(!el) return;
-  el.innerHTML = `<option value="all">Todas las marcas</option>` +
+  el.innerHTML = `<option value="all">Todos los clientes</option>` +
     DB.brands.map(b=>`<option value="${b.id}">${esc(b.Name)}</option>`).join('');
   el.value = currentBrand;
 }
@@ -871,6 +961,7 @@ function renderNav(){
   const item = n => {
     let cnt = '';
     if(n.entity==='brands') cnt = DB.brands.length;
+    else if(n.entity==='scripts') cnt = DB.scripts.filter(inBrand).filter(x=>x.Status!=='Descartado').length;
     else if(n.entity) cnt = DB[n.entity].filter(inBrand).length;
     return `<button class="navbtn ${(currentView===n.view || (n.view==='brands' && currentView==='brandProfile'))?'active':''}" onclick="switchView('${n.view}')">
       <span>${esc(n.label)}</span>${n.entity?`<span class="cnt">${cnt}</span>`:''}
@@ -887,14 +978,19 @@ function switchView(v){
 }
 function renderApp(){
   renderBrandSwitcher();
+  const sideTitle = document.querySelector('#sidebar .brand h1');
+  if(sideTitle) sideTitle.textContent = currentBrand==='all' ? 'Todos los clientes' : titleOf('brands', currentBrand);
   renderNav();
+  if(migrateData()) persistDB();
   const c = document.getElementById('content');
   if(currentView==='desk') c.innerHTML = viewDesk();
+  else if(currentView==='scripts') c.innerHTML = viewScripts();
+  else if(currentView==='meetings') c.innerHTML = viewMeetings();
+  else if(currentView==='report') c.innerHTML = viewReport();
   else if(currentView==='signals') c.innerHTML = viewSignals();
   else if(currentView==='stories') c.innerHTML = viewStories();
   else if(currentView==='results') c.innerHTML = viewResults();
   else if(currentView==='campaigns') c.innerHTML = viewCampaigns();
-  else if(currentView==='sprints') c.innerHTML = viewGenericTable('sprints', ['Sprint','WeekOf','Capacity','Status']);
   else if(currentView==='assets') c.innerHTML = viewGenericTable('assets', ['Asset','Type','RightsStatus','Source']);
   else if(currentView==='brands') c.innerHTML = viewBrands();
   else if(currentView==='brandProfile') c.innerHTML = viewBrandProfile(editingBrandId);
@@ -949,18 +1045,25 @@ function quickPublishDate(id, iso){ const r = byId('stories', id); if(r){ r.Publ
 function suggestedActions(){
   const actions = [];
   if(!DB.brands.length){
-    actions.push({text:'Si planificas contenido para varias marcas o negocios, créalas aquí para mantenerlo todo organizado. Si es solo para uno, puedes ignorar esto.', label:'+ Nueva marca', action:"openModal('brands')"});
+    actions.push({text:'Crea tu primer cliente para empezar a organizar su trabajo.', label:'+ Nuevo cliente', action:"openModal('brands')"});
   }
   const sig = DB.signals.filter(inBrand);
   const sto = DB.stories.filter(inBrand);
-  const spr = DB.sprints.filter(inBrand);
   const res = DB.results.filter(inBrand);
   if(!sig.length && currentBrand!=='all'){
     actions.push({text:'Aún no tienes ninguna idea capturada para esta marca. Anota algo que un cliente o seguidor haya dicho.', label:'+ Nueva idea', action:"openModal('signals')"});
   }
-  const activeSprint = spr.find(s=>s.Status==='Activa');
-  if(!activeSprint && currentBrand!=='all'){
-    actions.push({text:'No tienes un sprint activo esta semana. Define tu capacidad antes de comprometerte a publicar.', label:'+ Nuevo sprint', action:"openModal('sprints')"});
+  const overdue = sto.filter(isOverdue);
+  if(overdue.length){
+    actions.push({text:`${overdue.length} pieza(s) atrasada(s): ${overdue.slice(0,3).map(s=>s.Story).join(', ')}${overdue.length>3?'…':''}.`, label:'Ver contenido', action:"storyMode='board';switchView('stories')"});
+  }
+  const waiting = sto.filter(s=>s.Stage==='Aprobación cliente');
+  if(waiting.length){
+    actions.push({text:`${waiting.length} pieza(s) esperando aprobación del cliente.`, label:'Ver contenido', action:"switchView('stories')"});
+  }
+  const unlinkedAds = res.filter(r=>isAdResult(r) && !r.Story);
+  if(unlinkedAds.length){
+    actions.push({text:`${unlinkedAds.length} anuncio(s) importado(s) sin enlazar a su pieza: no cuentan en "qué ángulo gana".`, label:'Enlazar', action:"switchView('results')"});
   }
   const strongUnused = sig.filter(s=>Number(s.Strength)>=4 && s.Status!=='Archivada' && s.Status!=='Moldeada');
   if(strongUnused.length){
@@ -983,40 +1086,30 @@ function suggestedActions(){
 function viewDesk(){
   const sto = DB.stories.filter(inBrand);
   const sig = DB.signals.filter(inBrand);
-  const spr = DB.sprints.filter(inBrand);
   const res = DB.results.filter(inBrand);
-  const activeSprint = spr.find(s=>s.Status==='Activa');
+  const inProd = sto.filter(s=>!DONE_STAGES.includes(s.Stage) && s.Stage!=='Idea').sort((a,b)=>(a.DueDate||'9999').localeCompare(b.DueDate||'9999'));
   const strongSignals = sig.filter(s=>Number(s.Strength)>=4 && s.Status!=='Archivada').sort((a,b)=>(b.Strength||0)-(a.Strength||0));
   const nextToShip = sto.filter(s=>s.Stage==='Lista'||s.Stage==='Programada').sort((a,b)=>(a.PublishDate||'9999').localeCompare(b.PublishDate||'9999'));
   const reuseQueue = res.filter(r=>r.Verdict==='Reutilizar' || (r.RepurposeQueue&&r.RepurposeQueue.trim()));
   const recentLessons = [...res].sort((a,b)=>(b.PublishedOn||'').localeCompare(a.PublishedOn||'')).slice(0,5);
 
-  let sprintBlock = '<p class="empty">No hay ningún sprint activo. Crea uno en Sprints.</p>';
-  if(activeSprint){
-    const cap = Number(activeSprint.Capacity)||0;
-    const shipped = Number(activeSprint.ShippedPieces)||0;
-    const pct = cap>0 ? Math.min(100, Math.round(shipped/cap*100)) : 0;
-    sprintBlock = `
-      <div style="margin-bottom:8px;"><strong>${esc(activeSprint.Sprint)}</strong>
-        <span class="badge blue" style="margin-left:6px;">${esc(activeSprint.WeekOf?fmtDate(activeSprint.WeekOf):'')}</span></div>
-      <div style="background:#efe9dc;border-radius:20px;height:10px;overflow:hidden;margin-bottom:6px;">
-        <div style="background:var(--blue);height:100%;width:${pct}%;"></div>
-      </div>
-      <div style="font-size:.78rem;color:var(--muted);">${shipped} publicadas de ${cap} de capacidad</div>`;
-  }
+  const prodBlock = inProd.length ? `<div class="scrollx"><table class="prodtable"><tbody>${inProd.slice(0,7).map(s=>`
+        <tr onclick="openModal('stories','${s.id}')" style="cursor:pointer;"><td>${esc(s.Story)}${currentBrand==='all'&&s.BrandId?`<div class="sref">${esc(titleOf('brands',s.BrandId))}</div>`:''}</td><td><span class="badge">${esc(s.Stage)}</span></td>
+        <td>${s.Owner?esc(s.Owner):'<span style="color:var(--muted)">sin responsable</span>'}</td><td style="text-align:right;">${dueBadge(s)}</td></tr>`).join('')}</tbody></table></div>${inProd.length>7?`<p class="rnote">…y ${inProd.length-7} más en Contenido.</p>`:''}`
+    : '<p class="empty">Nada en producción ahora mismo.</p>';
 
-  const brandLabel = currentBrand==='all' ? 'todas las marcas' : esc(titleOf('brands', currentBrand));
+  const brandLabel = currentBrand==='all' ? 'todos los clientes' : esc(titleOf('brands', currentBrand));
 
   return `
   <div class="viewhead">
-    <div><span class="mono eyebrow">Listen → Shape → Ship → Learn · ${brandLabel}</span><h2>Inicio</h2></div>
+    <div><span class="mono eyebrow">Escuchar → Crear → Publicar → Aprender · ${brandLabel}</span><h2>Inicio</h2></div>
   </div>
   <div class="panel suggestpanel">
     <h3>¿Qué hago ahora?</h3>
     ${suggestedActions().map(a=>`<div class="suggestrow"><span>${esc(a.text)}</span><button class="btn small" onclick="${a.action}">${esc(a.label)}</button></div>`).join('')}
   </div>
   <div class="grid2">
-    <div class="panel"><h3>Sprint actual</h3>${sprintBlock}</div>
+    <div class="panel"><h3>En producción</h3>${prodBlock}</div>
     <div class="panel"><h3>Ideas fuertes sin usar</h3>
       ${strongSignals.length? `<table><tbody>${strongSignals.slice(0,6).map(s=>`
         <tr><td>${esc(s.Signal)}</td><td class="mono" style="text-align:right;">★${esc(s.Strength||'')}</td></tr>`).join('')}</tbody></table>`
@@ -1047,13 +1140,14 @@ function brandSummaryTable(){
   const rows = DB.brands.map(b=>{
     const s = DB.signals.filter(x=>x.BrandId===b.id && Number(x.Strength)>=4).length;
     const n = DB.stories.filter(x=>x.BrandId===b.id && (x.Stage==='Lista'||x.Stage==='Programada')).length;
-    const sp = DB.sprints.find(x=>x.BrandId===b.id && x.Status==='Activa');
+    const prod = DB.stories.filter(x=>x.BrandId===b.id && !DONE_STAGES.includes(x.Stage) && x.Stage!=='Idea');
+    const late = prod.filter(isOverdue).length;
     return `<tr><td><span class="brandtag" style="background:${brandColorHex(b)}"></span>${esc(b.Name)}</td>
-      <td>${s}</td><td>${n}</td><td>${sp?esc(sp.Sprint):'—'}</td></tr>`;
+      <td>${s}</td><td>${prod.length}</td><td>${late?`<span class="badge red">${late}</span>`:'0'}</td><td>${n}</td></tr>`;
   }).join('');
-  return `<div class="panel" style="margin-top:18px;"><h3>Resumen por marca</h3>
-    <table><thead><tr><th>Marca</th><th>Ideas fuertes</th><th>Próximo a publicar</th><th>Sprint activo</th></tr></thead>
-    <tbody>${rows}</tbody></table></div>`;
+  return `<div class="panel" style="margin-top:18px;"><h3>Resumen por cliente</h3>
+    <div class="scrollx"><table><thead><tr><th>Cliente</th><th>Ideas fuertes</th><th>En producción</th><th>Atrasadas</th><th>Listas para publicar</th></tr></thead>
+    <tbody>${rows}</tbody></table></div></div>`;
 }
 
 /* ======================= IDEAS (Signal Inbox) ======================= */
@@ -1066,7 +1160,7 @@ function viewSignals(){
   }
   return `
   <div class="viewhead">
-    <div><span class="mono eyebrow">Signal Inbox</span><h2>Ideas</h2>
+    <div><span class="mono eyebrow">Lo que dice la audiencia</span><h2>Ideas</h2>
     <p class="sub">Lenguaje exacto de la audiencia. Agrupadas por estado, ordenadas por fuerza. Arrastra una tarjeta a otra columna para cambiar su estado.</p></div>
     <button class="btn" onclick="openModal('signals')">+ Nueva idea</button>
   </div>
@@ -1084,7 +1178,7 @@ function viewSignals(){
           <select onclick="event.stopPropagation()" onchange="quickSignalStatus('${s.id}', this.value)">
             ${statuses.map(x=>`<option value="${x}" ${x===st?'selected':''}>${x}</option>`).join('')}
           </select>
-          <button type="button" class="btn secondary small" style="width:100%;margin-top:6px;" onclick="event.stopPropagation();ideaToStory('${s.id}')">→ Crear contenido con esta idea</button>
+          <div class="ideabtns"><button type="button" class="btn secondary small" onclick="event.stopPropagation();ideaToScript('${s.id}')">→ Guion</button><button type="button" class="btn secondary small" onclick="event.stopPropagation();ideaToStory('${s.id}')">→ Pieza</button></div>
         </div>`).join('') || '<p class="empty">Vacío</p>'}
         </div>
       </div>`;
@@ -1103,6 +1197,10 @@ function signalOrphanColumn(all, statuses){
 }
 function quickSignalStatus(id, val){ const r = byId('signals', id); if(r){ r.Status = val; persistDB(); renderApp(); } }
 
+function ideaToScript(signalId){
+  const sig = byId('signals', signalId); if(!sig) return;
+  openModal('scripts', null, { Title: sig.Signal, BrandId: sig.BrandId||'', Signal: sig.id, Pain: sig.Tension||'' });
+}
 function ideaToStory(signalId){
   const sig = byId('signals', signalId); if(!sig) return;
   openModal('stories', null, { Story: sig.Signal, BrandId: sig.BrandId||'', Signal: sig.id, Stage: 'Idea' });
@@ -1111,28 +1209,39 @@ function ideaToStory(signalId){
 function viewStories(){
   return `
   <div class="viewhead">
-    <div><span class="mono eyebrow">Story Studio</span><h2>Contenido</h2></div>
-    <div style="display:flex;gap:8px;">
+    <div><span class="mono eyebrow">Producción</span><h2>Contenido</h2>
+    <p class="sub">Cada pieza de principio a fin: guion, grabación, edición, aprobación del cliente y publicación.</p></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
       <button class="btn secondary" style="${storyMode==='board'?'background:var(--ink);color:#fff;':''}" onclick="storyMode='board';renderApp();">Tablero</button>
       <button class="btn secondary" style="${storyMode==='calendar'?'background:var(--ink);color:#fff;':''}" onclick="storyMode='calendar';renderApp();">Calendario</button>
-      <button class="btn" onclick="openModal('stories')">+ Nueva historia</button>
+      <button class="btn" onclick="openModal('stories')">+ Nueva pieza</button>
     </div>
   </div>
-  <input type="text" class="searchbox" placeholder="Buscar en contenido…" value="${esc(searchStories)}" oninput="searchStories=this.value;renderApp();">
+  <div class="filters">
+    <input type="text" class="searchbox" placeholder="Buscar en contenido…" value="${esc(searchStories)}" oninput="searchStories=this.value;renderApp();">
+    ${ownerSelect()}
+  </div>
   ${storyMode==='board' ? storyBoard() : storyCalendar()}
   `;
 }
+function ownerSelect(){
+  const owners = [...new Set(DB.stories.filter(inBrand).map(s=>(s.Owner||'').trim()).filter(Boolean))].sort();
+  if(!owners.length) return '';
+  return `<select class="ownersel" onchange="ownerFilter=this.value;renderApp()"><option value="">Todos los responsables</option>${owners.map(o=>`<option ${o===ownerFilter?'selected':''}>${esc(o)}</option>`).join('')}</select>`;
+}
 function filteredStories(){
   let all = DB.stories.filter(inBrand);
+  if(ownerFilter) all = all.filter(s=>(s.Owner||'').trim()===ownerFilter);
   if(searchStories.trim()){
     const q = searchStories.trim().toLowerCase();
-    all = all.filter(s => [s.Story,s.Hook,s.CTA,s.Promise,s.Channel].some(v=>v && String(v).toLowerCase().includes(q)));
+    all = all.filter(s => [s.Story,s.Hook,s.CTA,s.Promise,s.Channel,s.Owner].some(v=>v && String(v).toLowerCase().includes(q)));
   }
   return all;
 }
 function storyBoard(){
-  const stages = ['Idea','Redacción','Lista','Programada','Publicada','Archivada'];
   const all = filteredStories();
+  const archived = all.filter(s=>s.Stage==='Archivada').length;
+  const stages = showArchived ? PROD_STAGES : PROD_STAGES.filter(x=>x!=='Archivada');
   return `<div class="board">
     ${stages.map(st=>{
       const items = all.filter(s=>s.Stage===st);
@@ -1141,17 +1250,20 @@ function storyBoard(){
         ${items.map(s=>`<div class="card" data-id="${s.id}">
           <div onclick="openModal('stories','${s.id}')">
             <div class="t">${esc(s.Story)}</div>
-            <div class="meta">${s.Channel?`<span class="badge">${esc(s.Channel)}</span>`:''}${s.PublishDate?`<span>${fmtDate(s.PublishDate)}</span>`:''}</div>
+            <div class="meta">${s.Owner?`<span class="badge blue">${esc(s.Owner)}</span>`:''}${dueBadge(s)}${s.Channel?`<span class="badge">${esc(s.Channel)}</span>`:''}${s.PublishDate?`<span>Sale ${fmtDate(s.PublishDate)}</span>`:''}</div>
+            ${s.ScriptId?`<div class="sref">Guion: ${esc(titleOf('scripts',s.ScriptId))}</div>`:(['Grabación','Edición','Aprobación cliente'].includes(s.Stage)?'<div class="sref warn">Sin guion enlazado</div>':'')}
+            ${currentBrand==='all'&&s.BrandId?`<div class="sref">${esc(titleOf('brands',s.BrandId))}</div>`:''}
           </div>
           <select onclick="event.stopPropagation()" onchange="quickStage('${s.id}', this.value)">
-            ${stages.map(x=>`<option value="${x}" ${x===st?'selected':''}>${x}</option>`).join('')}
+            ${PROD_STAGES.map(x=>`<option value="${x}" ${x===st?'selected':''}>${x}</option>`).join('')}
           </select>
         </div>`).join('') || '<p class="empty">Vacío</p>'}
         </div>
       </div>`;
     }).join('')}
-    ${storyOrphanColumn(all, stages)}
-  </div>`;
+    ${storyOrphanColumn(all, PROD_STAGES)}
+  </div>
+  ${archived||showArchived?`<button type="button" class="btn secondary small" style="margin-top:8px;" onclick="showArchived=!showArchived;renderApp()">${showArchived?'Ocultar archivadas':`Ver archivadas (${archived})`}</button>`:''}`;
 }
 function storyOrphanColumn(all, stages){
   const orphans = all.filter(s=>!stages.includes(s.Stage));
@@ -1187,7 +1299,7 @@ function storyCalendar(){
       const items = c.other ? [] : all.filter(s=>s.PublishDate===c.iso);
       return `<div class="calcell ${c.other?'other':''}"><div class="dn">${c.d}</div>
         ${c.other ? '' : `<div class="cardlist" data-iso="${c.iso}">
-        ${items.map(s=>`<div class="calpill" data-id="${s.id}" onclick="openModal('stories','${s.id}')">${esc(s.Story)}</div>`).join('')}
+        ${items.map(s=>`<div class="calpill ${s.Stage==='Publicada'?'done':''}" data-id="${s.id}" onclick="openModal('stories','${s.id}')" title="${esc(s.Stage||'')}">${esc(s.Story)}</div>`).join('')}
         </div>`}
       </div>`;
     }).join('')}
@@ -1200,10 +1312,12 @@ function viewResults(){
   const verdicts = (all.some(r=>!r.Verdict) ? [''] : []).concat(['Reutilizar','Refinar','Retirar']);
   return `
   <div class="viewhead">
-    <div><span class="mono eyebrow">Learning Loop</span><h2>Resultados</h2></div>
+    <div><span class="mono eyebrow">Qué aprendimos</span><h2>Resultados</h2>
+    <p class="sub">Cada anuncio o publicación medida. Arriba, qué ángulo, persona o dolor está ganando.</p></div>
     <div style="display:flex;gap:8px;flex-wrap:wrap;"><button class="btn secondary" onclick="openMetaImport()">Importar informe de Meta</button>
     <button class="btn" onclick="openModal('results')">+ Nuevo resultado</button></div>
   </div>
+  ${perfTable(all)}
   <div class="board">
     ${verdicts.map(v=>{
       const list = all.filter(r=>(r.Verdict||'')===v);
@@ -1211,7 +1325,7 @@ function viewResults(){
         <div class="cardlist" data-verdict="${esc(v)}">
         ${list.map(r=>`<div class="card" data-id="${r.id}" onclick="openModal('results','${r.id}')">
           <div class="t">${esc(r.Result)}</div>
-          <div class="meta">${r.Story?`<span>${esc(titleOf('stories',r.Story))}</span>`:''}${r.Campaign?`<span>${esc(titleOf('campaigns',r.Campaign))}</span>`:''}${r.PublishedOn?`<span>${fmtDate(r.PublishedOn)}${r.MetaTo&&r.MetaTo!==r.PublishedOn?' – '+fmtDate(r.MetaTo):''}</span>`:''}</div>
+          <div class="meta">${r.Story && titleOf('stories',r.Story)!==r.Result?`<span>Pieza: ${esc(titleOf('stories',r.Story))}</span>`:''}${(()=>{ const sc = scriptOfResult(r); return sc&&sc.Angle?`<span class="badge blue">${esc(sc.Angle)}</span>`:''; })()}${r.Campaign?`<span>${esc(titleOf('campaigns',r.Campaign))}</span>`:''}${r.PublishedOn?`<span>${fmtDate(r.PublishedOn)}${r.MetaTo&&r.MetaTo!==r.PublishedOn?' – '+fmtDate(r.MetaTo):''}</span>`:''}</div>
           ${resultChips(r)}
         </div>`).join('') || '<p class="empty">Vacío</p>'}
         </div>
@@ -1301,6 +1415,7 @@ function viewCampaigns(){
         <div><b>${m.leads}</b><span>leads</span></div>
         <div><b>${m.sales}</b><span>ventas</span></div>
       </div>
+      ${budgetHtml(c, m.results)}
       ${campaignMetaHtml(m.results)}
       ${bar}
       <div style="font-size:.74rem;color:var(--muted);margin-top:8px;">Veredictos: ${m.verdicts.Reutilizar} reutilizar · ${m.verdicts.Refinar} refinar · ${m.verdicts.Retirar} retirar</div>
@@ -1316,7 +1431,7 @@ function viewCampaigns(){
     <button class="btn" onclick="openModal('campaigns')">+ Nueva campaña</button></div>
   </div>
   ${camps.length?`<div class="cmpgrid">${cards}</div>`:''}
-  ${viewGenericTable('campaigns', ['Campaign','Objective','Status','StartDate'], {noHead:true})}`;
+  ${viewGenericTable('campaigns', ['Campaign','Objective','Status','Budget','StartDate','EndDate'], {noHead:true})}`;
 }
 
 /* ======================= META ADS: métricas e importación ======================= */
@@ -1418,7 +1533,7 @@ const META_COLS = [
   ['reach',    [/^alcance$/, /^reach$/]],
   ['clicks',   [/^clics en el enlace$/, /^link clicks$/, /^clics todos$/, /^clicks all$/]],
   ['sales',    [/^compras$/, /^purchases$/, /^compras en el sitio web$/, /^website purchases$/]],
-  ['leads',    [/^clientes potenciales$/, /^leads$/, /^clientes potenciales en el sitio web$/, /^website leads$/, /^clientes potenciales de meta$/, /^meta leads$/]],
+  ['leads',    [/^conversaciones (con mensajes|de mensajes) iniciadas/, /^messaging conversations started/, /^clientes potenciales$/, /^leads$/, /^clientes potenciales en el sitio web$/, /^website leads$/, /^clientes potenciales de meta$/, /^meta leads$/]],
   ['value',    [/^valor de conversion de compras$/, /^purchases conversion value$/, /^purchase conversion value$/, /^valor de conversion de compras en el sitio web$/, /^website purchases conversion value$/]],
   ['roas',     [/^roas de compras/, /^purchase roas/, /^roas de compras en el sitio web/, /^website purchase roas/]],
   ['v3',       [/reproducciones de (video de )?3 segundos/, /3 second video (plays|views)/]],
@@ -1539,7 +1654,7 @@ async function handleMetaFile(file){
       const res = parseNum(get(r,'results')), rtype = normHeader(get(r,'resultType'));
       if(res!==null){
         if(it.Sales===null && /compra|purchase/.test(rtype)) it.Sales = res;
-        else if(it.Leads===null && /lead|cliente/.test(rtype)) it.Leads = res;
+        else if(it.Leads===null) it.Leads = res; // leads, mensajes de WhatsApp/Messenger, registros…
       }
       if(it.Spend===null && it.Impressions===null) return;
       items.push(it);
@@ -1554,7 +1669,9 @@ function renderMetaPreview(){
   const { items, map, file } = META_IMPORT;
   const brandId = META_IMPORT.brandId!==undefined ? META_IMPORT.brandId : (currentBrand!=='all' ? currentBrand : (DB.brands[0]?DB.brands[0].id:''));
   META_IMPORT.brandId = brandId;
-  const found = Object.keys(META_COL_LABELS).filter(k=>map[k]!==undefined), missing = Object.keys(META_COL_LABELS).filter(k=>map[k]===undefined);
+  const has = k => map[k]!==undefined || (k==='leads' && map.results!==undefined);
+  const lbl = k => k==='leads' && map.leads===undefined && map.results!==undefined ? 'Resultados (leads / mensajes)' : META_COL_LABELS[k];
+  const found = Object.keys(META_COL_LABELS).filter(has).map(lbl), missing = Object.keys(META_COL_LABELS).filter(k=>!has(k)).map(lbl);
   const camps = [...new Set(items.map(it=>it.campaign||'(sin campaña)'))];
   const brandCamps = DB.campaigns.filter(c=>!brandId || !c.BrandId || c.BrandId===brandId);
   META_IMPORT.campMap = META_IMPORT.campMap || {};
@@ -1565,30 +1682,43 @@ function renderMetaPreview(){
   });
   const existing = new Set(DB.results.map(r=>r.MetaKey).filter(Boolean));
   const updates = items.filter(it=>existing.has(metaKey(brandId,it))).length;
+  const brandStories = DB.stories.filter(st=>!brandId || !st.BrandId || st.BrandId===brandId);
+  if(!META_IMPORT.storyMap || META_IMPORT.storyBrand!==brandId){
+    META_IMPORT.storyBrand = brandId;
+    META_IMPORT.storyMap = items.map(it=>{
+      const prev = DB.results.find(x=>x.MetaKey===metaKey(brandId,it));
+      if(prev && prev.Story) return prev.Story;
+      const n = normHeader(it.ad||it.name);
+      const hit = brandStories.find(st=>normHeader(st.Story)===n) || brandStories.find(st=>{ const t = normHeader(st.Story); return t.length>=4 && (n.includes(t) || t.includes(n)); });
+      return hit ? hit.id : '';
+    });
+  }
+  const linkedN = META_IMPORT.storyMap.filter(Boolean).length;
+  const storyOpts = sel => `<option value="">— Sin enlazar —</option>`+brandStories.map(st=>`<option value="${st.id}" ${st.id===sel?'selected':''}>${esc(st.Story)}</option>`).join('');
   const tot = metaMetrics(sumMeta(items));
   const body = document.getElementById('modalBody');
   body.innerHTML = `
     <h3>Revisa antes de importar</h3>
     <p style="font-size:.86rem;color:var(--muted);margin:0 0 12px;"><b>${esc(file)}</b>: ${items.length} fila(s) · inversión total ${fmtMoney(tot.spend,tot.cur)}. ${updates?`<b>${updates}</b> ya estaban importadas y se actualizarán (mismo anuncio y periodo).`:'Todas son nuevas.'}</p>
-    <div class="colsfound">${found.map(k=>`<span class="ok">✓ ${esc(META_COL_LABELS[k])}</span>`).join('')}${missing.map(k=>`<span class="no">✗ ${esc(META_COL_LABELS[k])}</span>`).join('')}</div>
-    <div class="field" style="margin-top:12px;"><label>Marca</label><select onchange="META_IMPORT.brandId=this.value;META_IMPORT.campMap=null;renderMetaPreview()">
-      <option value="">— Sin marca —</option>${DB.brands.map(b=>`<option value="${b.id}" ${b.id===brandId?'selected':''}>${esc(b.Name)}</option>`).join('')}</select></div>
+    <div class="colsfound">${found.map(l=>`<span class="ok">✓ ${esc(l)}</span>`).join('')}${missing.map(l=>`<span class="no">✗ ${esc(l)}</span>`).join('')}</div>
+    <div class="field" style="margin-top:12px;"><label>Cliente</label><select onchange="META_IMPORT.brandId=this.value;META_IMPORT.campMap=null;renderMetaPreview()">
+      <option value="">— Sin cliente —</option>${DB.brands.map(b=>`<option value="${b.id}" ${b.id===brandId?'selected':''}>${esc(b.Name)}</option>`).join('')}</select></div>
     <div class="field"><label>Campañas de Meta → campañas de la app</label>
       ${camps.map(n=>`<div class="campmap"><span>${esc(n)}</span><select onchange="META_IMPORT.campMap[${esc(JSON.stringify(n))}]=this.value">
         ${n!=='(sin campaña)'?`<option value="__new" ${META_IMPORT.campMap[n]==='__new'?'selected':''}>+ Crear campaña "${esc(n)}"</option>`:''}
         ${brandCamps.map(c=>`<option value="${c.id}" ${META_IMPORT.campMap[n]===c.id?'selected':''}>${esc(c.Campaign)}</option>`).join('')}
         <option value="" ${META_IMPORT.campMap[n]===''?'selected':''}>Sin campaña</option></select></div>`).join('')}
     </div>
-    <div class="scrollx"><table class="imptable"><thead><tr><th>Anuncio</th><th>Inversión</th><th>Resultados</th><th>CTR</th><th>ROAS</th></tr></thead><tbody>
-      ${items.slice(0,8).map(it=>{ const m = metaMetrics(it); return `<tr><td>${esc(it.name)}</td><td>${fmtMoney(m.spend,m.cur)}</td><td>${m.conv!==null?fmtNum(m.conv)+' '+m.convLabel+(m.conv===1?'':'s'):'—'}</td><td>${fmtPct(m.ctr)}</td><td>${fmtX(m.roas)}</td></tr>`; }).join('')}
-      ${items.length>8?`<tr><td colspan="5" style="color:var(--muted);">…y ${items.length-8} más</td></tr>`:''}
+    <p style="font-size:.82rem;color:var(--muted);margin:10px 0 6px;">Enlaza cada anuncio con su <b>pieza</b> (el video o diseño). Así sabrás qué guion, ángulo y persona funcionan. ${brandStories.length?`${linkedN} de ${items.length} enlazados solos por nombre.`:'Este cliente todavía no tiene piezas en Contenido; puedes enlazarlas después desde Resultados.'}</p>
+    <div class="scrollx impscroll"><table class="imptable"><thead><tr><th>Anuncio</th><th>Pieza</th><th>Inversión</th><th>Resultados</th><th>CTR</th><th>ROAS</th></tr></thead><tbody>
+      ${items.map((it,i)=>{ const m = metaMetrics(it); return `<tr><td>${esc(it.name)}</td><td>${brandStories.length?`<select class="impstory" onchange="META_IMPORT.storyMap[${i}]=this.value">${storyOpts(META_IMPORT.storyMap[i])}</select>`:'—'}</td><td>${fmtMoney(m.spend,m.cur)}</td><td>${m.conv!==null?fmtNum(m.conv)+' '+m.convLabel+(m.conv===1?'':'s'):'—'}</td><td>${fmtPct(m.ctr)}</td><td>${fmtX(m.roas)}</td></tr>`; }).join('')}
     </tbody></table></div>
     <div class="modalfoot"><button type="button" class="btn secondary" onclick="openMetaImport()">← Otro archivo</button>
       <div style="display:flex;gap:8px;"><button type="button" class="btn secondary" onclick="closeModal()">Cancelar</button>
       <button type="button" class="btn" onclick="applyMetaImport()">Importar ${items.length} anuncio(s)</button></div></div>`;
 }
 function applyMetaImport(){
-  const { items, brandId, campMap } = META_IMPORT;
+  const { items, brandId, campMap, storyMap } = META_IMPORT;
   const campIds = {};
   Object.entries(campMap).forEach(([name, val])=>{
     if(val==='__new'){
@@ -1600,17 +1730,293 @@ function applyMetaImport(){
       if(c && name!=='(sin campaña)'){ c.MetaCampaignNames = [...new Set([...(c.MetaCampaignNames||[]), name])]; }
     }
   });
-  let added = 0, updated = 0;
-  items.forEach(it=>{
+  let added = 0, updated = 0, moved = 0;
+  items.forEach((it,i)=>{
     const key = metaKey(brandId, it);
     let r = DB.results.find(x=>x.MetaKey===key);
     if(r) updated++; else { r = { id:uid('results'), Verdict:'' }; DB.results.push(r); added++; }
     Object.assign(r, { Result:it.name, BrandId:brandId||'', Campaign:campIds[it.campaign||'(sin campaña)']||'', MetaKey:key,
       MetaCampaignName:it.campaign, AdSetName:it.adset, PublishedOn:it.start||r.PublishedOn||'', MetaTo:it.end, Currency:it.Currency });
     META_SUM_KEYS.forEach(k=>{ if(it[k]!==null && it[k]!==undefined) r[k] = it[k]; });
+    if(storyMap && storyMap[i]){
+      r.Story = storyMap[i];
+      const st = byId('stories', r.Story);
+      if(st && !['Publicada','Archivada'].includes(st.Stage) && (it.Impressions||0)>0){ st.Stage = 'Publicada'; if(!st.PublishDate && it.start) st.PublishDate = it.start; moved++; }
+    }
   });
   persistDB(); closeModal(); renderApp();
-  showToast(`Meta Ads: ${added} anuncio(s) nuevo(s)${updated?`, ${updated} actualizado(s)`:''}`);
+  showToast(`Meta Ads: ${added} anuncio(s) nuevo(s)${updated?`, ${updated} actualizado(s)`:''}${moved?` · ${moved} pieza(s) pasaron a Publicada`:''}`);
+}
+
+/* ======================= GUIONES, PRODUCCIÓN, INFORME, REUNIONES ======================= */
+const PROD_STAGES = ['Idea','Guion','Grabación','Edición','Aprobación cliente','Lista','Programada','Publicada','Archivada'];
+const DONE_STAGES = ['Lista','Programada','Publicada','Archivada'];
+const ANGLES = ['Problema / dolor','Identidad','Mecanismo','Beneficio / resultado','Rompe-objeciones','Emocional','Estatus / aspiracional','Miedo / pérdida','Tiempo / comodidad','Precio / valor','Comparación','Rompe-mitos','Otro'];
+let showArchived = false;
+let scriptFilter = 'activos', searchScripts = '', ownerFilter = '', perfKey = 'Angle';
+let reportBrand = '', reportMonth = new Date().toISOString().slice(0,7);
+
+/* Ajusta datos guardados con versiones anteriores de la app. Devuelve true si cambió algo. */
+function migrateData(){
+  let changed = false;
+  ['scripts','meetings'].forEach(k=>{ if(!Array.isArray(DB[k])){ DB[k] = []; changed = true; } });
+  DB.stories.forEach(s=>{
+    if(s.Stage==='Redacción'){ s.Stage = 'Guion'; changed = true; }
+    if(s.Script && String(s.Script).trim() && !s.ScriptId){
+      const sc = { id:uid('scripts'), Title:s.Story||'Guion', BrandId:s.BrandId||'', Kind:'Video UGC', Status:'Aprobado', Hook:s.Hook||'', CTA:s.CTA||'',
+        Body:s.Script, Campaign:s.Campaign||'', Signal:s.Signal||'', WrittenOn:today() };
+      DB.scripts.push(sc); s.ScriptId = sc.id; changed = true;
+    }
+    if(s.ImagePrompts && String(s.ImagePrompts).trim() && !s._imgMigrated){
+      const sc = { id:uid('scripts'), Title:(s.Story||'Creatividad')+' · imágenes', BrandId:s.BrandId||'', Kind:'Imagen', Status:'Aprobado', Body:s.ImagePrompts, Campaign:s.Campaign||'', WrittenOn:today() };
+      DB.scripts.push(sc); if(!s.ScriptId) s.ScriptId = sc.id; s._imgMigrated = true; changed = true;
+    }
+  });
+  return changed;
+}
+function isOverdue(s){ return s.DueDate && s.DueDate < today() && !DONE_STAGES.includes(s.Stage); }
+function dueBadge(s){
+  if(!s.DueDate || DONE_STAGES.includes(s.Stage)) return '';
+  const t = today();
+  if(s.DueDate < t) return `<span class="badge red">Atrasada · ${fmtDate(s.DueDate)}</span>`;
+  if(s.DueDate === t) return `<span class="badge amber">Vence hoy</span>`;
+  return `<span class="badge">Para ${fmtDate(s.DueDate)}</span>`;
+}
+function linkedAds(pred){ return DB.results.filter(r=>isAdResult(r) && pred(r)); }
+function adsOfScript(scId){ const ids = new Set(DB.stories.filter(s=>s.ScriptId===scId).map(s=>s.id)); return linkedAds(r=>ids.has(r.Story)); }
+function scriptOfResult(r){ const st = r.Story && byId('stories', r.Story); return st && st.ScriptId ? byId('scripts', st.ScriptId) : null; }
+function perfLine(ads){
+  if(!ads.length) return '';
+  const m = metaMetrics(sumMeta(ads));
+  const main = m.roas!==null ? 'ROAS '+fmtX(m.roas) : (m.cpa!==null ? fmtMoney(m.cpa,m.cur)+'/'+m.convLabel : 'CTR '+fmtPct(m.ctr));
+  return `<span class="hl">${main}</span><span>${fmtMoney(m.spend,m.cur)} invertidos</span>${m.hook!==null?`<span>Hook ${fmtPct(m.hook)}</span>`:''}`;
+}
+
+/* ---------- Guiones ---------- */
+function viewScripts(){
+  let all = DB.scripts.filter(inBrand);
+  if(scriptFilter==='activos') all = all.filter(s=>s.Status!=='Descartado');
+  else if(scriptFilter!=='todos') all = all.filter(s=>s.Status===scriptFilter);
+  if(searchScripts.trim()){
+    const q = searchScripts.trim().toLowerCase();
+    all = all.filter(s=>[s.Title,s.Hook,s.Body,s.Persona,s.Pain,s.Angle].some(v=>v && String(v).toLowerCase().includes(q)));
+  }
+  all.sort((a,b)=>(b.WrittenOn||'').localeCompare(a.WrittenOn||''));
+  const tabs = [['activos','Activos'],['Borrador','Borradores'],['Aprobado','Aprobados'],['Descartado','Descartados'],['todos','Todos']];
+  return `
+  <div class="viewhead">
+    <div><span class="mono eyebrow">Lo que escribimos</span><h2>Guiones</h2>
+    <p class="sub">Guiones y creatividades con su ángulo, dolor y persona. Cada pieza de Contenido se enlaza a su guion y cada anuncio a su pieza, para saber qué ángulo gana.</p></div>
+    <button class="btn" onclick="openModal('scripts')">+ Nuevo guion</button>
+  </div>
+  <div class="tabs">${tabs.map(([k,l])=>`<button class="${scriptFilter===k?'on':''}" onclick="scriptFilter='${k}';renderApp()">${l}</button>`).join('')}</div>
+  <input type="text" class="searchbox" placeholder="Buscar en guiones (título, hook, texto, persona, dolor)…" value="${esc(searchScripts)}" oninput="searchScripts=this.value;renderApp();">
+  ${all.length ? `<div class="scriptgrid">${all.map(scriptCard).join('')}</div>`
+    : `<div class="panel"><p class="empty">${DB.scripts.filter(inBrand).length?'Ningún guion con este filtro.':'Todavía no hay guiones. Pídele a Claude que te escriba guiones para un cliente y aparecerán aquí, o crea uno a mano.'}</p></div>`}`;
+}
+function scriptCard(s){
+  const pieces = DB.stories.filter(x=>x.ScriptId===s.id);
+  const ads = adsOfScript(s.id);
+  const stCls = s.Status==='Aprobado'?'green':(s.Status==='Descartado'?'red':'amber');
+  return `<div class="scard">
+    <div class="sct" onclick="openScriptReader('${s.id}')">${esc(s.Title)}</div>
+    <div class="meta">${s.Status?`<span class="badge ${stCls}">${esc(s.Status)}</span>`:''}${s.Kind?`<span class="badge">${esc(s.Kind)}</span>`:''}${s.Angle?`<span class="badge blue">${esc(s.Angle)}</span>`:(s.Status!=='Descartado'?`<span class="badge amber" title="Sin ángulo no aparece en Qué está funcionando">sin ángulo</span>`:'')}${currentBrand==='all'&&s.BrandId?`<span>${esc(titleOf('brands',s.BrandId))}</span>`:''}</div>
+    ${s.Persona||s.Pain?`<div class="spd">${s.Persona?`<div><b>Para:</b> ${esc(s.Persona)}</div>`:''}${s.Pain?`<div><b>Dolor:</b> ${esc(s.Pain)}</div>`:''}</div>`:''}
+    ${s.Hook?`<blockquote>«${esc(s.Hook)}»</blockquote>`:''}
+    <div class="sfoot">
+      <span>${pieces.length} pieza${pieces.length===1?'':'s'} · ${ads.length} anuncio${ads.length===1?'':'s'}</span>
+      ${ads.length?`<div class="mchips">${perfLine(ads)}</div>`:''}
+    </div>
+    <div class="sbtns">
+      <button class="btn secondary small" onclick="openScriptReader('${s.id}')">Leer</button>
+      <button class="btn secondary small" onclick="openModal('scripts','${s.id}')">Editar</button>
+      <button class="btn small" onclick="scriptToPiece('${s.id}')">→ Crear pieza</button>
+    </div>
+  </div>`;
+}
+function openScriptReader(id){
+  const s = byId('scripts', id); if(!s) return;
+  const pieces = DB.stories.filter(x=>x.ScriptId===id);
+  const body = document.getElementById('modalBody');
+  body.classList.add('wide');
+  body.innerHTML = `
+    <h3>${esc(s.Title)}</h3>
+    <div class="meta" style="margin:6px 0 12px;">${[s.Kind,s.Angle,s.Status,s.Awareness].filter(Boolean).map(v=>`<span class="badge">${esc(v)}</span>`).join(' ')}</div>
+    ${s.Persona||s.Pain?`<p style="font-size:.9rem;margin:0 0 10px;">${s.Persona?`<b>Para:</b> ${esc(s.Persona)}. `:''}${s.Pain?`<b>Dolor:</b> ${esc(s.Pain)}.`:''}</p>`:''}
+    <pre class="scriptbody" id="scriptBodyText">${esc(s.Body||'(Sin texto todavía)')}</pre>
+    ${s.WhyItConverts?`<p style="font-size:.85rem;color:var(--muted);"><b>Por qué convierte:</b> ${esc(s.WhyItConverts)}</p>`:''}
+    <p style="font-size:.85rem;margin:10px 0 0;"><b>Piezas enlazadas:</b> ${pieces.length?pieces.map(p=>`${esc(p.Story)} <span class="badge">${esc(p.Stage||'')}</span>`).join(' · '):'ninguna todavía'}</p>
+    <p id="copyMsg" style="font-size:.8rem;color:var(--green);min-height:1em;margin:6px 0 0;"></p>
+    <div class="modalfoot">
+      <button type="button" class="btn secondary" onclick="copyText(byId('scripts','${id}').Body||'', 'Guion copiado')">Copiar guion</button>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button type="button" class="btn secondary" onclick="openModal('scripts','${id}')">Editar</button>
+        <button type="button" class="btn" onclick="scriptToPiece('${id}')">→ Crear pieza</button>
+      </div>
+    </div>`;
+  document.getElementById('modalOverlay').classList.add('open');
+}
+async function copyText(text, okMsg){
+  try{ await navigator.clipboard.writeText(text); showToast(okMsg||'Copiado'); }
+  catch(e){ showToast('No se pudo copiar: selecciona el texto y cópialo a mano'); }
+}
+function scriptToPiece(id){
+  const s = byId('scripts', id); if(!s) return;
+  document.getElementById('modalBody').classList.remove('wide');
+  openModal('stories', null, { Story:s.Title, BrandId:s.BrandId||'', ScriptId:s.id, Stage:'Grabación', Campaign:s.Campaign||'', Signal:s.Signal||'', Hook:s.Hook||'', CTA:s.CTA||'',
+    Format: /imagen/i.test(s.Kind||'') ? 'Post estático' : (/carrusel/i.test(s.Kind||'') ? 'Carrusel' : 'Reel/Short') });
+}
+
+/* ---------- Qué está funcionando (por ángulo, persona, dolor, hook) ---------- */
+function perfTable(results){
+  const ads = results.filter(isAdResult);
+  if(!ads.length) return '';
+  const linked = ads.filter(r=>scriptOfResult(r));
+  const unlinked = ads.filter(r=>!scriptOfResult(r));
+  const keys = [['Angle','Ángulo'],['Persona','Persona'],['Pain','Dolor'],['Kind','Tipo'],['Title','Guion']];
+  const groups = {};
+  linked.forEach(r=>{ const sc = scriptOfResult(r); const k = (sc[perfKey]||'').trim() || '(sin definir)'; (groups[k] = groups[k]||[]).push(r); });
+  const rows = Object.entries(groups).map(([k, rs])=>({k, n:new Set(rs.map(r=>r.Result)).size, m:metaMetrics(sumMeta(rs))}));
+  const useRoas = rows.some(r=>r.m.roas!==null), useCpa = !useRoas && rows.some(r=>r.m.cpa!==null);
+  rows.sort((a,b)=> (a.k==='(sin definir)')-(b.k==='(sin definir)') || (useRoas ? (b.m.roas||0)-(a.m.roas||0) : useCpa ? ((a.m.cpa??1e12)-(b.m.cpa??1e12)) : ((b.m.ctr||0)-(a.m.ctr||0))));
+  const defined = rows.filter(r=>r.k!=='(sin definir)').length;
+  const noPiece = unlinked.filter(r=>!r.Story), noScript = unlinked.filter(r=>r.Story);
+  const storiesForLink = DB.stories.filter(inBrand);
+  return `<div class="panel" style="margin-bottom:18px;">
+    <h3>¿Qué está funcionando?</h3>
+    <div class="tabs">${keys.map(([k,l])=>`<button class="${perfKey===k?'on':''}" onclick="perfKey='${k}';renderApp()">Por ${l.toLowerCase()}</button>`).join('')}</div>
+    ${rows.length ? `<div class="scrollx"><table class="perf"><thead><tr><th>${esc(keys.find(k=>k[0]===perfKey)[1])}</th><th>Anuncios</th><th>Inversión</th><th>Resultados</th><th>${useRoas?'ROAS':'Coste por resultado'}</th><th>CTR</th><th>Hook rate</th></tr></thead><tbody>
+      ${rows.map((r,i)=>`<tr${i===0&&defined>1?' class="best"':''}><td>${r.k==='(sin definir)'?'<span style="color:var(--muted)">(sin definir: complétalo en el guion)</span>':esc(r.k)}</td><td>${r.n}</td><td>${fmtMoney(r.m.spend,r.m.cur)}</td><td>${r.m.conv!==null?fmtNum(r.m.conv):'—'}</td><td><b>${useRoas?fmtX(r.m.roas):fmtMoney(r.m.cpa,r.m.cur)}</b></td><td>${fmtPct(r.m.ctr)}</td><td>${fmtPct(r.m.hook)}</td></tr>`).join('')}
+    </tbody></table></div>` : '<p class="empty">Aún no hay anuncios enlazados a una pieza con guion.</p>'}
+    ${noScript.length ? `<p class="unlinked" style="color:var(--amber);">${noScript.length} anuncio(s) vienen de piezas sin guion enlazado (${[...new Set(noScript.map(r=>titleOf('stories',r.Story)))].map(esc).join(', ')}). Abre la pieza en Contenido y elige su guion para que cuenten aquí.</p>` : ''}
+    ${noPiece.length ? `<details class="unlinked" ${linked.length?'':'open'}><summary>${noPiece.length} anuncio(s) sin enlazar a su pieza. Enlázalos para que cuenten aquí.</summary>
+      ${noPiece.map(r=>`<div class="linkrow"><span>${esc(r.Result)}</span><select onchange="linkResultToStory('${r.id}', this.value)">
+        <option value="">— Elegir pieza —</option>${storiesForLink.filter(s=>!r.BrandId||!s.BrandId||s.BrandId===r.BrandId).map(s=>`<option value="${s.id}" ${r.Story===s.id?'selected':''}>${esc(s.Story)}${s.ScriptId?'':' (sin guion)'}</option>`).join('')}
+      </select></div>`).join('')}
+    </details>` : ''}
+  </div>`;
+}
+function linkResultToStory(rid, sid){ const r = byId('results', rid); if(!r) return; r.Story = sid; persistDB(); renderApp(); if(sid) showToast('Anuncio enlazado a la pieza'); }
+
+/* ---------- Presupuesto de campaña ---------- */
+function budgetHtml(c, results){
+  const budget = numOrNull(c.Budget); if(!budget) return '';
+  const tot = metaMetrics(sumMeta(results.filter(isAdResult)));
+  const spent = tot.spend||0, pct = Math.round(spent/budget*100);
+  let pace = '';
+  if(c.StartDate && c.EndDate && c.EndDate>=c.StartDate){
+    const d0 = new Date(c.StartDate+'T00:00:00'), d1 = new Date(c.EndDate+'T00:00:00'), now = new Date(today()+'T00:00:00');
+    const total = Math.round((d1-d0)/864e5)+1, day = Math.min(total, Math.max(0, Math.round((now-d0)/864e5)+1));
+    if(day>0){
+      const expected = budget*day/total;
+      const st = spent > expected*1.15 ? ['amber','Vas por encima del ritmo'] : spent < expected*0.85 ? ['amber','Vas por debajo del ritmo'] : ['green','Al ritmo previsto'];
+      pace = `<div class="pace"><span class="badge ${st[0]}">${st[1]}</span> día ${day} de ${total} · lo esperado hoy: ${fmtMoney(expected,tot.cur)}</div>`;
+    }
+  }
+  return `<div class="budget"><div class="bl"><span>Presupuesto</span><b>${fmtMoney(spent,tot.cur)} de ${fmtMoney(budget,tot.cur)}</b></div>
+    <div class="pbar ${pct>100?'over':''}"><i style="width:${Math.min(100,pct)}%"></i></div>${pace}</div>`;
+}
+
+/* ---------- Reuniones ---------- */
+function viewMeetings(){
+  const all = DB.meetings.filter(inBrand).sort((a,b)=>(b.Date||'').localeCompare(a.Date||''));
+  return `
+  <div class="viewhead">
+    <div><span class="mono eyebrow">Con el cliente</span><h2>Reuniones</h2>
+    <p class="sub">Lo que se habló, lo que se acordó y los próximos pasos.</p></div>
+    <button class="btn" onclick="openModal('meetings')">+ Nueva reunión</button>
+  </div>
+  ${all.length ? all.map(meetingCard).join('') : '<div class="panel"><p class="empty">Todavía no hay reuniones guardadas.</p></div>'}`;
+}
+function meetingCard(m){
+  return `<div class="panel meet" onclick="openModal('meetings','${m.id}')">
+    <div class="mh"><h3>${esc(m.Title)}</h3><span class="mono">${m.Date?fmtDate(m.Date):''}${currentBrand==='all'&&m.BrandId?' · '+esc(titleOf('brands',m.BrandId)):''}</span></div>
+    ${m.Agreements?`<div class="mb"><b>Acuerdos</b><p>${esc(m.Agreements)}</p></div>`:''}
+    ${m.NextSteps?`<div class="mb"><b>Próximos pasos</b><p>${esc(m.NextSteps)}</p></div>`:''}
+    ${!m.Agreements&&!m.NextSteps&&m.Notes?`<div class="mb"><p>${esc(m.Notes)}</p></div>`:''}
+  </div>`;
+}
+
+/* ---------- Informe mensual ---------- */
+function monthBounds(ym){ const [y,m] = ym.split('-').map(Number); const last = new Date(y, m, 0).getDate(); return [`${ym}-01`, `${ym}-${String(last).padStart(2,'0')}`]; }
+function overlaps(a0,a1,b0,b1){ return a0<=b1 && a1>=b0; }
+function nextMonth(ym){ const [y,m] = ym.split('-').map(Number); const d = new Date(y, m, 1); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`; }
+function reportData(bid, ym){
+  const [m0,m1] = monthBounds(ym), [n0,n1] = monthBounds(nextMonth(ym));
+  const ads = DB.results.filter(r=>r.BrandId===bid && isAdResult(r) && r.PublishedOn && overlaps(r.PublishedOn, r.MetaTo||r.PublishedOn, m0, m1));
+  const adStories = new Set(DB.results.filter(r=>r.BrandId===bid && isAdResult(r) && r.Story && r.PublishedOn && overlaps(r.PublishedOn, r.MetaTo||r.PublishedOn, m0, m1)).map(r=>r.Story));
+  const published = DB.stories.filter(s=>s.BrandId===bid && s.Stage!=='Archivada' && ((s.PublishDate && s.PublishDate>=m0 && s.PublishDate<=m1) || adStories.has(s.id)));
+  const camps = DB.campaigns.filter(c=>c.BrandId===bid && (c.StartDate||c.EndDate ? overlaps(c.StartDate||'0000', c.EndDate||'9999', m0, m1) : c.Status==='Activa'));
+  const upcoming = DB.stories.filter(s=>s.BrandId===bid && !published.includes(s) && s.Stage!=='Archivada' && ((s.PublishDate && s.PublishDate>=n0 && s.PublishDate<=n1) || (!DONE_STAGES.includes(s.Stage) && s.Stage!=='Idea')));
+  const meetings = DB.meetings.filter(x=>x.BrandId===bid && x.Date && x.Date<=m1).sort((a,b)=>b.Date.localeCompare(a.Date));
+  const lessons = DB.results.filter(r=>r.BrandId===bid && (r.NextTest||r.Verdict) && r.PublishedOn && overlaps(r.PublishedOn, r.MetaTo||r.PublishedOn, m0, m1));
+  return { m0, m1, ads, published, camps, upcoming, meeting:meetings[0], lessons };
+}
+function viewReport(){
+  if(!reportBrand || !byId('brands', reportBrand)) reportBrand = currentBrand!=='all' ? currentBrand : (DB.brands[0]?DB.brands[0].id:'');
+  const b = byId('brands', reportBrand);
+  const head = `
+  <div class="viewhead noprint">
+    <div><span class="mono eyebrow">Para la reunión</span><h2>Informe mensual</h2>
+    <p class="sub">Resumen del mes de un cliente: qué se publicó, cuánto se invirtió, qué funcionó y qué viene. Imprímelo o guárdalo en PDF.</p></div>
+    <div class="rctl">
+      <select onchange="reportBrand=this.value;renderApp()">${DB.brands.map(x=>`<option value="${x.id}" ${x.id===reportBrand?'selected':''}>${esc(x.Name)}</option>`).join('')}</select>
+      <input type="month" value="${esc(reportMonth)}" onchange="if(this.value){reportMonth=this.value;renderApp()}">
+      <button class="btn secondary" onclick="copyText(reportText(), 'Resumen copiado')">Copiar resumen</button>
+      <button class="btn" onclick="window.print()">Imprimir / PDF</button>
+    </div>
+  </div>`;
+  if(!b) return head + '<div class="panel"><p class="empty">Crea un cliente para generar su informe.</p></div>';
+  const d = reportData(reportBrand, reportMonth);
+  const tot = metaMetrics(sumMeta(d.ads));
+  const monthLabel = new Date(d.m0+'T00:00:00').toLocaleDateString('es-ES',{month:'long', year:'numeric'});
+  const byAd = {}; d.ads.forEach(r=>{ (byAd[r.Result] = byAd[r.Result]||[]).push(r); });
+  const adRows = Object.entries(byAd).map(([name, rs])=>({name, sc:scriptOfResult(rs[0]), m:metaMetrics(sumMeta(rs))}))
+    .sort((a,b)=> tot.roas!==null ? (b.m.roas||0)-(a.m.roas||0) : ((a.m.cpa??1e12)-(b.m.cpa??1e12)));
+  const kpi = (v,l)=>`<div><b>${v}</b><span>${l}</span></div>`;
+  return head + `
+  <article class="report">
+    <header><span class="mono">Informe mensual</span><h2>${esc(b.Name)} · ${esc(monthLabel.charAt(0).toUpperCase()+monthLabel.slice(1))}</h2></header>
+    <div class="rkpis">
+      ${kpi(d.published.length, 'piezas publicadas o en pauta')}
+      ${kpi(adRows.length, 'anuncios activos')}
+      ${kpi(fmtMoney(tot.spend,tot.cur), 'inversión en anuncios')}
+      ${kpi(tot.conv!==null?fmtNum(tot.conv):'—', tot.convLabel==='compra'?'compras':'leads / resultados')}
+      ${kpi(tot.roas!==null?fmtX(tot.roas):fmtMoney(tot.cpa,tot.cur), tot.roas!==null?'ROAS':'coste por '+tot.convLabel)}
+      ${kpi(fmtPct(tot.ctr), 'CTR')}
+    </div>
+    ${d.camps.length?`<section><h3>Campañas</h3>${d.camps.map(c=>{ const rs = DB.results.filter(r=>r.Campaign===c.id); return `<div class="rcamp"><b>${esc(c.Campaign)}</b>${c.Objective?` — ${esc(c.Objective)}`:''}${budgetHtml(c, rs)}</div>`; }).join('')}</section>`:''}
+    <section><h3>Anuncios del mes</h3>
+      ${adRows.length?`<div class="scrollx"><table><thead><tr><th>Anuncio</th><th>Ángulo</th><th>Inversión</th><th>Resultados</th><th>${tot.roas!==null?'ROAS':'Coste por resultado'}</th><th>CTR</th></tr></thead><tbody>
+      ${adRows.map((a,i)=>`<tr${i===0&&adRows.length>1?' class="best"':''}><td>${esc(a.name)}</td><td>${esc(a.sc&&a.sc.Angle||'—')}</td><td>${fmtMoney(a.m.spend,a.m.cur)}</td><td>${a.m.conv!==null?fmtNum(a.m.conv):'—'}</td><td>${tot.roas!==null?fmtX(a.m.roas):fmtMoney(a.m.cpa,a.m.cur)}</td><td>${fmtPct(a.m.ctr)}</td></tr>`).join('')}
+      </tbody></table></div><p class="rnote">Según los informes de Meta importados cuyo periodo cae en este mes.</p>`:'<p class="empty">No hay informes de Meta importados para este mes.</p>'}
+    </section>
+    ${d.lessons.length?`<section><h3>Qué aprendimos</h3><ul>${d.lessons.map(r=>`<li><b>${esc(r.Result)}</b>${r.Verdict?` — ${esc(r.Verdict.toLowerCase())}`:''}${r.NextTest?`. Próxima prueba: ${esc(r.NextTest)}`:''}</li>`).join('')}</ul></section>`:''}
+    <section><h3>Publicado este mes</h3>${d.published.length?`<ul>${d.published.sort((a,b)=>(a.PublishDate||'').localeCompare(b.PublishDate||'')).map(s=>`<li>${s.PublishDate?fmtDate(s.PublishDate)+' · ':''}<b>${esc(s.Story)}</b>${s.Channel?` (${esc(s.Channel)})`:''}</li>`).join('')}</ul>`:'<p class="empty">Nada con fecha de publicación este mes.</p>'}</section>
+    <section><h3>Lo que viene</h3>
+      ${d.upcoming.length?`<ul>${d.upcoming.map(s=>`<li><b>${esc(s.Story)}</b> — ${esc(s.Stage||'')}${s.PublishDate?`, sale el ${fmtDate(s.PublishDate)}`:''}</li>`).join('')}</ul>`:'<p class="empty">Nada planificado todavía para el mes siguiente.</p>'}
+      ${d.meeting&&d.meeting.NextSteps?`<p><b>Acordado en la reunión del ${fmtDate(d.meeting.Date)}:</b> ${esc(d.meeting.NextSteps)}</p>`:''}
+    </section>
+  </article>`;
+}
+function reportText(){
+  const b = byId('brands', reportBrand); if(!b) return '';
+  const d = reportData(reportBrand, reportMonth), tot = metaMetrics(sumMeta(d.ads));
+  const monthLabel = new Date(d.m0+'T00:00:00').toLocaleDateString('es-ES',{month:'long', year:'numeric'});
+  const L = [`*${b.Name} · resumen de ${monthLabel}*`, ''];
+  L.push(`Piezas publicadas o en pauta: ${d.published.length}`);
+  if(d.ads.length){
+    L.push(`Inversión en anuncios: ${fmtMoney(tot.spend,tot.cur)}`);
+    if(tot.conv!==null) L.push(`${tot.convLabel==='compra'?'Compras':'Resultados'}: ${fmtNum(tot.conv)}${tot.cpa!==null?` (${fmtMoney(tot.cpa,tot.cur)} cada uno)`:''}`);
+    if(tot.roas!==null) L.push(`ROAS: ${fmtX(tot.roas)}`);
+  }
+  if(d.published.length){ L.push('', 'Publicado:'); d.published.forEach(s=>L.push(`- ${s.PublishDate?fmtDate(s.PublishDate)+': ':''}${s.Story}`)); }
+  const best = {}; d.ads.forEach(r=>{ (best[r.Result] = best[r.Result]||[]).push(r); });
+  const bestAd = Object.entries(best).map(([n,rs])=>[n, metaMetrics(sumMeta(rs))]).filter(([,m])=>m.conv).sort((a,b)=> tot.roas!==null ? (b[1].roas||0)-(a[1].roas||0) : (a[1].cpa??1e12)-(b[1].cpa??1e12))[0];
+  if(bestAd && Object.keys(best).length>1) L.push('', `Mejor anuncio: ${bestAd[0]} (${tot.roas!==null?'ROAS '+fmtX(bestAd[1].roas):fmtMoney(bestAd[1].cpa,bestAd[1].cur)+' por resultado'})`);
+  if(d.meeting && d.meeting.NextSteps){ L.push('', `Acordado (${fmtDate(d.meeting.Date)}): ${d.meeting.NextSteps}`); }
+  if(d.upcoming.length){ L.push('', 'Lo que viene:'); d.upcoming.forEach(s=>L.push(`- ${s.Story} (${s.Stage}${s.PublishDate?', '+fmtDate(s.PublishDate):''})`)); }
+  return L.join('\n');
 }
 
 /* ======================= MARCAS (lista + ficha de cliente) ======================= */
@@ -1619,12 +2025,12 @@ function viewBrands(){
   const allFields = BRAND_PROFILE_SECTIONS.flatMap(s=>s.fields);
   return `
   <div class="viewhead">
-    <div><span class="mono eyebrow">Clientes</span><h2>Marcas</h2>
+    <div><span class="mono eyebrow">Fichas</span><h2>Clientes</h2>
     <p class="sub">La ficha de cada cliente: audiencia, oferta, voz y datos de producción. Claude la usa al escribir ideas y guiones para esa marca.</p></div>
-    <button class="btn" onclick="openModal('brands')">+ Nueva marca</button>
+    <button class="btn" onclick="openModal('brands')">+ Nuevo cliente</button>
   </div>
   <div class="panel">
-    ${rows.length? `<table><thead><tr><th>Marca</th><th>Perfil</th><th></th></tr></thead><tbody>
+    ${rows.length? `<table><thead><tr><th>Cliente</th><th>Perfil</th><th></th></tr></thead><tbody>
       ${rows.map(b=>{
         const filled = allFields.filter(f=>b[f.key] && String(b[f.key]).trim()).length;
         const total = allFields.length;
@@ -1641,7 +2047,7 @@ function viewBrands(){
           </td>
         </tr>`;
       }).join('')}
-      </tbody></table>` : `<p class="empty">Todavía no hay marcas. Crea la primera para empezar.</p>`}
+      </tbody></table>` : `<p class="empty">Todavía no hay clientes. Crea el primero para empezar.</p>`}
   </div>`;
 }
 function openBrandProfile(id){
@@ -1651,22 +2057,28 @@ function openBrandProfile(id){
 }
 function viewBrandProfile(id){
   const b = byId('brands', id);
-  if(!b) return `<div class="viewhead"><h2>Marca no encontrada</h2></div><button class="btn secondary" onclick="switchView('brands')">← Volver a Marcas</button>`;
+  if(!b) return `<div class="viewhead"><h2>Cliente no encontrado</h2></div><button class="btn secondary" onclick="switchView('brands')">← Volver a Clientes</button>`;
   const brandAssets = DB.assets.filter(a=>a.BrandId===id);
   return `
   <div class="viewhead">
     <div><span class="mono eyebrow">Ficha de cliente</span><h2><span class="brandtag" style="background:${brandColorHex(b)}"></span>${esc(b.Name)}</h2>
     <p class="sub">Todo lo que hay que saber de este cliente para planificar y escribir para él.</p></div>
-    <button class="btn secondary" onclick="switchView('brands')">← Volver a Marcas</button>
+    <button class="btn secondary" onclick="switchView('brands')">← Volver a Clientes</button>
+  </div>
+  <div class="quicklinks">
+    ${b.FilesUrl?`<a class="btn" href="${esc(/^https?:\/\//i.test(b.FilesUrl)?b.FilesUrl:'https://'+b.FilesUrl)}" target="_blank" rel="noopener">📁 Carpeta de archivos</a>`:`<button class="btn secondary" onclick="openModal('brands','${id}')">+ Enlazar carpeta de archivos</button>`}
+    <button class="btn secondary" onclick="currentBrand='${id}';switchView('scripts')">Guiones (${DB.scripts.filter(x=>x.BrandId===id).length})</button>
+    <button class="btn secondary" onclick="currentBrand='${id}';switchView('meetings')">Reuniones (${DB.meetings.filter(x=>x.BrandId===id).length})</button>
+    <button class="btn secondary" onclick="reportBrand='${id}';switchView('report')">Informe mensual</button>
   </div>
   <div class="panel" style="margin-bottom:16px;">
-    <h3>Proof &amp; Assets de esta marca <span class="mono">${brandAssets.length}</span></h3>
+    <h3>Pruebas y material de este cliente <span class="mono">${brandAssets.length}</span></h3>
     ${brandAssets.length ? `<table><thead><tr><th>Asset</th><th>Tipo</th><th>Derechos</th></tr></thead><tbody>
       ${brandAssets.map(a=>`<tr><td>${esc(a.Asset)}</td><td>${a.Type?`<span class="badge">${esc(a.Type)}</span>`:''}</td>
       <td><span class="badge ${a.RightsStatus==='Autorizado'||a.RightsStatus==='Propio'?'green':(a.RightsStatus==='Pendiente'?'amber':'red')}">${esc(a.RightsStatus||'—')}</span></td></tr>`).join('')}
       </tbody></table>
       <p style="font-size:.78rem;color:var(--muted);margin:10px 0 0;">Solo las marcadas Autorizado o Propio se pueden usar como prueba en anuncios y guiones.</p>`
-      : `<p class="empty">Todavía no hay ninguna prueba guardada para esta marca. Agrégalas en "Más → Proof &amp; Assets".</p>`}
+      : `<p class="empty">Todavía no hay ninguna prueba guardada para este cliente. Agrégalas en "Pruebas y material".</p>`}
   </div>
   <form id="brandProfileForm">
     ${BRAND_PROFILE_SECTIONS.map(sec=>`
@@ -1817,7 +2229,7 @@ function fieldHtml(entity, f, record){
     const extractBtn = (entity==='stories' && f.key==='Script')
       ? `<button type="button" class="btn secondary small" style="margin-top:6px;" onclick="extractScriptIntoForm()">Extraer título / hook / CTA de este guion</button>`
       : '';
-    return `<div class="field">${labelHtml(f)}<textarea name="${f.key}">${esc(val)}</textarea>${extractBtn}</div>`;
+    return `<div class="field">${labelHtml(f)}<textarea name="${f.key}" ${f.big?'class="big"':''}>${esc(val)}</textarea>${extractBtn}</div>`;
   }
   if(f.type==='select') return `<div class="field">${labelHtml(f)}<select name="${f.key}">
       <option value="">—</option>${f.options.map(o=>`<option value="${esc(o)}" ${val===o?'selected':''}>${esc(o)}</option>`).join('')}
@@ -1843,6 +2255,10 @@ function fieldHtml(entity, f, record){
     </div></div>`;
   }
   const type = f.type==='number'?'number':(f.type==='date'?'date':'text');
+  if(f.suggest){
+    const vals = [...new Set(DB[entity].filter(r=>!record.BrandId || !r.BrandId || r.BrandId===record.BrandId).map(r=>(r[f.key]||'').trim()).filter(Boolean))].sort();
+    return `<div class="field">${labelHtml(f)}<input type="text" name="${f.key}" value="${esc(val)}" list="dl_${f.key}" autocomplete="off"><datalist id="dl_${f.key}">${vals.map(v=>`<option value="${esc(v)}">`).join('')}</datalist></div>`;
+  }
   return `<div class="field">${labelHtml(f)}<input type="${type}" name="${f.key}" value="${esc(val)}" ${type==='number'?'step="any"':''} ${f.min?`min="${f.min}"`:''} ${f.max?`max="${f.max}"`:''} ${f.required?'required':''}></div>`;
 }
 function revealAdvancedIfFilled(){
