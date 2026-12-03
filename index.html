@@ -684,7 +684,7 @@ th{font:700 .76rem Figtree,sans-serif!important;letter-spacing:0!important;text-
       <input type="file" id="importFile" accept=".json" style="display:none" onchange="importAll(event)">
       <button onclick="openImportPasteModal()">…o pegar JSON aquí</button>
       <button id="syncStatus" onclick="onSyncStatusClick()" style="text-align:left;">☁ Guardar en la nube (desactivado)</button>
-      <div class="mono" style="color:#C9D6FA;font-size:.72rem;margin-top:8px;text-align:center;" title="Compara esto con lo que Claude te diga en el chat para saber si este link ya tiene el código más reciente.">BUILD 2026-12-03.2 · modos</div>
+      <div class="mono" style="color:#C9D6FA;font-size:.72rem;margin-top:8px;text-align:center;" title="Compara esto con lo que Claude te diga en el chat para saber si este link ya tiene el código más reciente.">BUILD 2026-12-03.3 · datos privados</div>
     </div>
   </aside>
 
@@ -756,9 +756,10 @@ th{font:700 .76rem Figtree,sans-serif!important;letter-spacing:0!important;text-
    puede leerlos y editarlos desde Claude Code. */
 function aiGet(k, d){ try{ const v = localStorage.getItem('np_ai_'+k); return v===null?d:v; }catch(e){ return d; } }
 function aiSet(k, v){ try{ if(v) localStorage.setItem('np_ai_'+k, v); else localStorage.removeItem('np_ai_'+k); }catch(e){} }
-const SYNC_DEFAULT = { repo:'swtmusic97-sudo/Naf-Planner', branch:'datos', path:'naf-data.json' };
+const SYNC_DEFAULT = { repo:'swtmusic97-sudo/Naf-Planner-datos', branch:'datos', path:'naf-data.json' };
+const SYNC_OLD_REPO = 'swtmusic97-sudo/Naf-Planner'; // los datos se movieron a un repo privado (3 dic 2026)
 const SYNC = { sha:null, rev:0, timer:null, busy:false, conflict:false, status:'off', msg:'', lastOk:null, remoteNewer:false };
-function syncCfg(){ return { token:aiGet('gh_token',''), repo:aiGet('gh_repo',SYNC_DEFAULT.repo), branch:aiGet('gh_branch',SYNC_DEFAULT.branch), path:SYNC_DEFAULT.path }; }
+function syncCfg(){ if(aiGet('gh_repo','')===SYNC_OLD_REPO) aiSet('gh_repo', SYNC_DEFAULT.repo); return { token:aiGet('gh_token',''), repo:aiGet('gh_repo',SYNC_DEFAULT.repo), branch:aiGet('gh_branch',SYNC_DEFAULT.branch), path:SYNC_DEFAULT.path }; }
 function syncOn(){ return !!syncCfg().token; }
 function lsGet(k){ try{ return localStorage.getItem('np_sync_'+k); }catch(e){ return null; } }
 function lsSet(k,v){ try{ if(v===null||v===undefined) localStorage.removeItem('np_sync_'+k); else localStorage.setItem('np_sync_'+k, v); }catch(e){} }
