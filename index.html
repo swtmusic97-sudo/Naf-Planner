@@ -2406,7 +2406,7 @@ function viewBrands(){
           <td><span class="brandtag" style="background:${brandColorHex(b)}"></span>${esc(b.Name)}</td>
           <td><span class="badge ${cls}">Perfil ${filled}/${total}</span> <span class="badge ${prodCls}">Producción ${prodFilled}/${prodFields.length}</span></td>
           <td class="actions">
-            <button onclick="openBrandProfile('${b.id}')">Ver perfil</button>
+            <button onclick="openBrandProfile('${b.id}')">📇 Ver ficha</button>
             <button onclick="openModal('brands','${b.id}')">Nombre/color</button>
           </td>
         </tr>`;
@@ -3066,7 +3066,7 @@ renderNav = function(){
   nav.innerHTML = `<button class="navbtn stepnav ${currentView==='desk'?'active':''}" onclick="goView('desk')"><span class="navemoji" aria-hidden="true">🗓️</span><span>El mes</span></button><div class="navsep"></div>`
     + STEPS.map(s=>{ const c = stepCount(s.n);
       return `<button class="navbtn stepnav ${cur===s?'active':''}" onclick="goView('${s.views[0]}')"><span class="stepdot" style="background:${s.color}">${s.n}</span><span>${esc(s.name)}</span>${c?`<span class="cnt">${c}</span>`:''}</button>`; }).join('')
-    + `<div class="navsep"></div><button class="navbtn stepnav ${currentView==='brands'?'active':''}" onclick="goView('brands')"><span class="navemoji" aria-hidden="true">👥</span><span>Clientes</span></button>`;
+    + `<div class="navsep"></div><button class="navbtn stepnav ${currentView==='brands'||currentView==='brandProfile'?'active':''}" onclick="goView('brands')"><span class="navemoji" aria-hidden="true">👥</span><span>Clientes</span></button>`;
 };
 stepBar = function(){
   const s = stepOfView(currentView); if(!s) return '';
@@ -3206,12 +3206,7 @@ stepBar = (function(prev){ return function(){
 /* Ficha del cliente: de fondo, a un clic junto al cliente */
 renderNav = (function(prev){ return function(){
   prev();
-  const bb = document.querySelector('.brandbar');
-  if(bb && !document.getElementById('fichaBtn')){
-    const b = document.createElement('button'); b.id='fichaBtn'; b.type='button'; b.className='btn secondary small fichabtn';
-    b.textContent = '📇 Ficha del cliente'; b.onclick = () => goView('brandProfile'); bb.appendChild(b);
-  }
-  const f = document.getElementById('fichaBtn'); if(f) f.classList.toggle('on', currentView==='brandProfile');
+  const f = document.getElementById('fichaBtn'); if(f) f.remove();
 }; })(renderNav);
 STEPS[0].views = ['plan','signals','meetings','campaigns'];
 
