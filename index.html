@@ -1306,9 +1306,6 @@ function renderApp(){
   if(currentView==='stories') storyMode==='board' ? initDrag('stories') : initDrag('calendar');
   if(currentView==='results') initDrag('results');
   if(currentView==='produce') initDrag('stories');
-  c.classList.remove('fadein');
-  void c.offsetWidth;
-  c.classList.add('fadein');
 }
 
 /* ======================= DRAG & DROP ======================= */
@@ -2316,7 +2313,9 @@ function reportData(bid, ym){
   const lessons = DB.results.filter(r=>r.BrandId===bid && (r.NextTest||r.Verdict) && r.PublishedOn && overlaps(r.PublishedOn, r.MetaTo||r.PublishedOn, m0, m1));
   return { m0, m1, ads, published, camps, upcoming, meeting:meetings[0], lessons };
 }
+function syncReportMonth(){ reportMonth = monthCursor.getFullYear()+'-'+String(monthCursor.getMonth()+1).padStart(2,'0'); }
 function viewReport(){
+  syncReportMonth();
   if(!reportBrand || !byId('brands', reportBrand)) reportBrand = currentBrand!=='all' ? currentBrand : (DB.brands[0]?DB.brands[0].id:'');
   const b = byId('brands', reportBrand);
   const head = `
@@ -2325,7 +2324,6 @@ function viewReport(){
     <p class="sub">Resumen del mes de un cliente: qué se publicó, cuánto se invirtió, qué funcionó y qué viene. Imprímelo o guárdalo en PDF.</p></div>
     <div class="rctl">
       <select onchange="reportBrand=this.value;renderApp()">${DB.brands.map(x=>`<option value="${x.id}" ${x.id===reportBrand?'selected':''}>${esc(x.Name)}</option>`).join('')}</select>
-      <input type="month" value="${esc(reportMonth)}" onchange="if(this.value){reportMonth=this.value;renderApp()}">
       <button class="btn secondary" onclick="copyText(reportText(), 'Resumen copiado')">Copiar resumen</button>
       <button class="btn" onclick="window.print()">Imprimir / PDF</button>
     </div>
@@ -2365,6 +2363,7 @@ function viewReport(){
 }
 function reportText(){
   const b = byId('brands', reportBrand); if(!b) return '';
+  syncReportMonth();
   const d = reportData(reportBrand, reportMonth), tot = metaMetrics(sumMeta(d.ads));
   const monthLabel = new Date(d.m0+'T00:00:00').toLocaleDateString('es-ES',{month:'long', year:'numeric'});
   const L = [`*${b.Name} · resumen de ${monthLabel}*`, ''];
