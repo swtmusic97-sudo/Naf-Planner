@@ -345,7 +345,7 @@ table.perf tr.best td, .report tr.best td{background:rgba(46,125,50,.08);}
       <input type="file" id="importFile" accept=".json" style="display:none" onchange="importAll(event)">
       <button onclick="openImportPasteModal()">…o pegar JSON aquí</button>
       <button id="syncStatus" onclick="onSyncStatusClick()" style="text-align:left;">☁ Guardar en la nube (desactivado)</button>
-      <div class="mono" style="color:#5a6a5f;font-size:.66rem;margin-top:8px;text-align:center;" title="Compara esto con lo que Claude te diga en el chat para saber si este link ya tiene el código más reciente.">BUILD 2026-12-02.8</div>
+      <div class="mono" style="color:#5a6a5f;font-size:.66rem;margin-top:8px;text-align:center;" title="Compara esto con lo que Claude te diga en el chat para saber si este link ya tiene el código más reciente.">BUILD 2026-12-02.9</div>
     </div>
   </aside>
 
@@ -729,7 +729,7 @@ const SCHEMA = {
       {key:'BrandId', label:'Cliente', type:'relation', relationTo:'brands', hint:'A qué cliente pertenece.'},
       {key:'Stage', label:'Etapa', type:'select', options:['Idea','Guion','Grabación','Edición','Aprobación cliente','Lista','Programada','Publicada','Archivada'], defaultFirst:true, hint:'En qué punto de la producción está. También puedes moverla en el tablero.'},
       {key:'ScriptId', label:'Guion', type:'relation', relationTo:'scripts', hint:'El guion o creatividad del que sale esta pieza.'},
-      {key:'Owner', label:'Responsable', type:'text', suggest:true, hint:'Quién tiene que mover esta pieza ahora: quien graba, edita o aprueba.'},
+      // «Responsable» oculto por ahora (Diego, 2 dic). El dato se conserva en el JSON.
       {key:'DueDate', label:'Fecha límite', type:'date', hint:'Para cuándo tiene que estar el paso actual.'},
       {key:'Channel', label:'Canal', type:'select', options:['Instagram','TikTok','Facebook','YouTube','WhatsApp','Email','Blog','Otro'], hint:'Dónde se publica.'},
       {key:'PublishDate', label:'Fecha de publicación', type:'date', hint:'Cuándo sale. Controla dónde aparece en el Calendario.'},
@@ -1089,7 +1089,7 @@ function viewDesk(){
 
   const prodBlock = inProd.length ? `<div class="scrollx"><table class="prodtable"><tbody>${inProd.slice(0,7).map(s=>`
         <tr onclick="openModal('stories','${s.id}')" style="cursor:pointer;"><td>${esc(s.Story)}${currentBrand==='all'&&s.BrandId?`<div class="sref">${esc(titleOf('brands',s.BrandId))}</div>`:''}</td><td><span class="badge">${esc(s.Stage)}</span></td>
-        <td>${s.Owner?esc(s.Owner):'<span style="color:var(--muted)">sin responsable</span>'}</td><td style="text-align:right;">${dueBadge(s)}</td></tr>`).join('')}</tbody></table></div>${inProd.length>7?`<p class="rnote">…y ${inProd.length-7} más en Contenido.</p>`:''}`
+<td style="text-align:right;">${dueBadge(s)}</td></tr>`).join('')}</tbody></table></div>${inProd.length>7?`<p class="rnote">…y ${inProd.length-7} más en Contenido.</p>`:''}`
     : '<p class="empty">Nada en producción ahora mismo.</p>';
 
   const brandLabel = currentBrand==='all' ? 'todos los clientes' : esc(titleOf('brands', currentBrand));
@@ -1208,7 +1208,7 @@ function viewStories(){
   </div>
   <div class="filters">
     <input type="text" class="searchbox" placeholder="Buscar en contenido…" value="${esc(searchStories)}" oninput="searchStories=this.value;renderApp();">
-    ${ownerSelect()}
+
   </div>
   ${storyMode==='board' ? storyBoard() : storyCalendar()}
   `;
@@ -1220,7 +1220,6 @@ function ownerSelect(){
 }
 function filteredStories(){
   let all = DB.stories.filter(inBrand);
-  if(ownerFilter) all = all.filter(s=>(s.Owner||'').trim()===ownerFilter);
   if(searchStories.trim()){
     const q = searchStories.trim().toLowerCase();
     all = all.filter(s => [s.Story,s.Hook,s.CTA,s.Promise,s.Channel,s.Owner].some(v=>v && String(v).toLowerCase().includes(q)));
@@ -1239,7 +1238,7 @@ function storyBoard(){
         ${items.map(s=>`<div class="card" data-id="${s.id}">
           <div onclick="openModal('stories','${s.id}')">
             <div class="t">${esc(s.Story)}</div>
-            <div class="meta">${s.Owner?`<span class="badge blue">${esc(s.Owner)}</span>`:''}${dueBadge(s)}${s.Channel?`<span class="badge">${esc(s.Channel)}</span>`:''}${s.PublishDate?`<span>Sale ${fmtDate(s.PublishDate)}</span>`:''}</div>
+            <div class="meta">${dueBadge(s)}${s.Channel?`<span class="badge">${esc(s.Channel)}</span>`:''}${s.PublishDate?`<span>Sale ${fmtDate(s.PublishDate)}</span>`:''}</div>
             ${s.ScriptId?`<div class="sref">Guion: ${esc(titleOf('scripts',s.ScriptId))}</div>`:(['Grabación','Edición','Aprobación cliente'].includes(s.Stage)?'<div class="sref warn">Sin guion enlazado</div>':'')}
             ${currentBrand==='all'&&s.BrandId?`<div class="sref">${esc(titleOf('brands',s.BrandId))}</div>`:''}
           </div>
