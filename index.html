@@ -660,6 +660,36 @@ th{font:700 .76rem Figtree,sans-serif!important;letter-spacing:0!important;text-
 .modeswitch button:hover{background:rgba(255,255,255,.1);}
 .modeswitch button.on{background:#fff;color:var(--blue);}
 .modeswitch button:focus-visible{outline:3px solid #fff;outline-offset:2px;}
+
+.tplgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;}
+.tplcard{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:8px;}
+.tplcard.on{box-shadow:inset 0 0 0 2px var(--blue);}
+.tplhead{display:flex;flex-direction:column;align-items:flex-start;gap:6px;}
+.tplhead strong{font-size:1rem;}
+.tplcard .muted{margin:0;font-size:.85rem;}
+.tplbtns{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:auto;}
+.tplview{margin-top:16px;}
+.tpltext{white-space:pre-wrap;font-size:.95rem;line-height:1.55;background:#F7F8FB;border-radius:12px;padding:16px;max-height:520px;overflow:auto;}
+
+.mstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:16px;}
+.mstat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:2px;}
+.mstat b{font-size:1.6rem;font-weight:800;letter-spacing:-.01em;font-variant-numeric:tabular-nums;}
+.mstat span{color:var(--muted);font-size:.85rem;}
+.mstat.alert{border-color:#F3B8B2;background:#FEF3F2;} .mstat.alert b{color:#B42318;}
+.mstat.warn{border-color:#F5D98B;background:#FFF9E6;}
+.msec{margin-bottom:16px;}
+.msec .panelhead{display:flex;justify-content:space-between;align-items:center;gap:10px;}
+.mtable{overflow-x:auto;}
+.mtable table{width:100%;border-collapse:collapse;font-size:.92rem;}
+.mtable th{text-align:left;font-size:.78rem;color:var(--muted);font-weight:700;padding:6px 8px;border-bottom:1px solid var(--line);}
+.mtable td{padding:10px 8px;border-bottom:1px solid #EEF1F6;vertical-align:middle;}
+.mtable td strong{display:block;} .mtable td span{color:var(--muted);font-size:.8rem;}
+.mtable .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;}
+.mtable .act{text-align:right;white-space:nowrap;} .mtable .act .btn{margin-right:8px;}
+.mtable tr.done td{color:var(--muted);}
+.mchip{display:inline-flex;font:700 .76rem Figtree,sans-serif;padding:3px 9px;border-radius:999px;white-space:nowrap;}
+.mchip.ok{background:#E3F2EF;color:#0A5A4D;} .mchip.wait{background:#FFF1CC;color:#6B4A00;} .mchip.late{background:#FEE4E2;color:#B42318;}
+@media (max-width:700px){ .mstats{grid-template-columns:1fr;} }
 </style>
 </head>
 <body>
@@ -3503,7 +3533,7 @@ suggestedActions = (function(prev){ return function(){
 
 /* ======================= CAPTACIÓN Y AGENCIA (prueba) ======================= */
 const P_STAGES = ['Prospecto','Contacto','Reunión','Propuesta enviada','Seguimiento','Cerrado'];
-const AREAS = ['Dinero','Herramientas','Equipo','Plantillas'];
+const AREAS = ['Agencia'];
 SCHEMA.prospects = { label:'Prospectos', singular:'Prospecto', titleField:'Name',
   fields:[
     {key:'Name', label:'Negocio', type:'text', required:true, hint:'El nombre del negocio o de la persona.'},
@@ -3516,8 +3546,8 @@ SCHEMA.prospects = { label:'Prospectos', singular:'Prospecto', titleField:'Name'
     {key:'Source', label:'Cómo llegó', type:'text', advanced:true, hint:'Recomendación, Instagram, anuncio…'},
     {key:'Notes', label:'Notas', type:'textarea', advanced:true, hint:'Lo que conviene recordar.'},
   ]};
-SCHEMA.tasks.fields.splice(2, 0, {key:'Area', label:'Área de la agencia', type:'select', options:['','Dinero','Herramientas','Equipo','Plantillas'], hint:'Solo para tareas internas de la agencia (sin cliente).'});
-migrateData = (function(prev){ return function(){ let ch = prev(); if(!Array.isArray(DB.prospects)){ DB.prospects = []; ch = true; } return ch; }; })(migrateData);
+SCHEMA.tasks.fields.splice(2, 0, {key:'Area', label:'Tarea de la agencia', type:'select', options:['','Agencia'], hint:'Elige «Agencia» si es una tarea interna, sin cliente.'});
+migrateData = (function(prev){ return function(){ let ch = prev(); if(!Array.isArray(DB.prospects)){ DB.prospects = []; ch = true; } (DB.tasks||[]).forEach(t=>{ if(t.Area && t.Area!=='Agencia'){ t.Area='Agencia'; ch = true; } }); return ch; }; })(migrateData);
 if(!Array.isArray(DB.prospects)) DB.prospects = [];
 
 function agencyTasks(){ return DB.tasks.filter(t => t.Area && !t.BrandId); }
@@ -3584,34 +3614,27 @@ function viewCaptacion(){
 /* ---------- 🏢 Agencia ---------- */
 function quickAddAgencyTask(form){
   const title = (form.t.value||'').trim(); if(!title) return;
-  DB.tasks.unshift({ id: uid('tasks'), Title: title, BrandId: '', Area: form.a.value||'Equipo', Date: '', Done: 'Pendiente', CreatedOn: today(), Log: [] });
+  DB.tasks.unshift({ id: uid('tasks'), Title: title, BrandId: '', Area: 'Agencia', Date: '', Done: 'Pendiente', CreatedOn: today(), Log: [] });
   persistDB(); renderApp();
 }
-const AREA_INFO = {
-  'Dinero':['💵','Cobros, pagos y precios de los paquetes.'],
-  'Herramientas':['🧰','Cuentas de Meta, Drive, la app y contraseñas.'],
-  'Equipo':['🤝','Quién hace qué, reuniones y cómo se pasan el trabajo.'],
-  'Plantillas':['📄','Propuesta, brief, informe: para no empezar de cero cada vez.']};
 function viewAgencia(){
-  const area = AREAS.includes(agArea) ? agArea : 'Dinero';
-  const all = agencyTasks().filter(t => t.Area===area); const open = all.filter(t => t.Done!=='Hecha'); const done = all.filter(t => t.Done==='Hecha');
+  const all = agencyTasks(); const open = all.filter(t => t.Done!=='Hecha'); const done = all.filter(t => t.Done==='Hecha');
   const chip = t => { const st = t.Done||'Pendiente';
     return `<div class="taskchip ${t.id===selTask?'on':''}"><button class="tc-check" onclick="toggleTask('${t.id}')" aria-label="Finalizar «${esc(t.Title)}»"></button>
       <button class="tc-t" onclick="openTask('${t.id}')"><strong>${esc(t.Title)}</strong><span>${st!=='Pendiente'?`<em class="chip st-${stateCls(st)}">${esc(st)}</em> `:''}${t.Date?`Para el ${fmtShort(t.Date)}`:'Sin fecha'}${(t.Log||[]).length?` · ${(t.Log||[]).length} avance(s)`:''}</span></button></div>`; };
-  const info = AREA_INFO[area];
-  return `<div class="areahead"><div><h2>${info[0]} ${area}</h2><p>${info[1]} Tareas internas de la agencia, sin cliente.</p></div></div>
-    <form class="qadd" onsubmit="event.preventDefault();quickAddAgencyTask(this)"><label>Nueva tarea de ${area.toLowerCase()}<input name="t" required autocomplete="off" placeholder="Ej.: ${area==='Dinero'?'definir precios de los paquetes':area==='Herramientas'?'pagar el Drive de 400 GB':area==='Equipo'?'reunión de los lunes, 30 min':'plantilla de propuesta para clientes'}"></label><input type="hidden" name="a" value="${area}"><button class="btn" type="submit">Agregar</button></form>
-    <div class="agrid"><div><section class="panel"><div class="tasklist">${capList('area'+area, open, chip, '<p class="empty">Nada pendiente en '+area.toLowerCase()+'.</p>')}</div>
+  return `<div class="areahead"><div><h2>✅ Tareas de la agencia</h2><p>Lo interno, sin cliente: cuentas, equipo, herramientas, precios.</p></div></div>
+    <form class="qadd" onsubmit="event.preventDefault();quickAddAgencyTask(this)"><label>Nueva tarea de la agencia<input name="t" required autocomplete="off" placeholder="Ej.: reunión de los lunes, 30 min"></label><input type="hidden" name="a" value="Agencia"><button class="btn" type="submit">Agregar</button></form>
+    <div class="agrid"><div><section class="panel"><div class="tasklist">${capList('agTasks', open, chip, '<p class="empty">Nada pendiente.</p>')}</div>
     ${done.length?`<p class="muted donenote">${done.length} finalizada(s) · <button class="linkbtn" onclick="openMore['agDone']=!openMore['agDone'];renderApp()">${openMore['agDone']?'ocultar':'ver finalizadas'}</button></p>${openMore['agDone']?`<div class="tasklist donelist">${done.map(chip).join('')}</div>`:''}`:''}</section></div>
     <div>${selTask && byId('tasks',selTask) && byId('tasks',selTask).Area ? taskPanel(selTask) : '<section class="panel"><p class="empty">Abre una tarea para ver su estado, resumen y seguimiento.</p></section>'}</div></div>`;
 }
 
 /* ---------- Vistas y «Hoy» ---------- */
 renderApp = (function(prev){ return function(){
-  if(currentView!=='captacion' && currentView!=='agencia') return prev();
+  if(!['captacion','agencia','plantillas','finanzas'].includes(currentView)) return prev();
   renderBrandSwitcher(); renderNav(); if(migrateData()) persistDB();
   const c = document.getElementById('content');
-  c.innerHTML = (PRUEBA ? '<div class="prueba-banner">Versión de prueba: los cambios no se guardan en la app oficial.</div>' : '') + (currentView==='captacion' ? viewCaptacion() : viewAgencia());
+  c.innerHTML = (PRUEBA ? '<div class="prueba-banner">Versión de prueba: los cambios no se guardan en la app oficial.</div>' : '') + (currentView==='captacion' ? viewCaptacion() : currentView==='plantillas' ? viewPlantillas() : currentView==='finanzas' ? viewFinanzas() : viewAgencia());
   if(currentView==='captacion') initDrag('prospects');
 }; })(renderApp);
 initDrag = (function(prev){ return function(kind){
@@ -3632,10 +3655,86 @@ suggestedActions = (function(prev){ return function(){
 }; })(suggestedActions);
 
 
+
+/* ---------- 📄 Plantillas: biblioteca de documentos ---------- */
+SCHEMA.templates = { label:'Plantillas', singular:'Plantilla', titleField:'Title',
+  fields:[
+    {key:'Title', label:'Nombre', type:'text', required:true, hint:'Ej.: Propuesta comercial.'},
+    {key:'Kind', label:'Tipo', type:'select', options:['Propuesta','Brief','Mensaje','Otro'], defaultFirst:true, hint:'Qué clase de documento es.'},
+    {key:'Body', label:'Texto', type:'textarea', hint:'El texto listo para copiar. Lo que va entre [corchetes] se cambia en cada cliente.'},
+    {key:'Notes', label:'Cuándo usarla', type:'text', advanced:true, hint:'En qué momento sirve.'},
+  ]};
+migrateData = (function(prev){ return function(){ let ch = prev(); if(!Array.isArray(DB.templates)){ DB.templates = []; ch = true; } return ch; }; })(migrateData);
+if(!Array.isArray(DB.templates)) DB.templates = [];
+let selTpl = '';
+function openTpl(id){ selTpl = (selTpl===id) ? '' : id; renderApp(); const el = document.querySelector('.tplview'); if(el) el.scrollIntoView({block:'nearest', behavior:'smooth'}); }
+function copyTpl(id){ const t = byId('templates', id); if(t) copyText(t.Body||'', 'Plantilla copiada'); }
+function viewPlantillas(){
+  const list = (DB.templates||[]).slice().sort((a,b)=>(a.Kind||'').localeCompare(b.Kind||'') || (a.Title||'').localeCompare(b.Title||''));
+  const sel = selTpl && byId('templates', selTpl);
+  const card = t => `<article class="tplcard ${t.id===selTpl?'on':''}"><div class="tplhead"><span class="chip">${esc(t.Kind||'Otro')}</span><strong>${esc(t.Title)}</strong></div>${t.Notes?`<p class="muted">${esc(t.Notes)}</p>`:''}<div class="tplbtns"><button class="btn small" onclick="copyTpl('${t.id}')">Copiar</button><button class="btn secondary small" onclick="openTpl('${t.id}')">${t.id===selTpl?'Ocultar':'Ver'}</button><button class="linkbtn" onclick="openModal('templates','${t.id}')">Editar</button></div></article>`;
+  return `<div class="areahead"><div><h2>📄 Plantillas</h2><p>Los documentos que la agencia usa una y otra vez. Cópialos y cambia lo que está entre [corchetes].</p></div><button class="btn" onclick="openModal('templates')">+ Nueva plantilla</button></div>
+    <div class="tplgrid">${list.map(card).join('')}
+      <article class="tplcard"><div class="tplhead"><span class="chip">Informe</span><strong>Informe mensual</strong></div><p class="muted">Lo arma la app solo con los datos del cliente y del mes. Está en Pautar y medir.</p><div class="tplbtns"><button class="btn secondary small" onclick="setMode('clientes');goView('report')">Abrir informe</button></div></article>
+    </div>
+    ${list.length?'':'<p class="empty">Todavía no hay plantillas guardadas.</p>'}
+    ${sel?`<section class="panel tplview"><div class="dayhead"><h3>${esc(sel.Title)}</h3><div class="tplbtns"><button class="btn small" onclick="copyTpl('${sel.id}')">Copiar</button><button class="linkbtn" onclick="openTpl('${sel.id}')">Cerrar</button></div></div><div class="tpltext">${esc(sel.Body||'')}</div></section>`:''}`;
+}
+
+/* ---------- 💵 Finanzas: pauta pagada con la tarjeta de NAF y cobros ---------- */
+SCHEMA.money = { label:'Finanzas', singular:'Movimiento', titleField:'Concept',
+  fields:[
+    {key:'Type', label:'Tipo', type:'select', options:['Cobro','Gasto de pauta'], defaultFirst:true, hint:'Cobro: lo que el cliente nos debe pagar. Gasto de pauta: lo que pagamos en anuncios con la tarjeta de NAF.'},
+    {key:'BrandId', label:'Cliente', type:'relation', relationTo:'brands', hint:'De qué cliente es.'},
+    {key:'Concept', label:'Concepto', type:'text', required:true, hint:'Ej.: Redes diciembre · Pauta Glow Navidad.'},
+    {key:'Amount', label:'Monto ($)', type:'text', required:true, hint:'Solo el número, por ejemplo 100 o 19.86.'},
+    {key:'Date', label:'Fecha', type:'date', hint:'Cobro: cuándo vence. Gasto: cuándo se pagó.'},
+    {key:'Status', label:'Estado', type:'select', options:['Pendiente','Pagado','Por cobrar al cliente','Cobrado al cliente','Incluido en el plan'], hint:'Cobro: Pendiente o Pagado. Gasto de pauta: si se le cobra al cliente o ya va incluido en su plan.'},
+    {key:'PaidOn', label:'Pagado el', type:'date', advanced:true, hint:'Cuándo se recibió o se recuperó el dinero.'},
+    {key:'Notes', label:'Notas', type:'textarea', advanced:true, hint:'Transferencia, a nombre de quién, etc.'},
+  ]};
+migrateData = (function(prev){ return function(){ let ch = prev(); if(!Array.isArray(DB.money)){ DB.money = []; ch = true; } return ch; }; })(migrateData);
+if(!Array.isArray(DB.money)) DB.money = [];
+const amt = m => { const n = parseFloat(String(m.Amount||'').replace(',','.')); return isNaN(n) ? 0 : n; };
+const usd = n => '$' + (Math.round(n*100)/100).toLocaleString('es-EC',{minimumFractionDigits: n%1?2:0, maximumFractionDigits:2});
+function moneyLate(m){ return m.Type==='Cobro' && m.Status!=='Pagado' && m.Date && m.Date < today(); }
+function setMoney(id, st){ const m = byId('money', id); if(!m) return; m.Status = st; if(st==='Pagado'||st==='Cobrado al cliente') m.PaidOn = today(); persistDB(); renderApp(); showToast('Listo: '+st.toLowerCase()); }
+function viewFinanzas(){
+  const all = DB.money||[];
+  const cobros = all.filter(m => m.Type==='Cobro'), gastos = all.filter(m => m.Type==='Gasto de pauta');
+  const pend = cobros.filter(m => m.Status!=='Pagado'), late = pend.filter(moneyLate);
+  const ym = today().slice(0,7);
+  const pautaMes = gastos.filter(m => (m.Date||'').startsWith(ym));
+  const porRecuperar = gastos.filter(m => m.Status==='Por cobrar al cliente');
+  const sum = l => l.reduce((a,m)=>a+amt(m),0);
+  const cli = m => esc(titleOf('brands', m.BrandId) || 'Sin cliente');
+  const row = m => {
+    const isC = m.Type==='Cobro'; const st = m.Status || (isC?'Pendiente':'Por cobrar al cliente');
+    const done = st==='Pagado'||st==='Cobrado al cliente'||st==='Incluido en el plan';
+    const chipCls = moneyLate(m)?'late':done?'ok':'wait';
+    const action = isC ? (st!=='Pagado'?`<button class="btn small" onclick="setMoney('${m.id}','Pagado')">Marcar pagado</button>`:'') : (st==='Por cobrar al cliente'?`<button class="btn small" onclick="setMoney('${m.id}','Cobrado al cliente')">Ya lo cobramos</button>`:'');
+    return `<tr class="${done?'done':''}"><td><strong>${esc(m.Concept||'')}</strong><span>${cli(m)}</span></td><td class="num">${usd(amt(m))}</td><td>${m.Date?fmtShort(m.Date):'—'}</td><td><span class="mchip ${chipCls}">${moneyLate(m)?'Atrasado':esc(st)}</span></td><td class="act">${action}<button class="linkbtn" onclick="openModal('money','${m.id}')">Editar</button></td></tr>`; };
+  const table = (list, empty, head) => list.length ? `<div class="mtable"><table><thead><tr><th>Concepto</th><th class="num">Monto</th><th>${head}</th><th>Estado</th><th></th></tr></thead><tbody>${list.map(row).join('')}</tbody></table></div>` : `<p class="empty">${empty}</p>`;
+  const sortC = l => l.slice().sort((a,b)=>((a.Status==='Pagado')-(b.Status==='Pagado')) || (a.Date||'9999').localeCompare(b.Date||'9999'));
+  const sortG = l => l.slice().sort((a,b)=>(b.Date||'').localeCompare(a.Date||''));
+  return `<div class="areahead"><div><h2>💵 Finanzas</h2><p>Lo que nos deben los clientes y lo que pagamos en anuncios con la tarjeta de NAF.</p></div></div>
+    <div class="mstats">
+      <div class="mstat ${late.length?'alert':''}"><b>${usd(sum(pend))}</b><span>por cobrar${late.length?` · ${late.length} atrasado(s)`:''}</span></div>
+      <div class="mstat"><b>${usd(sum(pautaMes))}</b><span>pagado en pauta este mes</span></div>
+      <div class="mstat ${porRecuperar.length?'warn':''}"><b>${usd(sum(porRecuperar))}</b><span>de pauta por recuperar de los clientes</span></div>
+    </div>
+    <section class="panel msec"><div class="panelhead"><h3>Cobros a clientes</h3><button class="btn secondary small" onclick="openModal('money',null,{Type:'Cobro',Status:'Pendiente',BrandId:''})">+ Cobro</button></div>${table(sortC(cobros),'Todavía no hay cobros anotados.','Vence')}</section>
+    <section class="panel msec"><div class="panelhead"><h3>Pauta pagada con la tarjeta de NAF</h3><button class="btn secondary small" onclick="openModal('money',null,{Type:'Gasto de pauta',Status:'Por cobrar al cliente',BrandId:''})">+ Gasto de pauta</button></div>${table(sortG(gastos),'Todavía no hay gastos de pauta anotados.','Pagado el')}</section>`;
+}
+suggestedActions = (function(prev){ return function(){
+  const due = (DB.money||[]).filter(m => m.Type==='Cobro' && m.Status!=='Pagado' && m.Date && m.Date <= today())
+    .map(m => ({ text: (m.Date < today() ? 'Cobro atrasado: ' : 'Cobro de hoy: ') + (titleOf('brands', m.BrandId)||'') + ' · ' + usd(amt(m)), label: 'Ver finanzas', action: `goAgency('finanzas')` }));
+  return due.concat(prev()).slice(0, 3);
+}; })(suggestedActions);
 /* ======================= MODOS: MANEJO DE CLIENTES / MANEJO DE AGENCIA (prueba) ======================= */
 let appMode = (function(){ try{ return localStorage.getItem('np_mode')==='agencia' ? 'agencia' : 'clientes'; }catch(e){ return 'clientes'; } })();
 let agArea = 'Dinero', lastClientBrand = '';
-const AG_ONLY = ['captacion','agencia'];
+const AG_ONLY = ['captacion','agencia','plantillas','finanzas'];
 function isNafBrand(b){ return !!b && /^NAF STUDIO/i.test(b.Name||''); }
 function nafBrand(){ return DB.brands.find(isNafBrand); }
 function saveMode(){ try{ localStorage.setItem('np_mode', appMode); }catch(e){} }
@@ -3679,7 +3778,9 @@ renderNav = (function(prev){ return function(){
     `<button class="navbtn stepnav ${currentView==='captacion'?'active':''}" onclick="selProspect='';goAgency('captacion')"><span class="navemoji" aria-hidden="true">🎯</span><span>Captación</span>${fu?`<span class="cnt">${fu}</span>`:''}</button>`
    +`<button class="navbtn stepnav ${inMkt?'active':''}" onclick="goAgency('marketing')"><span class="navemoji" aria-hidden="true">📣</span><span>Marketing de NAF</span></button>`
    +`<div class="navsep"></div>`
-   + AREAS.map(a => `<button class="navbtn stepnav ${currentView==='agencia'&&agArea===a?'active':''}" onclick="goAgency('agencia','${a}')"><span class="navemoji" aria-hidden="true">${AREA_INFO[a][0]}</span><span>${a}</span>${cnt(a)?`<span class="cnt">${cnt(a)}</span>`:''}</button>`).join('');
+   +`<button class="navbtn stepnav ${currentView==='agencia'?'active':''}" onclick="goAgency('agencia')"><span class="navemoji" aria-hidden="true">✅</span><span>Tareas de la agencia</span>${cnt('Agencia')?`<span class="cnt">${cnt('Agencia')}</span>`:''}</button>`
+   +`<button class="navbtn stepnav ${currentView==='finanzas'?'active':''}" onclick="goAgency('finanzas')"><span class="navemoji" aria-hidden="true">💵</span><span>Finanzas</span>${(DB.money||[]).filter(moneyLate).length?`<span class="cnt">${(DB.money||[]).filter(moneyLate).length}</span>`:''}</button>`
+   +`<button class="navbtn stepnav ${currentView==='plantillas'?'active':''}" onclick="selTpl='';goAgency('plantillas')"><span class="navemoji" aria-hidden="true">📄</span><span>Plantillas</span></button>`;
 }; })(renderNav);
 
 /* ======================= INIT ======================= */
