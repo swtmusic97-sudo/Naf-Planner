@@ -542,6 +542,7 @@ th{font:700 .76rem Figtree,sans-serif!important;letter-spacing:0!important;text-
 .vsel{height:36px;border:1px solid #D5DCEA;padding:0 8px;font:600 .85rem Figtree,sans-serif;}
 .tleft{text-align:left;}
 .p4btn{background:var(--p4);border-color:var(--p4);} .p4btn:hover{background:#08564B;}
+.navemoji{width:22px;height:22px;display:inline-flex;align-items:center;justify-content:center;font-size:17px;line-height:1;flex:none;}
 </style>
 </head>
 <body>
@@ -2968,7 +2969,7 @@ function stepCount(n){
 renderNav = function(){
   const nav = document.getElementById('navList');
   const cur = stepOfView(currentView);
-  nav.innerHTML = `<button class="navbtn ${currentView==='desk'?'active':''}" onclick="goView('desk')"><span>El mes</span></button>`
+  nav.innerHTML = `<button class="navbtn stepnav ${currentView==='desk'?'active':''}" onclick="goView('desk')"><span class="navemoji" aria-hidden="true">🗓️</span><span>El mes</span></button><div class="navsep"></div>`
     + STEPS.map(s=>{ const c = stepCount(s.n);
       return `<button class="navbtn stepnav ${cur===s?'active':''}" onclick="goView('${s.views[0]}')"><span class="stepdot" style="background:${s.color}">${s.n}</span><span>${esc(s.name)}</span>${c?`<span class="cnt">${c}</span>`:''}</button>`; }).join('')
     + `<div class="navsep"></div><button class="navbtn small ${currentView==='brands'?'active':''}" onclick="goView('brands')"><span>Clientes</span></button>`;
