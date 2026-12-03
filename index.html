@@ -574,6 +574,52 @@ th{font:700 .76rem Figtree,sans-serif!important;letter-spacing:0!important;text-
   .stepbar{gap:2px;} .stepchip{padding:0 8px;font-size:.8rem;} .steparrow{display:none;} .stepnext{width:100%;justify-content:center;margin-left:0;}
   .monthhead h2{font-size:1.7rem;}
 }
+.unsched{margin-top:16px;}
+.unsched.dropover{box-shadow:inset 0 0 0 2px var(--blue);background:#F4F7FF;}
+.cal-c.dropover{background:#E6EDFC!important;box-shadow:inset 0 0 0 2px var(--blue);}
+.taskadd{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;background:#F7F8FB;border-radius:12px;padding:12px;margin-bottom:8px;}
+.taskadd label{display:flex;flex-direction:column;gap:6px;font-size:.8rem;font-weight:700;color:var(--muted);flex:1 1 160px;}
+.taskadd label.ta-t{flex:999 1 260px;}
+.taskadd input,.taskadd select{height:42px;border:1px solid #C9D2E3;padding:0 12px;font:500 .95rem Figtree,sans-serif;color:var(--ink);background:#fff;}
+.taskadd .btn{height:42px;}
+.tasklist{display:flex;flex-direction:column;gap:8px;}
+.taskchip{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 10px;cursor:grab;transition:box-shadow .15s ease, transform .15s ease;}
+.taskchip:hover{box-shadow:0 4px 14px rgba(20,32,58,.08);}
+.taskchip:active{cursor:grabbing;transform:scale(.99);}
+.tc-check{width:22px;height:22px;border-radius:7px;border:2px solid var(--c);background:#fff;flex:none;}
+.tc-check:hover{background:var(--t);}
+.tc-t{flex:1;min-width:0;text-align:left;border:0;background:none;padding:0;display:flex;flex-direction:column;gap:2px;font:inherit;color:var(--ink);}
+.tc-t strong{font-weight:600;line-height:1.35;}
+.tc-t span{font-size:.78rem;color:var(--muted);}
+.tc-date input{height:34px;border:1px solid #D5DCEA;border-radius:8px;padding:0 6px;font:500 .8rem Figtree,sans-serif;color:var(--muted);width:130px;}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);}
+.ev.task{cursor:grab;}
+.ev.task::before{content:'';display:inline-block;width:7px;height:7px;border-radius:2px;border:1.5px solid currentColor;margin-right:5px;vertical-align:1px;}
+.ev.task.done::before{background:currentColor;}
+
+.taskchip{--c:#14203A;--t:#EEF1F6;}
+.ev.s0{background:#EEF1F6;color:#14203A;}
+.dayitem.s0 .stepdot{display:none;}
+.taskbox{width:16px;height:16px;border-radius:5px;border:2px solid #14203A;flex:none;}
+.dayitem.done .taskbox{background:#14203A;}
+.taskchip.on{border:2px solid var(--blue);padding:7px 9px;}
+.chip.st-todo{background:#EEF1F6;color:#14203A;} .chip.st-doing{background:var(--p1t);color:#173E9E;} .chip.st-wait{background:#FFF1CC;color:#6B4A00;}
+.tc-t em.chip{font-style:normal;padding:0 7px;font-size:.72rem;}
+.donelist .tc-t strong{text-decoration:line-through;opacity:.65;}
+.donelist .tc-check{background:#14203A;}
+.taskpanel{display:flex;flex-direction:column;gap:12px;}
+.tp-title{font-size:1.2rem;line-height:1.3;margin:0;}
+.taskpanel .muted{margin:-6px 0 0;}
+.tp-field{display:flex;flex-direction:column;gap:6px;font-size:.8rem;font-weight:700;color:var(--muted);}
+.tp-field select,.tp-field textarea,.tp-field input[type=date],.tlog-add input{border:1px solid #C9D2E3;border-radius:10px;padding:8px 10px;font:500 .92rem Figtree,sans-serif;color:var(--ink);background:#fff;}
+.tp-field select,.tp-field input[type=date]{height:40px;padding:0 10px;}
+.tp-date{display:flex;align-items:center;gap:10px;}
+.tlog{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;max-height:220px;overflow:auto;}
+.tlog li{background:#F7F8FB;border-radius:10px;padding:8px 10px;}
+.tlog time{font-size:.74rem;color:var(--muted);font-weight:700;}
+.tlog p{margin:2px 0 0;font-weight:500;color:var(--ink);font-size:.9rem;line-height:1.4;}
+.tlog-add{display:flex;gap:8px;}
+.tlog-add input{flex:1;min-width:0;height:38px;}
 </style>
 </head>
 <body>
@@ -1029,6 +1075,15 @@ const SCHEMA = {
       {key:'Campaign', label:'Campaña', type:'relation', relationTo:'campaigns', advanced:true, hint:'Si fue sobre una campaña concreta.'},
       {key:'DocUrl', label:'Documento (enlace)', type:'text', advanced:true, hint:'Enlace al acta o documento de la reunión.'},
     ]},
+  tasks: { label:'Tareas', singular:'Tarea', titleField:'Title',
+    fields:[
+      {key:'Title', label:'Tarea', type:'text', required:true, hint:'Qué hay que hacer.'},
+      {key:'BrandId', label:'Cliente', type:'relation', relationTo:'brands', hint:'De qué cliente es.'},
+      {key:'Date', label:'Fecha', type:'date', hint:'Déjala vacía si todavía no tiene fecha.'},
+      {key:'Done', label:'Estado', type:'select', options:['Pendiente','En curso','Esperando respuesta','Hecha'], defaultFirst:true, hint:'En qué va.'},
+      {key:'Notes', label:'Resumen', type:'textarea', hint:'De qué se trata y qué falta.'},
+      {key:'Source', label:'De dónde salió', type:'text', advanced:true, hint:'Por ejemplo, «Reunión 2 dic».'},
+    ]},
   assets: { label:'Pruebas y material', singular:'Prueba o material', titleField:'Asset',
     fields:[
       {key:'Asset', label:'Nombre', type:'text', required:true, hint:'Un nombre corto para identificar esta prueba o material.'},
@@ -1087,7 +1142,7 @@ const NAV_PRIMARY = [
 const NAV_ADV = [];
 
 /* ======================= STATE ======================= */
-let DB = { brands:[], signals:[], campaigns:[], sprints:[], stories:[], scripts:[], assets:[], results:[], meetings:[] };
+let DB = { brands:[], signals:[], campaigns:[], sprints:[], stories:[], scripts:[], assets:[], results:[], meetings:[], tasks:[] };
 let CHATS = [];
 let IMG_CHATS = [];
 let currentView = 'desk';
@@ -2068,7 +2123,7 @@ let reportBrand = '', reportMonth = new Date().toISOString().slice(0,7);
 /* Ajusta datos guardados con versiones anteriores de la app. Devuelve true si cambió algo. */
 function migrateData(){
   let changed = false;
-  ['scripts','meetings'].forEach(k=>{ if(!Array.isArray(DB[k])){ DB[k] = []; changed = true; } });
+  ['scripts','meetings','tasks'].forEach(k=>{ if(!Array.isArray(DB[k])){ DB[k] = []; changed = true; } });
   DB.stories.forEach(s=>{
     if(s.Stage==='Redacción'){ s.Stage = 'Guion'; changed = true; }
     if(s.Script && String(s.Script).trim() && !s.ScriptId){
@@ -2909,7 +2964,7 @@ function todayPanel(camp){
 }
 function dayPanel(iso, list){
   return `<section class="panel daypanel"><div class="dayhead"><h3>${esc(new Date(iso+'T00:00:00').toLocaleDateString('es-ES',{weekday:'long', day:'numeric', month:'long'}))}</h3><button class="linkbtn" onclick="pickDay('${iso}')">Volver a Hoy</button></div>
-    ${list.length ? list.map(e=>`<button class="dayitem s${e.s} ${e.done?'done':''}" onclick="${e.open}"><span class="stepdot" style="background:${STEPS[e.s-1].color}">${e.s}</span><span>${esc(e.t)}</span></button>`).join('') : '<p class="empty">Nada para este día.</p>'}
+    ${list.length ? list.map(e=>`<button class="dayitem s${e.s} ${e.done?'done':''}" onclick="${e.open}">${e.s?`<span class="stepdot" style="background:${STEPS[e.s-1].color}">${e.s}</span>`:'<span class="taskbox" aria-hidden="true"></span>'}<span>${esc(e.t)}</span></button>`).join('') : '<p class="empty">Nada para este día.</p>'}
     <div class="dayadd"><button class="btn secondary small" onclick="openModal('stories',null,{DueDate:'${iso}',Stage:'Idea'})">+ Pieza para este día</button><button class="btn secondary small" onclick="openModal('meetings',null,{Date:'${iso}'})">+ Reunión</button></div>
   </section>`;
 }
@@ -3275,6 +3330,114 @@ viewMeasure = function(){
              .replace('Ver detalle completo</button>', `Historial completo${histCount>0?` (${histCount} más)`:''}</button>`);
   return html;
 };
+
+/* ======================= REDISEÑO 4: TAREAS SIN FECHA → ARRASTRAR AL CALENDARIO ======================= */
+const TASK_STEPS = ['1 Planear','2 Escribir','3 Producir','4 Pautar y medir'];
+function taskStepN(t){ const n = parseInt(String(t.Step||'1'),10); return (n>=1 && n<=4) ? n : 1; }
+function brandTasks(){ return DB.tasks.filter(inBrand); }
+let dragTaskId = '';
+function taskDrag(ev, id){ dragTaskId = id; try{ ev.dataTransfer.setData('text/plain', id); ev.dataTransfer.effectAllowed = 'move'; }catch(e){} }
+function calOver(ev){ if(!dragTaskId) return; ev.preventDefault(); ev.currentTarget.classList.add('dropover'); }
+function calLeave(ev){ ev.currentTarget.classList.remove('dropover'); }
+function calDrop(ev, iso){ ev.preventDefault(); ev.currentTarget.classList.remove('dropover'); const id = dragTaskId || (ev.dataTransfer && ev.dataTransfer.getData('text/plain')); dragTaskId = ''; setTaskDate(id, iso); }
+function setTaskDate(id, iso){ const t = byId('tasks', id); if(!t) return; t.Date = iso || ''; persistDB(); renderApp(); if(iso) showToast('Tarea para el '+fmtShort(iso)); }
+function toggleTask(id){ const t = byId('tasks', id); if(!t) return; t.Done = t.Done==='Hecha' ? 'Pendiente' : 'Hecha'; persistDB(); renderApp(); }
+function quickAddTask(form){
+  const title = (form.t.value||'').trim(); if(!title) return;
+  DB.tasks.unshift({ id: uid('tasks'), Title: title, BrandId: currentBrand, Date: '', Done: 'Pendiente', CreatedOn: today() });
+  persistDB(); renderApp(); const f = document.querySelector('.taskadd input[name=t]'); if(f) f.focus();
+}
+calEvents = (function(prev){ return function(md){
+  const ev = prev(md);
+  brandTasks().forEach(t => { if(!t.Date || !inMonthDate(t.Date, md.mi)) return;
+    (ev[t.Date] = ev[t.Date] || []).unshift({ t: t.Title, s: 0, done: t.Done==='Hecha', late: t.Done!=='Hecha' && t.Date < today(), open: `openModal('tasks','${t.id}')`, task: t.id }); });
+  return ev;
+}; })(calEvents);
+function unscheduledPanel(){
+  const list = brandTasks().filter(t => !t.Date && t.Done!=='Hecha').sort((a,b)=>(b.CreatedOn||'').localeCompare(a.CreatedOn||''));
+  const chip = t => {
+    return `<div class="taskchip" draggable="true" ondragstart="taskDrag(event,'${t.id}')" ondragend="dragTaskId=''">
+      <button class="tc-check" onclick="toggleTask('${t.id}')" aria-label="Marcar como hecha"></button>
+      <button class="tc-t" onclick="openModal('tasks','${t.id}')"><strong>${esc(t.Title)}</strong><span>${esc([t.Source, t.CreatedOn&&!t.Source?'Anotada '+fmtShort(t.CreatedOn):''].filter(Boolean).join(' · ')||'Tarea')}</span></button>
+      <label class="tc-date"><span class="sr">Asignar fecha</span><input type="date" onchange="setTaskDate('${t.id}', this.value)"></label>
+    </div>`; };
+  return `<section class="panel unsched" ondragover="calOver(event)" ondragleave="calLeave(event)" ondrop="calDrop(event,'')">
+    <div class="panelhead"><h3>Tareas sin fecha</h3><span class="muted">${list.length} · cosas por resolver: arrastra una al calendario para darle fecha</span></div>
+    <form class="taskadd" onsubmit="event.preventDefault();quickAddTask(this)">
+      <label class="ta-t">Nueva tarea<input name="t" required autocomplete="off" placeholder="Ej.: pedirle el logo en buena calidad"></label>
+      <button class="btn" type="submit">Agregar</button>
+    </form>
+    <div class="tasklist">${capList('unsched', list, chip, '<p class="empty">No hay tareas sin fecha.</p>')}</div>
+  </section>`;
+}
+viewMonth = (function(prev){ return function(){
+  let h = prev();
+  h = h.replace(/<div class="cal-c ([^"]*)" role="gridcell"><button class="cal-d" onclick="pickDay\('([0-9-]+)'\)"/g,
+      (m, cls, iso) => `<div class="cal-c ${cls}" role="gridcell" ondragover="calOver(event)" ondragleave="calLeave(event)" ondrop="calDrop(event,'${iso}')"><button class="cal-d" onclick="pickDay('${iso}')"`);
+  h = h.replace(/<button class="ev s(\d) ([^"]*)" onclick="openTask\('([^']+)'\)"/g,
+      (m, s, cls, id) => `<button class="ev s${s} task ${cls}" draggable="true" ondragstart="taskDrag(event,'${id}')" ondragend="dragTaskId=''" onclick="openTask('${id}')"`);
+  return h.replace('</section><aside class="monthside">', unscheduledPanel() + '</section><aside class="monthside">');
+}; })(viewMonth);
+
+/* ======================= REDISEÑO 5: TAREAS CON SEGUIMIENTO ======================= */
+const TASK_STATES = ['Pendiente','En curso','Esperando respuesta','Hecha'];
+let selTask = '';
+function openTask(id){ selTask = id; selDay = ''; renderApp(); const p = document.querySelector('.taskpanel'); if(p) p.scrollIntoView({block:'nearest', behavior:'smooth'}); }
+function closeTask(){ selTask = ''; renderApp(); }
+function setTaskState(id, st){ const t = byId('tasks', id); if(!t) return; t.Done = st; if(st==='Hecha') t.DoneOn = today(); persistDB(); renderApp(); if(st==='Hecha') showToast('Tarea finalizada'); }
+function saveTaskSummary(id, txt){ const t = byId('tasks', id); if(!t || (t.Notes||'')===txt) return; t.Notes = txt; persistDB(); }
+function addTaskLog(form, id){
+  const txt = (form.t.value||'').trim(); if(!txt) return;
+  const t = byId('tasks', id); if(!t) return;
+  (t.Log = Array.isArray(t.Log) ? t.Log : []).push({ at: today(), text: txt });
+  persistDB(); renderApp(); const f = document.querySelector('.tlog-add input[name=t]'); if(f) f.focus();
+}
+toggleTask = function(id){ const t = byId('tasks', id); if(!t) return; setTaskState(id, t.Done==='Hecha' ? 'Pendiente' : 'Hecha'); };
+function stateCls(st){ return st==='Hecha'?'ok':st==='Esperando respuesta'?'wait':st==='En curso'?'doing':'todo'; }
+function taskPanel(id){
+  const t = byId('tasks', id); if(!t) { selTask=''; return ''; }
+  const st = t.Done || 'Pendiente'; const log = Array.isArray(t.Log) ? t.Log : [];
+  return `<section class="panel taskpanel">
+    <div class="dayhead"><span class="chip st-${stateCls(st)}">${esc(st)}</span><button class="linkbtn" onclick="closeTask()">Cerrar</button></div>
+    <h3 class="tp-title">${esc(t.Title)}</h3>
+    <p class="muted">${esc([t.Source, t.CreatedOn?'anotada '+fmtShort(t.CreatedOn):''].filter(Boolean).join(' · '))}</p>
+    <label class="tp-field">Estado<select onchange="setTaskState('${t.id}', this.value)">${TASK_STATES.map(x=>`<option ${x===st?'selected':''}>${x}</option>`).join('')}</select></label>
+    <label class="tp-field">Resumen<textarea rows="3" placeholder="De qué se trata, qué falta…" onblur="saveTaskSummary('${t.id}', this.value)">${esc(t.Notes||'')}</textarea></label>
+    <div class="tp-field"><span>Seguimiento</span>
+      ${log.length ? `<ol class="tlog">${log.slice().reverse().map(l=>`<li><time>${fmtShort(l.at)}</time><p>${esc(l.text)}</p></li>`).join('')}</ol>` : '<p class="empty">Sin respuestas ni avances todavía.</p>'}
+      <form class="tlog-add" onsubmit="event.preventDefault();addTaskLog(this,'${t.id}')"><input name="t" autocomplete="off" placeholder="Ej.: la Dra. respondió que manda las fotos el lunes" aria-label="Agregar respuesta o avance"><button class="btn secondary small" type="submit">Anotar</button></form>
+    </div>
+    <label class="tp-field">Fecha (opcional)<span class="tp-date"><input type="date" value="${esc(t.Date||'')}" onchange="setTaskDate('${t.id}', this.value)">${t.Date?`<button class="linkbtn" onclick="setTaskDate('${t.id}','')">Quitar fecha</button>`:''}</span></label>
+    <div class="sd-actions">${st==='Hecha'?`<button class="btn secondary" onclick="setTaskState('${t.id}','Pendiente')">Reabrir</button>`:`<button class="btn" onclick="setTaskState('${t.id}','Hecha')">Finalizar tarea</button>`}<button class="btn secondary" onclick="openModal('tasks','${t.id}')">Editar</button></div>
+  </section>`;
+}
+todayPanel = (function(prev){ return function(camp){ return selTask ? taskPanel(selTask) : prev(camp); }; })(todayPanel);
+unscheduledPanel = function(){
+  const all = brandTasks();
+  const open = all.filter(t => t.Done!=='Hecha').sort((a,b)=>((a.Date||'9999')+(a.CreatedOn||'')).localeCompare((b.Date||'9999')+(b.CreatedOn||'')));
+  const done = all.filter(t => t.Done==='Hecha');
+  const chip = t => { const st = t.Done||'Pendiente';
+    return `<div class="taskchip ${t.id===selTask?'on':''}" draggable="true" ondragstart="taskDrag(event,'${t.id}')" ondragend="dragTaskId=''">
+      <button class="tc-check" onclick="toggleTask('${t.id}')" aria-label="Finalizar «${esc(t.Title)}»"></button>
+      <button class="tc-t" onclick="openTask('${t.id}')"><strong>${esc(t.Title)}</strong><span>${st!=='Pendiente'?`<em class="chip st-${stateCls(st)}">${esc(st)}</em> `:''}${t.Date?`Para el ${fmtShort(t.Date)}`:'Sin fecha'}${(t.Log||[]).length?` · ${(t.Log||[]).length} avance(s)`:''}</span></button>
+    </div>`; };
+  return `<section class="panel unsched" ondragover="calOver(event)" ondragleave="calLeave(event)" ondrop="calDrop(event,'')">
+    <div class="panelhead"><h3>Tareas por resolver</h3><span class="muted">${open.length} · ábrela para seguirla; arrástrala al calendario si quieres darle fecha</span></div>
+    <form class="taskadd" onsubmit="event.preventDefault();quickAddTask(this)">
+      <label class="ta-t">Nueva tarea<input name="t" required autocomplete="off" placeholder="Ej.: pedirle el logo en buena calidad"></label>
+      <button class="btn" type="submit">Agregar</button>
+    </form>
+    <div class="tasklist">${capList('tasks', open, chip, '<p class="empty">No hay tareas pendientes.</p>')}</div>
+    ${done.length?`<p class="muted donenote">${done.length} finalizada(s) · <button class="linkbtn" onclick="openMore['tasksDone']=!openMore['tasksDone'];renderApp()">${openMore['tasksDone']?'ocultar':'ver finalizadas'}</button></p>${openMore['tasksDone']?`<div class="tasklist donelist">${done.map(chip).join('')}</div>`:''}`:''}
+  </section>`;
+};
+calEvents = (function(prev){ return function(md){ const ev = prev(md); Object.values(ev).forEach(list => list.forEach(e => { if(e.task) e.open = `openTask('${e.task}')`; })); return ev; }; })(calEvents);
+
+suggestedActions = (function(prev){ return function(){
+  const due = brandTasks().filter(t => t.Date && t.Date <= today() && t.Done!=='Hecha')
+    .map(t => ({ text: (t.Date < today() ? 'Tarea atrasada: ' : 'Tarea de hoy: ') + t.Title, label: 'Abrir tarea', action: `openTask('${t.id}')` }));
+  return due.concat(prev()).slice(0, 3);
+}; })(suggestedActions);
 
 /* ======================= INIT ======================= */
 (async function init(){
