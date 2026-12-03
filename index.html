@@ -543,6 +543,37 @@ th{font:700 .76rem Figtree,sans-serif!important;letter-spacing:0!important;text-
 .tleft{text-align:left;}
 .p4btn{background:var(--p4);border-color:var(--p4);} .p4btn:hover{background:#08564B;}
 .navemoji{width:22px;height:22px;display:inline-flex;align-items:center;justify-content:center;font-size:17px;line-height:1;flex:none;}
+
+.monthpick{display:flex;align-items:center;gap:8px;margin-bottom:10px;}
+.monthpick strong{font-size:1rem;min-width:150px;text-align:center;}
+.iconbtn.sm{width:36px;height:36px;}
+.fichabtn{width:100%;margin-top:8px;}
+.fichabtn.on{background:#fff!important;color:var(--blue)!important;}
+.morebtn{display:block;margin-top:8px;}
+.donenote{margin:10px 2px 0;}
+.carry{font-style:normal;font-size:.76rem;font-weight:700;color:#6B4A00;background:#FFF1CC;border-radius:999px;padding:1px 8px;align-self:flex-start;}
+.ideatxt .carry{padding:0 6px;}
+.fold{margin-top:10px;}
+.fold summary{cursor:pointer;font-weight:700;color:var(--blue);list-style:none;display:inline-flex;align-items:center;gap:6px;min-height:32px;}
+.fold summary::-webkit-details-marker{display:none;}
+.fold summary::before{content:'';width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);transition:transform .2s ease;}
+.fold[open] summary::before{transform:rotate(45deg);}
+.fold .pre{margin-top:8px;}
+.ctxfold{background:#F7F8FB;border-radius:12px;padding:6px 12px;}
+.rules.fold{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 16px;}
+.porpautar{margin-bottom:16px;}
+
+@media (max-width:700px){
+  #content{padding:64px 16px 60px;}
+  #menuToggle{border-radius:10px;}
+  .sc-txt span{white-space:normal;}
+  .stepcard{padding:10px;gap:8px;} .dome{width:40px;height:20px;}
+  .cal-c{min-height:58px;padding:4px;gap:3px;}
+  .ev{font-size:0;height:6px;padding:0;border-radius:3px;}
+  .ev.more{display:none;}
+  .stepbar{gap:2px;} .stepchip{padding:0 8px;font-size:.8rem;} .steparrow{display:none;} .stepnext{width:100%;justify-content:center;margin-left:0;}
+  .monthhead h2{font-size:1.7rem;}
+}
 </style>
 </head>
 <body>
@@ -2947,6 +2978,14 @@ function quickAddIdea(form){
 /* ---------- Modo prueba (archivo descargable) ---------- */
 const PRUEBA = !!window.__NAF_PRUEBA;
 if(PRUEBA){ cloudSchedulePush = function(){}; }
+/* ---------- Ventanas: cerrar tocando afuera o con Esc ---------- */
+(function(){
+  const ov = document.getElementById('modalOverlay');
+  let downOnOverlay = false;
+  ov.addEventListener('mousedown', e => { downOnOverlay = (e.target === ov); });
+  ov.addEventListener('click', e => { if(downOnOverlay && e.target === ov) closeModal(); downOnOverlay = false; });
+  document.addEventListener('keydown', e => { if(e.key === 'Escape' && ov.classList.contains('open')) { e.preventDefault(); closeModal(); } });
+})();
 /* ======================= REDISEÑO 2: 4 PASOS CON PESTAÑAS ======================= */
 STEPS[0].views = ['plan','signals','meetings','campaigns','brandProfile'];
 STEPS[1].views = ['write','scripts'];
@@ -3052,7 +3091,8 @@ function viewMeasure(){
   const undated = res.filter(r=>!(monthsOfResult(r)||[]).length);
   const best = undated.concat(res).filter(r=>numOrNull(r.Leads)).map(r=>({r, c:(numOrNull(r.Spend)||0)/numOrNull(r.Leads)})).sort((a,b)=>a.c-b.c)[0];
   const cpl = md.convs ? md.spend/md.convs : null;
-  const rows = res.slice().sort((a,b)=>(b.MetaTo||b.PublishedOn||'').localeCompare(a.MetaTo||a.PublishedOn||'')).map(r=>{ const l = numOrNull(r.Leads); const c = l ? (numOrNull(r.Spend)||0)/l : null;
+  const campIds2 = md.camps.map(c=>c.id); const tableRes = res.filter(r => r.Campaign ? campIds2.includes(r.Campaign) : monthsOfResult(r).includes(md.mi.ym));
+  const rows = tableRes.slice().sort((a,b)=>(b.MetaTo||b.PublishedOn||'').localeCompare(a.MetaTo||a.PublishedOn||'')).map(r=>{ const l = numOrNull(r.Leads); const c = l ? (numOrNull(r.Spend)||0)/l : null;
     return `<tr><td><button class="linkbtn tleft" onclick="openModal('results','${r.id}')">${esc(r.Result||'')}</button></td><td class="num">${money(r.Spend)}</td><td class="num">${l??'—'}</td><td class="num ${c!==null&&best&&c<=best.c*1.5?'good':c!==null&&c>2?'bad':''}">${c!==null?money(c):'—'}</td>
       <td><select class="vsel" aria-label="Qué hacemos con este anuncio" onchange="setVerdict('${r.id}',this.value)"><option value="" ${!r.Verdict?'selected':''}>Por decidir</option>${['Reutilizar','Refinar','Retirar'].map(v=>`<option ${r.Verdict===v?'selected':''}>${v}</option>`).join('')}</select></td></tr>`; }).join('');
   return `<div class="viewhead"><div><h2>Pauta y resultados</h2><p class="sub">Lo que importa: cuántas personas escriben por WhatsApp y cuánto cuesta cada una.</p></div><div class="vh-actions"><button class="btn secondary" onclick="goView('report')">Informe mensual</button><button class="btn p4btn" onclick="openMetaImport()">Traer datos de Meta</button></div></div>
@@ -3067,9 +3107,174 @@ function viewMeasure(){
       ${undated.length?`<p class="muted">${undated.length} anuncios viejos no tienen fecha y no entran en el gráfico.</p>`:''}</section>
   </div>
   <section class="panel"><div class="panelhead"><h3>Anuncios</h3><button class="linkbtn" onclick="goView('results')">Ver detalle completo</button></div>
-    <div class="scrollx"><table class="adtable"><thead><tr><th>Anuncio</th><th class="num">Gastado</th><th class="num">Conversaciones</th><th class="num">Costo c/u</th><th>Qué hacemos</th></tr></thead><tbody>${rows||'<tr><td colspan="5" class="empty">Sin anuncios todavía.</td></tr>'}</tbody></table></div></section>`;
+    <div class="scrollx"><table class="adtable"><thead><tr><th>Anuncio</th><th class="num">Gastado</th><th class="num">Conversaciones</th><th class="num">Costo c/u</th><th>Qué hacemos</th></tr></thead><tbody>${rows||'<tr><td colspan="5" class="empty">Sin anuncios este mes todavía.</td></tr>'}</tbody></table></div></section>`;
 }
 
+
+/* ======================= REDISEÑO 3: TODO POR MES, CON INICIO Y FIN ======================= */
+const LIST_CAP = 6;
+let openMore = {};                       // listas abiertas con «ver todas»
+function capList(key, list, render, emptyHtml){
+  if(!list.length) return emptyHtml || '';
+  const all = openMore[key];
+  const shown = all ? list : list.slice(0, LIST_CAP);
+  return shown.map(render).join('') + (list.length > LIST_CAP ? `<button class="linkbtn morebtn" onclick="openMore['${key}']=!openMore['${key}'];renderApp()">${all ? 'Ver menos' : `Ver todas (${list.length})`}</button>` : '');
+}
+function monthLabelOf(d){ if(!d) return ''; const t = new Date(d+'T00:00:00').toLocaleDateString('es-ES',{month:'long'}); return t; }
+function carried(dateStr, mi){ return dateStr && dateStr < mi.mStart; }
+
+/* ¿Qué cuenta como «de este mes»? Lo de la campaña del mes, lo que tiene fecha este mes,
+   y lo que quedó sin terminar de meses anteriores (se arrastra hasta que se termine). */
+function focusScripts(md){
+  const mi = md.mi, campIds = md.camps.map(c=>c.id);
+  return DB.scripts.filter(inBrand).filter(s => s.Status!=='Descartado' && (
+    campIds.includes(s.Campaign) || inMonthDate(s.WrittenOn, mi) ||
+    ((s.Status==='Borrador' || s.Status==='En revisión') && (s.WrittenOn||'') < mi.mStart)
+  ));
+}
+function focusStories(md){
+  const mi = md.mi, campIds = md.camps.map(c=>c.id);
+  return DB.stories.filter(inBrand).filter(s => s.Stage!=='Archivada' && (
+    campIds.includes(s.Campaign) || inMonthDate(s.DueDate, mi) || inMonthDate(s.PublishDate, mi) ||
+    (!['Publicada','Archivada'].includes(s.Stage) && ((s.DueDate||s.PublishDate||'') < mi.mStart))
+  ));
+}
+function storyHasPauta(s){ return DB.results.some(r => r.Story===s.id && isAdResult(r)); }
+
+/* Selector de mes en la cabecera de cada paso */
+stepBar = (function(prev){ return function(){
+  const base = prev(); if(!base) return '';
+  const mi = monthInfo();
+  return base.replace('<div class="stephead">', `<div class="stephead"><div class="monthpick"><button class="iconbtn sm" onclick="shiftMonth(-1)" aria-label="Mes anterior"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button><strong>${esc(mi.label)}</strong><button class="iconbtn sm" onclick="shiftMonth(1)" aria-label="Mes siguiente"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button></div>`);
+}; })(stepBar);
+
+/* Ficha del cliente: de fondo, a un clic junto al cliente */
+renderNav = (function(prev){ return function(){
+  prev();
+  const bb = document.querySelector('.brandbar');
+  if(bb && !document.getElementById('fichaBtn')){
+    const b = document.createElement('button'); b.id='fichaBtn'; b.type='button'; b.className='btn secondary small fichabtn';
+    b.textContent = 'Ficha del cliente'; b.onclick = () => goView('brandProfile'); bb.appendChild(b);
+  }
+  const f = document.getElementById('fichaBtn'); if(f) f.classList.toggle('on', currentView==='brandProfile');
+}; })(renderNav);
+STEPS[0].views = ['plan','signals','meetings','campaigns'];
+
+/* ---------- Paso 1: Plan del mes (sin la ficha; la ficha es fondo) ---------- */
+viewPlan = function(){
+  if(!DB.brands.length) return viewMonth();
+  const md = monthData(), mi = md.mi, camp = md.camps[0], meet = md.meets[0];
+  const missing = [];
+  if(!camp) missing.push('la campaña'); else { if(!camp.Offer) missing.push('la promo'); if(!numOrNull(camp.Budget)) missing.push('la pauta'); }
+  if(!meet) missing.push('la reunión');
+  const open = DB.signals.filter(inBrand).filter(s=>s.Status==='Nueva'||s.Status==='En revisión'||!s.Status).sort((a,c)=>(c.CapturedOn||'').localeCompare(a.CapturedOn||''));
+  const used = DB.signals.filter(inBrand).filter(s=>s.Status==='Moldeada'||s.Status==='Archivada');
+  const row = s => `<div class="idearow">
+      <button class="ideatxt" onclick="openModal('signals','${s.id}')"><strong>${esc(s.Signal)}</strong><span>${esc([s.Source, s.CapturedOn?fmtShort(s.CapturedOn):''].filter(Boolean).join(' · '))}${carried(s.CapturedOn, mi)?` · <em class="carry">viene de ${esc(monthLabelOf(s.CapturedOn))}</em>`:''}</span></button>
+      <button class="btn small" onclick="ideaToContext('${s.id}')">Guardar como contexto</button>
+      <button class="btn secondary small" onclick="ideaToScript('${s.id}')">Pasar a guion</button>
+      <button class="linkbtn" onclick="quickSignalStatus('${s.id}','Archivada')">Descartar</button></div>`;
+  return `<div class="viewhead"><div><h2>Plan de ${esc(mi.monthName)}</h2><p class="sub">Anota lo que dice el cliente, decide la campaña del mes y registra la reunión.</p></div>
+    ${missing.length?`<span class="pill warn">Falta: ${esc(missing.join(', '))}</span>`:`<span class="pill ok">Plan completo</span>`}</div>
+  <div class="plangrid">
+    <section class="panel">
+      <div class="panelhead"><h3>Ideas y comentarios</h3><span class="muted">${open.length} por usar</span></div>
+      <p class="muted" style="margin:0 0 12px;">Lo que cuenta el cliente va de fondo en los anuncios: guárdalo como contexto. Pásalo a guion solo si de verdad es un tema de video.</p>
+      <form class="quickidea" onsubmit="event.preventDefault();quickAddIdea(this)">
+        <label>Qué dijeron o qué viste<input name="t" required placeholder="Ej.: «¿Cuánto me dura?»" autocomplete="off"></label>
+        <label>De dónde salió<select name="src"><option>Reunión con el cliente</option><option>WhatsApp</option><option>Comentario en redes</option><option>Resultados de Meta</option><option>Idea del equipo</option></select></label>
+        <button class="btn" type="submit">Guardar</button>
+      </form>
+      <div class="idealist">${capList('ideas', open, row, '<p class="empty">Nada por usar. Anota lo que te dijeron en la reunión o por WhatsApp.</p>')}</div>
+      ${used.length?`<p class="muted donenote">${used.length} ya usadas o descartadas · <button class="linkbtn" onclick="goView('signals')">ver historial</button></p>`:''}
+    </section>
+    <div class="planside">
+      <section class="panel">
+        <div class="panelhead"><h3>Campaña de ${esc(mi.monthName)}</h3><span>${camp?`<button class="linkbtn" onclick="openModal('campaigns','${camp.id}')">Editar</button> · `:''}<button class="linkbtn" onclick="goView('campaigns')">Todas</button></span></div>
+        ${camp ? `<dl class="facts"><dt>Campaña</dt><dd>${esc(camp.Campaign)}</dd><dt>Promo</dt><dd>${esc(camp.Offer||'—')}</dd><dt>Pauta</dt><dd>${camp.Budget?money(camp.Budget):'—'}</dd><dt>Fechas</dt><dd>${camp.StartDate?fmtShort(camp.StartDate):'—'} al ${camp.EndDate?fmtShort(camp.EndDate):'—'}</dd></dl>`
+          : `<p class="empty">Todavía no hay campaña para ${esc(mi.monthName)}.</p><button class="btn small" onclick="openModal('campaigns',null,{StartDate:'${mi.mStart}',EndDate:'${mi.mEnd}',Status:'Planeando'})">+ Crear la campaña del mes</button>`}
+      </section>
+      <section class="panel">
+        <div class="panelhead"><h3>Reunión de ${esc(mi.monthName)}</h3><span>${meet?`<button class="linkbtn" onclick="openModal('meetings','${meet.id}')">Editar</button> · `:''}<button class="linkbtn" onclick="goView('meetings')">Todas</button></span></div>
+        ${meet ? `<p class="muted">${fmtShort(meet.Date)} · ${esc(meet.Title||'')}</p>${meet.Agreements?`<details class="fold"><summary>Ver acuerdos</summary><div class="pre">${esc(meet.Agreements)}</div></details>`:'<p class="empty">Sin acuerdos anotados.</p>'}`
+          : `<p class="empty">No hay reunión registrada este mes.</p><button class="btn small" onclick="openModal('meetings',null,{Date:'${today()}'})">+ Registrar reunión</button>`}
+      </section>
+    </div>
+  </div>`;
+};
+const _ideaToContext = ideaToContext;
+ideaToContext = function(id){ _ideaToContext(id); showToast('Guardado en la ficha del cliente, como contexto'); };
+
+/* ---------- Paso 2: Guiones del mes ---------- */
+const _viewWrite = viewWrite;
+viewWrite = function(){
+  const md = monthData(), mi = md.mi;
+  const mine = focusScripts(md);
+  const produced = s => DB.stories.some(x => x.ScriptId===s.id);
+  const active = mine.filter(s => !(s.Status==='Aprobado' && produced(s)));
+  const gone = mine.length - active.length;
+  const saved = DB.scripts; DB.scripts = DB.scripts.filter(s => active.includes(s) || !inBrand(s));
+  let html; try { html = _viewWrite(); } finally { DB.scripts = saved; }
+  const b = byId('brands', currentBrand) || {};
+  const ctx = [b.Context, b.ProblemWords && 'Lo que preguntan: '+b.ProblemWords, b.MustNotClaim && 'No decir: '+b.MustNotClaim].filter(Boolean).join('\n');
+  html = html.replace('<h2>Guiones</h2>', `<h2>Guiones de ${esc(mi.monthName)}</h2>`)
+             .replace('<div class="sd-actions">', `${ctx?`<details class="fold ctxfold"><summary>Contexto del cliente (de fondo)</summary><div class="pre">${esc(ctx)}</div></details>`:''}<div class="sd-actions">`);
+  if(gone) html = html.replace('</section><article', `<p class="muted donenote">${gone} aprobado(s) ya pasaron a Producir · <button class="linkbtn" onclick="goView('scripts')">ver biblioteca</button></p></section><article`);
+  return html;
+};
+
+/* ---------- Paso 3: Producción (lo publicado sale y pasa al paso 4) ---------- */
+viewProduce = function(){
+  const md = monthData(), mi = md.mi;
+  const all = focusStories(md).filter(s => s.Stage!=='Publicada');
+  const b = byId('brands', currentBrand) || {};
+  const cols = [
+    {label:'Por grabar', stages:['Idea','Guion','Grabación'], drop:'Grabación', cls:'c3'},
+    {label:'En edición', stages:['Edición'], drop:'Edición', cls:'c3'},
+    {label:'En revisión', stages:['Aprobación cliente'], drop:'Aprobación cliente', cls:'c3'},
+    {label:'Lista para publicar', stages:['Lista','Programada'], drop:'Lista', cls:'c4'},
+  ];
+  const nextRec = all.filter(s=>['Idea','Guion','Grabación'].includes(s.Stage) && s.DueDate && s.DueDate>=today()).sort((a,c)=>a.DueDate.localeCompare(c.DueDate))[0];
+  const card = s => { const nx = NEXT_STAGE[s.Stage]; const sc = s.ScriptId ? byId('scripts', s.ScriptId) : null;
+    return `<div class="card pcard" data-id="${s.id}">
+      ${s.DueDate ? `<span class="chip ${isOverdue(s)?'late':'due'}">${isOverdue(s)?'Atrasada · ':'Para el '}${fmtShort(s.DueDate)}</span>` : ''}
+      ${carried(s.DueDate||s.PublishDate, mi)?`<span class="carry">Viene de ${esc(monthLabelOf(s.DueDate||s.PublishDate))}</span>`:''}
+      <button class="pc-t" onclick="openModal('stories','${s.id}')">${esc(s.Story||'Pieza')}</button>
+      ${s.NextAction?`<span class="pc-m">${esc(s.NextAction)}</span>`:(sc?`<span class="pc-m">Guion: ${esc(sc.Title)}</span>`:'')}
+      ${nx?`<button class="btn small ${s.Stage==='Edición'||s.Stage==='Aprobación cliente'?'':'secondary'}" onclick="advanceStory('${s.id}','${nx[0]}')">${esc(nx[1])}</button>`:''}
+    </div>`; };
+  const doneCount = focusStories(md).filter(s=>s.Stage==='Publicada').length;
+  return `<div class="viewhead"><div><h2>Producción de ${esc(mi.monthName)}</h2><p class="sub">Cada video o post avanza de izquierda a derecha. Al publicarlo, sale de aquí y pasa a Pautar y medir.</p></div>
+    <div class="vh-actions">${nextRec?`<span class="pill rec">Próxima grabación: ${fmtShort(nextRec.DueDate)}</span>`:''}<button class="btn secondary" onclick="storyMode='calendar';goView('stories')">Calendario de publicación</button><button class="btn" onclick="openModal('stories',null,{Stage:'Grabación'})">+ Nueva pieza</button></div></div>
+  <div class="prodboard">${cols.map((c,i)=>{ const list = all.filter(s=>c.stages.includes(s.Stage)).sort((a,z)=>(a.DueDate||a.PublishDate||'9').localeCompare(z.DueDate||z.PublishDate||'9'));
+    return `<section class="pcol ${c.cls} ${i===1&&list.length?'hot':''}"><h3>${c.label}<span>${list.length}</span></h3><div class="cardlist" data-stage="${c.drop}">${capList('prod'+i, list, card, `<p class="dashed">${i===2?'Aquí esperan hasta que el cliente los apruebe por WhatsApp.':'Vacío'}</p>`)}</div></section>`; }).join('')}</div>
+  ${doneCount?`<p class="muted donenote">${doneCount} publicada(s) este mes · <button class="linkbtn" onclick="goView('measure')">ver en Pautar y medir</button></p>`:''}
+  ${b.P_ShootRules?`<details class="fold rules"><summary>Reglas para grabar</summary><p>${esc(b.P_ShootRules)}</p></details>`:''}`;
+};
+function advanceStory(id, stage){
+  const r = byId('stories', id); if(!r) return;
+  r.Stage = stage; if(stage==='Publicada' && !r.PublishDate) r.PublishDate = today();
+  persistDB(); renderApp();
+  if(stage==='Publicada') showToast('Publicada: ahora está en Pautar y medir, en «Por pautar»');
+}
+
+/* ---------- Paso 4: Pautar y medir (por pautar → pautado → historial) ---------- */
+const _viewMeasure = viewMeasure;
+viewMeasure = function(){
+  const md = monthData(), mi = md.mi;
+  const pub = focusStories(md).filter(s => s.Stage==='Publicada');
+  const toPauta = pub.filter(s => !storyHasPauta(s));
+  const campIds = md.camps.map(c=>c.id);
+  const monthRes = DB.results.filter(inBrand).filter(r => isAdResult(r) && (r.Campaign ? campIds.includes(r.Campaign) : monthsOfResult(r).includes(mi.ym)));
+  let html = _viewMeasure();
+  const histCount = DB.results.filter(inBrand).filter(isAdResult).length - monthRes.length;
+  const pautaBlock = !toPauta.length ? `<p class="muted donenote" style="margin:0 0 14px;">Por pautar: nada publicado esperando pauta.</p>` : `<section class="panel porpautar"><div class="panelhead"><h3>Por pautar</h3><span class="muted">${toPauta.length}</span></div>
+    ${capList('pauta', toPauta, s => `<div class="idearow"><button class="ideatxt" onclick="openModal('stories','${s.id}')"><strong>${esc(s.Story)}</strong><span>Publicada ${s.PublishDate?fmtShort(s.PublishDate):''}</span></button><button class="btn small p4btn" onclick="openModal('results',null,{Result:${JSON.stringify(s.Story||'').replace(/"/g,'&quot;')},Story:'${s.id}',PublishedOn:'${today()}',Campaign:'${campIds[0]||''}'})">Registrar pauta</button></div>`, '<p class="empty">Nada publicado esperando pauta.</p>')}</section>`;
+  html = html.replace('<div class="measuregrid">', pautaBlock + '<div class="measuregrid">')
+             .replace('<h3>Anuncios</h3>', `<h3>Anuncios de ${esc(mi.monthName)}</h3>`)
+             .replace('Ver detalle completo</button>', `Historial completo${histCount>0?` (${histCount} más)`:''}</button>`);
+  return html;
+};
 
 /* ======================= INIT ======================= */
 (async function init(){
