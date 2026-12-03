@@ -654,6 +654,12 @@ th{font:700 .76rem Figtree,sans-serif!important;letter-spacing:0!important;text-
 .mktlink{display:flex;flex-wrap:wrap;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-top:16px;}
 .mktlink p{margin:0;color:var(--muted);flex:1 1 260px;}
 @media (max-width:900px){ .agrid{grid-template-columns:1fr;} .acols{grid-template-columns:1fr;} .ppanel .grid2{grid-template-columns:1fr;} }
+
+.modeswitch{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:rgba(255,255,255,.12);border-radius:12px;padding:4px;margin:4px 16px 12px;}
+.modeswitch button{min-height:38px;border:0;border-radius:9px;background:transparent;color:#DCE4FB;font:700 .85rem Figtree,sans-serif;cursor:pointer;}
+.modeswitch button:hover{background:rgba(255,255,255,.1);}
+.modeswitch button.on{background:#fff;color:var(--blue);}
+.modeswitch button:focus-visible{outline:3px solid #fff;outline-offset:2px;}
 </style>
 </head>
 <body>
@@ -1313,14 +1319,14 @@ function renderNavOld(){
 let navFromHistory = false;
 function pushNav(){
   if(navFromHistory) return;
-  const st = {v: currentView, b: editingBrandId||''};
+  const st = {v: currentView, b: editingBrandId||'', cb: currentBrand||'', m: (typeof appMode!=='undefined'?appMode:'clientes')};
   const h = '#v='+currentView;
   try{ if(location.hash===h && history.state && history.state.v===currentView) history.replaceState(st,'',h); else history.pushState(st,'',h); }catch(e){}
 }
 window.addEventListener('popstate', e => {
   const st = e.state || {v: (location.hash.match(/v=([A-Za-z]+)/)||[])[1] || 'desk'};
   navFromHistory = true;
-  try{ if(st.b) editingBrandId = st.b; selDay=''; currentView = st.v; document.getElementById('sidebar').classList.remove('open'); renderApp(); }
+  try{ if(st.b) editingBrandId = st.b; if(st.m && typeof appMode!=='undefined'){ appMode = st.m; saveMode(); } if(st.cb && byId('brands', st.cb)) currentBrand = st.cb; selDay=''; currentView = st.v; document.getElementById('sidebar').classList.remove('open'); renderApp(); }
   finally{ navFromHistory = false; }
 });
 function switchView(v){
@@ -3571,8 +3577,7 @@ function viewCaptacion(){
     <form class="qadd" onsubmit="event.preventDefault();quickAddProspect(this)"><label>Nuevo prospecto<input name="n" required autocomplete="off" placeholder="Ej.: Cafetería La Esquina"></label><button class="btn" type="submit">Agregar</button></form>
     <div class="pboard">${cols}</div>
     ${lost.length?`<p class="muted lostnote">${lost.length} perdido(s) · <button class="linkbtn" onclick="openMore['lost']=!openMore['lost'];renderApp()">${openMore['lost']?'ocultar':'ver'}</button></p>${openMore['lost']?`<div class="pboard" style="grid-template-columns:repeat(4,minmax(190px,1fr))">${lost.map(card).join('')}</div>`:''}`:''}
-    ${selProspect?prospectPanel(selProspect):''}
-    <div class="mktlink"><p><strong>Marketing de NAF.</strong> Los anuncios y guiones de la propia marca también sirven para captar: viven en su espacio, como un cliente más.</p>${mkt?`<button class="btn secondary" onclick="currentBrand='${mkt.id}';goView('plan')">Abrir ${esc(mkt.Name)}</button>`:''}</div>`;
+    ${selProspect?prospectPanel(selProspect):''}`;
 }
 
 /* ---------- 🏢 Agencia ---------- */
@@ -3581,30 +3586,26 @@ function quickAddAgencyTask(form){
   DB.tasks.unshift({ id: uid('tasks'), Title: title, BrandId: '', Area: form.a.value||'Equipo', Date: '', Done: 'Pendiente', CreatedOn: today(), Log: [] });
   persistDB(); renderApp();
 }
+const AREA_INFO = {
+  'Dinero':['💵','Cobros, pagos y precios de los paquetes.'],
+  'Herramientas':['🧰','Cuentas de Meta, Drive, la app y contraseñas.'],
+  'Equipo':['🤝','Quién hace qué, reuniones y cómo se pasan el trabajo.'],
+  'Plantillas':['📄','Propuesta, brief, informe: para no empezar de cero cada vez.']};
 function viewAgencia(){
-  const all = agencyTasks(); const open = all.filter(t => t.Done!=='Hecha'); const done = all.filter(t => t.Done==='Hecha');
+  const area = AREAS.includes(agArea) ? agArea : 'Dinero';
+  const all = agencyTasks().filter(t => t.Area===area); const open = all.filter(t => t.Done!=='Hecha'); const done = all.filter(t => t.Done==='Hecha');
   const chip = t => { const st = t.Done||'Pendiente';
     return `<div class="taskchip ${t.id===selTask?'on':''}"><button class="tc-check" onclick="toggleTask('${t.id}')" aria-label="Finalizar «${esc(t.Title)}»"></button>
       <button class="tc-t" onclick="openTask('${t.id}')"><strong>${esc(t.Title)}</strong><span>${st!=='Pendiente'?`<em class="chip st-${stateCls(st)}">${esc(st)}</em> `:''}${t.Date?`Para el ${fmtShort(t.Date)}`:'Sin fecha'}${(t.Log||[]).length?` · ${(t.Log||[]).length} avance(s)`:''}</span></button></div>`; };
-  const cols = AREAS.map(a => { const list = open.filter(t => t.Area===a);
-    return `<div class="acol"><h4><span>${a}</span><span class="muted">${list.length}</span></h4>${capList('area'+a, list, chip, '<p class="empty">Nada pendiente.</p>')}</div>`; }).join('');
-  return `<div class="areahead"><div><h2>🏢 Agencia</h2><p>Lo que hace que la casa funcione: dinero, herramientas, equipo y plantillas. Tareas internas, sin cliente.</p></div></div>
-    <form class="qadd" onsubmit="event.preventDefault();quickAddAgencyTask(this)"><label>Nueva tarea de la agencia<input name="t" required autocomplete="off" placeholder="Ej.: definir precios de los paquetes"></label><label style="flex:0 1 180px">Área<select name="a">${AREAS.map(a=>`<option>${a}</option>`).join('')}</select></label><button class="btn" type="submit">Agregar</button></form>
-    <div class="agrid"><div><div class="acols">${cols}</div>
-    ${done.length?`<p class="muted donenote">${done.length} finalizada(s) · <button class="linkbtn" onclick="openMore['agDone']=!openMore['agDone'];renderApp()">${openMore['agDone']?'ocultar':'ver finalizadas'}</button></p>${openMore['agDone']?`<div class="tasklist donelist">${done.map(chip).join('')}</div>`:''}`:''}</div>
+  const info = AREA_INFO[area];
+  return `<div class="areahead"><div><h2>${info[0]} ${area}</h2><p>${info[1]} Tareas internas de la agencia, sin cliente.</p></div></div>
+    <form class="qadd" onsubmit="event.preventDefault();quickAddAgencyTask(this)"><label>Nueva tarea de ${area.toLowerCase()}<input name="t" required autocomplete="off" placeholder="Ej.: ${area==='Dinero'?'definir precios de los paquetes':area==='Herramientas'?'pagar el Drive de 400 GB':area==='Equipo'?'reunión de los lunes, 30 min':'plantilla de propuesta para clientes'}"></label><input type="hidden" name="a" value="${area}"><button class="btn" type="submit">Agregar</button></form>
+    <div class="agrid"><div><section class="panel"><div class="tasklist">${capList('area'+area, open, chip, '<p class="empty">Nada pendiente en '+area.toLowerCase()+'.</p>')}</div>
+    ${done.length?`<p class="muted donenote">${done.length} finalizada(s) · <button class="linkbtn" onclick="openMore['agDone']=!openMore['agDone'];renderApp()">${openMore['agDone']?'ocultar':'ver finalizadas'}</button></p>${openMore['agDone']?`<div class="tasklist donelist">${done.map(chip).join('')}</div>`:''}`:''}</section></div>
     <div>${selTask && byId('tasks',selTask) && byId('tasks',selTask).Area ? taskPanel(selTask) : '<section class="panel"><p class="empty">Abre una tarea para ver su estado, resumen y seguimiento.</p></section>'}</div></div>`;
 }
 
-/* ---------- Menú, vistas y «Hoy» ---------- */
-renderNav = (function(prev){ return function(){
-  prev();
-  const nav = document.getElementById('navList'); if(!nav) return;
-  const fu = activeProspects().filter(p => p.NextFollowUp && p.NextFollowUp <= today()).length;
-  const ag = agencyTasks().filter(t => t.Done!=='Hecha').length;
-  nav.insertAdjacentHTML('beforeend',
-    `<button class="navbtn stepnav ${currentView==='captacion'?'active':''}" onclick="selProspect='';goView('captacion')"><span class="navemoji" aria-hidden="true">🎯</span><span>Captación</span>${fu?`<span class="cnt">${fu}</span>`:''}</button>`
-   +`<button class="navbtn stepnav ${currentView==='agencia'?'active':''}" onclick="selTask='';goView('agencia')"><span class="navemoji" aria-hidden="true">🏢</span><span>Agencia</span>${ag?`<span class="cnt">${ag}</span>`:''}</button>`);
-}; })(renderNav);
+/* ---------- Vistas y «Hoy» ---------- */
 renderApp = (function(prev){ return function(){
   if(currentView!=='captacion' && currentView!=='agencia') return prev();
   renderBrandSwitcher(); renderNav(); if(migrateData()) persistDB();
@@ -3623,11 +3624,62 @@ initDrag = (function(prev){ return function(kind){
 }; })(initDrag);
 suggestedActions = (function(prev){ return function(){
   const fu = activeProspects().filter(p => p.NextFollowUp && p.NextFollowUp <= today())
-    .map(p => ({ text: (p.NextFollowUp < today() ? 'Seguimiento atrasado: ' : 'Seguimiento de hoy: ') + p.Name, label: 'Abrir prospecto', action: `selProspect='${p.id}';goView('captacion')` }));
+    .map(p => ({ text: (p.NextFollowUp < today() ? 'Seguimiento atrasado: ' : 'Seguimiento de hoy: ') + p.Name, label: 'Abrir prospecto', action: `openFromHoy('prospect','${p.id}')` }));
   const ag = agencyTasks().filter(t => t.Date && t.Date <= today() && t.Done!=='Hecha')
-    .map(t => ({ text: 'Agencia: ' + t.Title, label: 'Abrir tarea', action: `selTask='${t.id}';goView('agencia')` }));
+    .map(t => ({ text: 'Agencia: ' + t.Title, label: 'Abrir tarea', action: `openFromHoy('task','${t.id}')` }));
   return fu.concat(ag).concat(prev()).slice(0, 3);
 }; })(suggestedActions);
+
+
+/* ======================= MODOS: MANEJO DE CLIENTES / MANEJO DE AGENCIA (prueba) ======================= */
+let appMode = (function(){ try{ return localStorage.getItem('np_mode')==='agencia' ? 'agencia' : 'clientes'; }catch(e){ return 'clientes'; } })();
+let agArea = 'Dinero', lastClientBrand = '';
+const AG_ONLY = ['captacion','agencia'];
+function isNafBrand(b){ return !!b && /^NAF STUDIO/i.test(b.Name||''); }
+function nafBrand(){ return DB.brands.find(isNafBrand); }
+function saveMode(){ try{ localStorage.setItem('np_mode', appMode); }catch(e){} }
+function setMode(m){
+  if(appMode===m) return; appMode = m; saveMode(); selTask=''; selProspect='';
+  if(m==='agencia'){ goView('captacion'); return; }
+  const c = (lastClientBrand && byId('brands', lastClientBrand)) ? lastClientBrand : (DB.brands.find(b=>!isNafBrand(b))||{}).id;
+  if(c) currentBrand = c; goView('desk');
+}
+function goAgency(view, area){ appMode='agencia'; saveMode(); selTask=''; if(area) agArea = area; if(view==='marketing'){ const n = nafBrand(); if(n){ currentBrand = n.id; goView('write'); return; } } goView(view); }
+function openFromHoy(kind, id){
+  appMode='agencia'; saveMode();
+  if(kind==='prospect'){ selProspect = id; goView('captacion'); }
+  else { const t = byId('tasks', id); if(t && t.Area) agArea = t.Area; selTask = id; goView('agencia'); }
+}
+renderBrandSwitcher = (function(prev){ return function(){
+  prev();
+  const el = document.getElementById('brandSwitch'); if(!el) return;
+  if(appMode==='clientes'){
+    if(isNafBrand(byId('brands', currentBrand))){ const c = DB.brands.find(b=>!isNafBrand(b)); if(c) currentBrand = c.id; }
+    el.innerHTML = DB.brands.filter(b=>!isNafBrand(b)).map(b=>`<option value="${b.id}">${esc(b.Name)}</option>`).join('') || '<option value="all">Sin clientes todavía</option>';
+    el.value = currentBrand; lastClientBrand = currentBrand;
+  }
+}; })(renderBrandSwitcher);
+renderNav = (function(prev){ return function(){
+  if(AG_ONLY.includes(currentView)) { if(appMode!=='agencia'){ appMode='agencia'; saveMode(); } }
+  else if(['desk','brands','brandProfile'].includes(currentView)) { if(appMode!=='clientes'){ appMode='clientes'; saveMode(); } }
+  const sb = document.getElementById('sidebar'); if(!sb) return prev();
+  let ms = document.getElementById('modeSwitch');
+  if(!ms){ ms = document.createElement('div'); ms.id = 'modeSwitch'; ms.className = 'modeswitch'; ms.setAttribute('role','group'); ms.setAttribute('aria-label','Modo');
+    sb.querySelector('.brand').insertAdjacentElement('afterend', ms); }
+  ms.innerHTML = `<button class="${appMode==='clientes'?'on':''}" aria-pressed="${appMode==='clientes'}" onclick="setMode('clientes')">👥 Clientes</button><button class="${appMode==='agencia'?'on':''}" aria-pressed="${appMode==='agencia'}" onclick="setMode('agencia')">🏢 Agencia</button>`;
+  const bar = sb.querySelector('.brandbar'); if(bar) bar.style.display = appMode==='agencia' ? 'none' : '';
+  if(appMode==='clientes'){ prev(); return; }
+  const h1 = sb.querySelector('.brand h1'); if(h1) h1.textContent = 'Manejo de agencia';
+  const nav = document.getElementById('navList');
+  const fu = activeProspects().filter(p => p.NextFollowUp && p.NextFollowUp <= today()).length;
+  const inMkt = !AG_ONLY.includes(currentView) && isNafBrand(byId('brands', currentBrand));
+  const cnt = a => agencyTasks().filter(t => t.Area===a && t.Done!=='Hecha').length;
+  nav.innerHTML =
+    `<button class="navbtn stepnav ${currentView==='captacion'?'active':''}" onclick="selProspect='';goAgency('captacion')"><span class="navemoji" aria-hidden="true">🎯</span><span>Captación</span>${fu?`<span class="cnt">${fu}</span>`:''}</button>`
+   +`<button class="navbtn stepnav ${inMkt?'active':''}" onclick="goAgency('marketing')"><span class="navemoji" aria-hidden="true">📣</span><span>Marketing de NAF</span></button>`
+   +`<div class="navsep"></div>`
+   + AREAS.map(a => `<button class="navbtn stepnav ${currentView==='agencia'&&agArea===a?'active':''}" onclick="goAgency('agencia','${a}')"><span class="navemoji" aria-hidden="true">${AREA_INFO[a][0]}</span><span>${a}</span>${cnt(a)?`<span class="cnt">${cnt(a)}</span>`:''}</button>`).join('');
+}; })(renderNav);
 
 /* ======================= INIT ======================= */
 (async function init(){
