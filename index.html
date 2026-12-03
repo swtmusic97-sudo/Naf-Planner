@@ -714,7 +714,7 @@ th{font:700 .76rem Figtree,sans-serif!important;letter-spacing:0!important;text-
       <input type="file" id="importFile" accept=".json" style="display:none" onchange="importAll(event)">
       <button onclick="openImportPasteModal()">…o pegar JSON aquí</button>
       <button id="syncStatus" onclick="onSyncStatusClick()" style="text-align:left;">☁ Guardar en la nube (desactivado)</button>
-      <div class="mono" style="color:#C9D6FA;font-size:.72rem;margin-top:8px;text-align:center;" title="Compara esto con lo que Claude te diga en el chat para saber si este link ya tiene el código más reciente.">BUILD 2026-12-03.3 · datos privados</div>
+      <div class="mono" style="color:#C9D6FA;font-size:.72rem;margin-top:8px;text-align:center;" title="Compara esto con lo que Claude te diga en el chat para saber si este link ya tiene el código más reciente.">BUILD 2026-12-03.4 · finanzas y plantillas</div>
     </div>
   </aside>
 
@@ -3661,7 +3661,8 @@ SCHEMA.templates = { label:'Plantillas', singular:'Plantilla', titleField:'Title
   fields:[
     {key:'Title', label:'Nombre', type:'text', required:true, hint:'Ej.: Propuesta comercial.'},
     {key:'Kind', label:'Tipo', type:'select', options:['Propuesta','Brief','Mensaje','Otro'], defaultFirst:true, hint:'Qué clase de documento es.'},
-    {key:'Body', label:'Texto', type:'textarea', hint:'El texto listo para copiar. Lo que va entre [corchetes] se cambia en cada cliente.'},
+    {key:'Link', label:'Link al documento', type:'text', hint:'Pega el link del Word o Google Docs en el Drive de NAF. Ideal para propuestas y briefs.'},
+    {key:'Body', label:'Texto', type:'textarea', hint:'Opcional. El texto listo para copiar. Lo que va entre [corchetes] se cambia en cada cliente.'},
     {key:'Notes', label:'Cuándo usarla', type:'text', advanced:true, hint:'En qué momento sirve.'},
   ]};
 migrateData = (function(prev){ return function(){ let ch = prev(); if(!Array.isArray(DB.templates)){ DB.templates = []; ch = true; } return ch; }; })(migrateData);
@@ -3672,8 +3673,8 @@ function copyTpl(id){ const t = byId('templates', id); if(t) copyText(t.Body||''
 function viewPlantillas(){
   const list = (DB.templates||[]).slice().sort((a,b)=>(a.Kind||'').localeCompare(b.Kind||'') || (a.Title||'').localeCompare(b.Title||''));
   const sel = selTpl && byId('templates', selTpl);
-  const card = t => `<article class="tplcard ${t.id===selTpl?'on':''}"><div class="tplhead"><span class="chip">${esc(t.Kind||'Otro')}</span><strong>${esc(t.Title)}</strong></div>${t.Notes?`<p class="muted">${esc(t.Notes)}</p>`:''}<div class="tplbtns"><button class="btn small" onclick="copyTpl('${t.id}')">Copiar</button><button class="btn secondary small" onclick="openTpl('${t.id}')">${t.id===selTpl?'Ocultar':'Ver'}</button><button class="linkbtn" onclick="openModal('templates','${t.id}')">Editar</button></div></article>`;
-  return `<div class="areahead"><div><h2>📄 Plantillas</h2><p>Los documentos que la agencia usa una y otra vez. Cópialos y cambia lo que está entre [corchetes].</p></div><button class="btn" onclick="openModal('templates')">+ Nueva plantilla</button></div>
+  const card = t => `<article class="tplcard ${t.id===selTpl?'on':''}"><div class="tplhead"><span class="chip">${esc(t.Kind||'Otro')}</span><strong>${esc(t.Title)}</strong></div>${t.Notes?`<p class="muted">${esc(t.Notes)}</p>`:''}<div class="tplbtns">${t.Link?`<a class="btn small" href="${esc(t.Link)}" target="_blank" rel="noopener">Abrir documento</a>`:''}${t.Body?`<button class="btn ${t.Link?'secondary ':''}small" onclick="copyTpl('${t.id}')">Copiar texto</button>`:''}${t.Body?`<button class="btn secondary small" onclick="openTpl('${t.id}')">${t.id===selTpl?'Ocultar':'Ver'}</button>`:''}<button class="linkbtn" onclick="openModal('templates','${t.id}')">Editar</button></div></article>`;
+  return `<div class="areahead"><div><h2>📄 Plantillas</h2><p>Los documentos que la agencia usa una y otra vez. Ábrelos desde el Drive o copia el texto y cambia lo que está entre [corchetes].</p></div><button class="btn" onclick="openModal('templates')">+ Nueva plantilla</button></div>
     <div class="tplgrid">${list.map(card).join('')}
       <article class="tplcard"><div class="tplhead"><span class="chip">Informe</span><strong>Informe mensual</strong></div><p class="muted">Lo arma la app solo con los datos del cliente y del mes. Está en Pautar y medir.</p><div class="tplbtns"><button class="btn secondary small" onclick="setMode('clientes');goView('report')">Abrir informe</button></div></article>
     </div>
