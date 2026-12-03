@@ -335,7 +335,7 @@ table.perf tr.best td, .report tr.best td{background:rgba(46,125,50,.08);}
     </div>
     <div class="brandbar">
       <label class="mono">Cliente</label>
-      <select id="brandSwitch" onchange="currentBrand=this.value;renderApp();"></select>
+      <select id="brandSwitch" onchange="currentBrand=this.value;try{localStorage.setItem('np_brand',this.value)}catch(e){};renderApp();"></select>
       <button type="button" class="btn secondary small" onclick="openModal('brands')">+ Nuevo cliente</button>
     </div>
     <nav id="navList"></nav>
@@ -345,7 +345,7 @@ table.perf tr.best td, .report tr.best td{background:rgba(46,125,50,.08);}
       <input type="file" id="importFile" accept=".json" style="display:none" onchange="importAll(event)">
       <button onclick="openImportPasteModal()">…o pegar JSON aquí</button>
       <button id="syncStatus" onclick="onSyncStatusClick()" style="text-align:left;">☁ Guardar en la nube (desactivado)</button>
-      <div class="mono" style="color:#5a6a5f;font-size:.66rem;margin-top:8px;text-align:center;" title="Compara esto con lo que Claude te diga en el chat para saber si este link ya tiene el código más reciente.">BUILD 2026-12-02.7</div>
+      <div class="mono" style="color:#5a6a5f;font-size:.66rem;margin-top:8px;text-align:center;" title="Compara esto con lo que Claude te diga en el chat para saber si este link ya tiene el código más reciente.">BUILD 2026-12-02.8</div>
     </div>
   </aside>
 
@@ -940,8 +940,14 @@ function inBrand(rec){ return currentBrand==='all' || rec.BrandId===currentBrand
 function renderBrandSwitcher(){
   const el = document.getElementById('brandSwitch');
   if(!el) return;
-  el.innerHTML = `<option value="all">Todos los clientes</option>` +
-    DB.brands.map(b=>`<option value="${b.id}">${esc(b.Name)}</option>`).join('');
+  // Siempre hay un cliente elegido (Diego quitó «Todos los clientes»): el último usado o el primero.
+  if(DB.brands.length && !byId('brands', currentBrand)){
+    let saved = null; try{ saved = localStorage.getItem('np_brand'); }catch(e){}
+    currentBrand = (saved && byId('brands', saved)) ? saved : DB.brands[0].id;
+  }
+  el.innerHTML = DB.brands.length
+    ? DB.brands.map(b=>`<option value="${b.id}">${esc(b.Name)}</option>`).join('')
+    : `<option value="all">Sin clientes todavía</option>`;
   el.value = currentBrand;
 }
 function renderNav(){
