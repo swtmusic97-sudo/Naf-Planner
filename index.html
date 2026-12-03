@@ -624,6 +624,36 @@ th{font:700 .76rem Figtree,sans-serif!important;letter-spacing:0!important;text-
 .tlog p{margin:2px 0 0;font-weight:500;color:var(--ink);font-size:.9rem;line-height:1.4;}
 .tlog-add{display:flex;gap:8px;}
 .tlog-add input{flex:1;min-width:0;height:38px;}
+
+/* ===== CAPTACIÓN Y AGENCIA (prueba) ===== */
+.areahead{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px;margin-bottom:16px;}
+.areahead > div{margin-right:auto;}
+.areahead h2{margin:0;font-size:1.9rem;font-weight:800;letter-spacing:-.02em;}
+.areahead p{margin:4px 0 0;color:var(--muted);max-width:60ch;}
+.qadd{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:16px;}
+.qadd label{display:flex;flex-direction:column;gap:4px;font:700 .8rem Figtree,sans-serif;color:var(--muted);flex:1 1 200px;}
+.qadd input,.qadd select{min-height:40px;border:1px solid var(--line);border-radius:10px;padding:0 10px;font:500 .95rem Figtree,sans-serif;color:var(--ink);background:#fff;}
+.pboard{display:grid;grid-template-columns:repeat(6,minmax(150px,1fr));gap:12px;overflow-x:auto;padding-bottom:8px;}
+.pcol{background:#EEF1F6;border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:8px;min-width:150px;}
+.pcard .need{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+.pcol h4{margin:2px 4px 4px;display:flex;justify-content:space-between;font:800 .85rem Figtree,sans-serif;color:var(--ink);}
+.pcol.won{background:#E3F2EF;} .pcol.won h4{color:#0A5A4D;}
+.pcard{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:4px;cursor:grab;text-align:left;font:inherit;color:inherit;}
+.pcard.on{box-shadow:inset 0 0 0 2px var(--blue);}
+.pcard strong{font-size:.95rem;}
+.pcard span{font-size:.8rem;color:var(--muted);}
+.pcard .fu{font-weight:700;color:var(--ink);} .pcard .fu.late{color:#B42318;}
+.ppanel{margin-top:16px;}
+.ppanel .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;}
+.lostnote{margin-top:10px;}
+.agrid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(280px,1fr);gap:16px;align-items:start;}
+.acols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;}
+.acol{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:8px;}
+.acol h4{margin:0 2px 2px;display:flex;justify-content:space-between;font:800 .9rem Figtree,sans-serif;}
+.acol .taskchip{cursor:default;}
+.mktlink{display:flex;flex-wrap:wrap;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-top:16px;}
+.mktlink p{margin:0;color:var(--muted);flex:1 1 260px;}
+@media (max-width:900px){ .agrid{grid-template-columns:1fr;} .acols{grid-template-columns:1fr;} .ppanel .grid2{grid-template-columns:1fr;} }
 </style>
 </head>
 <body>
@@ -3429,7 +3459,7 @@ function taskPanel(id){
     <label class="tp-field">Resumen<textarea rows="3" placeholder="De qué se trata, qué falta…" onblur="saveTaskSummary('${t.id}', this.value)">${esc(t.Notes||'')}</textarea></label>
     <div class="tp-field"><span>Seguimiento</span>
       ${log.length ? `<ol class="tlog">${log.slice().reverse().map(l=>`<li><time>${fmtShort(l.at)}</time><p>${esc(l.text)}</p></li>`).join('')}</ol>` : '<p class="empty">Sin respuestas ni avances todavía.</p>'}
-      <form class="tlog-add" onsubmit="event.preventDefault();addTaskLog(this,'${t.id}')"><input name="t" autocomplete="off" placeholder="Ej.: la Dra. respondió que manda las fotos el lunes" aria-label="Agregar respuesta o avance"><button class="btn secondary small" type="submit">Anotar</button></form>
+      <form class="tlog-add" onsubmit="event.preventDefault();addTaskLog(this,'${t.id}')"><input name="t" autocomplete="off" placeholder="Ej.: respondieron que lo mandan el lunes" aria-label="Agregar respuesta o avance"><button class="btn secondary small" type="submit">Anotar</button></form>
     </div>
     <label class="tp-field">Fecha (opcional)<span class="tp-date"><input type="date" value="${esc(t.Date||'')}" onchange="setTaskDate('${t.id}', this.value)">${t.Date?`<button class="linkbtn" onclick="setTaskDate('${t.id}','')">Quitar fecha</button>`:''}</span></label>
     <div class="sd-actions">${st==='Hecha'?`<button class="btn secondary" onclick="setTaskState('${t.id}','Pendiente')">Reabrir</button>`:`<button class="btn" onclick="setTaskState('${t.id}','Hecha')">Finalizar tarea</button>`}<button class="btn secondary" onclick="openModal('tasks','${t.id}')">Editar</button></div>
@@ -3461,6 +3491,142 @@ suggestedActions = (function(prev){ return function(){
   const due = brandTasks().filter(t => t.Date && t.Date <= today() && t.Done!=='Hecha')
     .map(t => ({ text: (t.Date < today() ? 'Tarea atrasada: ' : 'Tarea de hoy: ') + t.Title, label: 'Abrir tarea', action: `openTask('${t.id}')` }));
   return due.concat(prev()).slice(0, 3);
+}; })(suggestedActions);
+
+
+/* ======================= CAPTACIÓN Y AGENCIA (prueba) ======================= */
+const P_STAGES = ['Prospecto','Contacto','Reunión','Propuesta enviada','Seguimiento','Cerrado'];
+const AREAS = ['Dinero','Herramientas','Equipo','Plantillas'];
+SCHEMA.prospects = { label:'Prospectos', singular:'Prospecto', titleField:'Name',
+  fields:[
+    {key:'Name', label:'Negocio', type:'text', required:true, hint:'El nombre del negocio o de la persona.'},
+    {key:'Contact', label:'Contacto', type:'text', hint:'Quién es y cómo le escribimos (WhatsApp, Instagram).'},
+    {key:'Need', label:'Qué busca', type:'textarea', hint:'Lo que pidió o lo que necesita.'},
+    {key:'Stage', label:'Etapa', type:'select', options:P_STAGES.concat(['Perdido']), defaultFirst:true, hint:'En qué punto está.'},
+    {key:'NextFollowUp', label:'Próximo seguimiento', type:'date', hint:'Cuándo volver a escribirle. Aparece en «Hoy» ese día.'},
+    {key:'Value', label:'Valor mensual ($)', type:'text', hint:'Lo que pagaría al mes, si ya se habló.'},
+    {key:'Proposal', label:'Propuesta', type:'text', advanced:true, hint:'Dónde está la propuesta (archivo o link).'},
+    {key:'Source', label:'Cómo llegó', type:'text', advanced:true, hint:'Recomendación, Instagram, anuncio…'},
+    {key:'Notes', label:'Notas', type:'textarea', advanced:true, hint:'Lo que conviene recordar.'},
+  ]};
+SCHEMA.tasks.fields.splice(2, 0, {key:'Area', label:'Área de la agencia', type:'select', options:['','Dinero','Herramientas','Equipo','Plantillas'], hint:'Solo para tareas internas de la agencia (sin cliente).'});
+migrateData = (function(prev){ return function(){ let ch = prev(); if(!Array.isArray(DB.prospects)){ DB.prospects = []; ch = true; } return ch; }; })(migrateData);
+if(!Array.isArray(DB.prospects)) DB.prospects = [];
+
+function agencyTasks(){ return DB.tasks.filter(t => t.Area && !t.BrandId); }
+function activeProspects(){ return (DB.prospects||[]).filter(p => p.Stage!=='Cerrado' && p.Stage!=='Perdido'); }
+let selProspect = '';
+
+/* ---------- 🎯 Captación ---------- */
+function quickAddProspect(form){
+  const n = (form.n.value||'').trim(); if(!n) return;
+  DB.prospects.unshift({ id: uid('prospects'), Name: n, Stage: 'Prospecto', CreatedOn: today(), Log: [] });
+  persistDB(); renderApp();
+}
+function setProspect(id, key, val){ const p = byId('prospects', id); if(!p) return; p[key] = val; persistDB(); renderApp(); }
+function addProspectLog(form, id){
+  const txt = (form.t.value||'').trim(); if(!txt) return; const p = byId('prospects', id); if(!p) return;
+  (p.Log = Array.isArray(p.Log) ? p.Log : []).push({ at: today(), text: txt }); persistDB(); renderApp();
+}
+function openProspect(id){ selProspect = (selProspect===id) ? '' : id; renderApp(); const el = document.querySelector('.ppanel'); if(el) el.scrollIntoView({block:'nearest', behavior:'smooth'}); }
+function convertProspect(id){
+  const p = byId('prospects', id); if(!p) return;
+  if(p.ClientId && byId('brands', p.ClientId)){ currentBrand = p.ClientId; goView('brands'); return; }
+  const b = { id: uid('brands'), Name: p.Name, Color: 'Verde azulado', Notes: [p.Need, p.Value?('Valor mensual: $'+p.Value):'', p.Proposal?('Propuesta: '+p.Proposal):'', p.Notes].filter(Boolean).join('\n'), P_Contact: p.Contact||'' };
+  DB.brands.push(b); p.Stage = 'Cerrado'; p.ClientId = b.id; p.ClosedOn = today();
+  persistDB(); currentBrand = b.id; showToast('¡Nuevo cliente! Ya está en Clientes.'); goView('brands');
+}
+function fuLabel(p){ if(!p.NextFollowUp) return ''; const late = p.NextFollowUp < today(); const t = p.NextFollowUp===today() ? 'Seguimiento hoy' : (late ? 'Seguimiento atrasado ('+fmtShort(p.NextFollowUp)+')' : 'Seguimiento '+fmtShort(p.NextFollowUp)); return `<span class="fu ${late||p.NextFollowUp===today()?'late':''}">${t}</span>`; }
+function prospectPanel(id){
+  const p = byId('prospects', id); if(!p){ selProspect=''; return ''; }
+  const log = Array.isArray(p.Log) ? p.Log : [];
+  return `<section class="panel ppanel taskpanel">
+    <div class="dayhead"><span class="chip st-${p.Stage==='Cerrado'?'ok':p.Stage==='Perdido'?'todo':'doing'}">${esc(p.Stage||'Prospecto')}</span><button class="linkbtn" onclick="openProspect('${p.id}')">Cerrar</button></div>
+    <h3 class="tp-title">${esc(p.Name)}</h3>
+    <div class="grid2">
+      <label class="tp-field">Etapa<select onchange="setProspect('${p.id}','Stage',this.value)">${P_STAGES.concat(['Perdido']).map(x=>`<option ${x===(p.Stage||'Prospecto')?'selected':''}>${x}</option>`).join('')}</select></label>
+      <label class="tp-field">Próximo seguimiento<input type="date" value="${esc(p.NextFollowUp||'')}" onchange="setProspect('${p.id}','NextFollowUp',this.value)"></label>
+    </div>
+    <p class="muted">${esc([p.Contact, p.Value?('$'+p.Value+'/mes'):'', p.Source].filter(Boolean).join(' · ')||'Sin datos de contacto todavía')}</p>
+    ${p.Need?`<p>${esc(p.Need)}</p>`:''}
+    <div class="tp-field"><span>Seguimiento</span>
+      ${log.length ? `<ol class="tlog">${log.slice().reverse().map(l=>`<li><time>${fmtShort(l.at)}</time><p>${esc(l.text)}</p></li>`).join('')}</ol>` : '<p class="empty">Todavía no hay avances anotados.</p>'}
+      <form class="tlog-add" onsubmit="event.preventDefault();addProspectLog(this,'${p.id}')"><input name="t" autocomplete="off" placeholder="Ej.: le mandé la propuesta; dijo que responde el lunes" aria-label="Anotar avance"><button class="btn secondary small" type="submit">Anotar</button></form>
+    </div>
+    <div class="sd-actions">
+      ${p.ClientId?`<button class="btn" onclick="convertProspect('${p.id}')">Ver en Clientes</button>`:`<button class="btn" onclick="convertProspect('${p.id}')">Convertir en cliente</button>`}
+      <button class="btn secondary" onclick="openModal('prospects','${p.id}')">Editar</button>
+      ${p.Stage!=='Perdido'&&!p.ClientId?`<button class="btn secondary" onclick="setProspect('${p.id}','Stage','Perdido')">Marcar como perdido</button>`:''}
+    </div>
+  </section>`;
+}
+function viewCaptacion(){
+  const all = DB.prospects||[];
+  const card = p => `<button class="pcard ${p.id===selProspect?'on':''}" data-id="${p.id}" onclick="openProspect('${p.id}')"><strong>${esc(p.Name)}</strong>${p.Need?`<span class="need">${esc(p.Need)}</span>`:''}${fuLabel(p)}</button>`;
+  const cols = P_STAGES.map(st => { const list = all.filter(p => (p.Stage||'Prospecto')===st);
+    return `<div class="pcol ${st==='Cerrado'?'won':''}"><h4><span>${esc(st)}</span><span>${list.length}</span></h4><div class="cardlist" data-pstage="${esc(st)}">${list.map(card).join('')||'<p class="empty">Vacío</p>'}</div></div>`; }).join('');
+  const lost = all.filter(p => p.Stage==='Perdido');
+  const mkt = DB.brands.find(b => /^NAF STUDIO/i.test(b.Name||''));
+  return `<div class="areahead"><div><h2>🎯 Captación</h2><p>Los negocios que todavía no son clientes. Cada uno avanza por etapas hasta cerrarse; ponle fecha al próximo seguimiento y te aparece en «Hoy».</p></div></div>
+    <form class="qadd" onsubmit="event.preventDefault();quickAddProspect(this)"><label>Nuevo prospecto<input name="n" required autocomplete="off" placeholder="Ej.: Cafetería La Esquina"></label><button class="btn" type="submit">Agregar</button></form>
+    <div class="pboard">${cols}</div>
+    ${lost.length?`<p class="muted lostnote">${lost.length} perdido(s) · <button class="linkbtn" onclick="openMore['lost']=!openMore['lost'];renderApp()">${openMore['lost']?'ocultar':'ver'}</button></p>${openMore['lost']?`<div class="pboard" style="grid-template-columns:repeat(4,minmax(190px,1fr))">${lost.map(card).join('')}</div>`:''}`:''}
+    ${selProspect?prospectPanel(selProspect):''}
+    <div class="mktlink"><p><strong>Marketing de NAF.</strong> Los anuncios y guiones de la propia marca también sirven para captar: viven en su espacio, como un cliente más.</p>${mkt?`<button class="btn secondary" onclick="currentBrand='${mkt.id}';goView('plan')">Abrir ${esc(mkt.Name)}</button>`:''}</div>`;
+}
+
+/* ---------- 🏢 Agencia ---------- */
+function quickAddAgencyTask(form){
+  const title = (form.t.value||'').trim(); if(!title) return;
+  DB.tasks.unshift({ id: uid('tasks'), Title: title, BrandId: '', Area: form.a.value||'Equipo', Date: '', Done: 'Pendiente', CreatedOn: today(), Log: [] });
+  persistDB(); renderApp();
+}
+function viewAgencia(){
+  const all = agencyTasks(); const open = all.filter(t => t.Done!=='Hecha'); const done = all.filter(t => t.Done==='Hecha');
+  const chip = t => { const st = t.Done||'Pendiente';
+    return `<div class="taskchip ${t.id===selTask?'on':''}"><button class="tc-check" onclick="toggleTask('${t.id}')" aria-label="Finalizar «${esc(t.Title)}»"></button>
+      <button class="tc-t" onclick="openTask('${t.id}')"><strong>${esc(t.Title)}</strong><span>${st!=='Pendiente'?`<em class="chip st-${stateCls(st)}">${esc(st)}</em> `:''}${t.Date?`Para el ${fmtShort(t.Date)}`:'Sin fecha'}${(t.Log||[]).length?` · ${(t.Log||[]).length} avance(s)`:''}</span></button></div>`; };
+  const cols = AREAS.map(a => { const list = open.filter(t => t.Area===a);
+    return `<div class="acol"><h4><span>${a}</span><span class="muted">${list.length}</span></h4>${capList('area'+a, list, chip, '<p class="empty">Nada pendiente.</p>')}</div>`; }).join('');
+  return `<div class="areahead"><div><h2>🏢 Agencia</h2><p>Lo que hace que la casa funcione: dinero, herramientas, equipo y plantillas. Tareas internas, sin cliente.</p></div></div>
+    <form class="qadd" onsubmit="event.preventDefault();quickAddAgencyTask(this)"><label>Nueva tarea de la agencia<input name="t" required autocomplete="off" placeholder="Ej.: definir precios de los paquetes"></label><label style="flex:0 1 180px">Área<select name="a">${AREAS.map(a=>`<option>${a}</option>`).join('')}</select></label><button class="btn" type="submit">Agregar</button></form>
+    <div class="agrid"><div><div class="acols">${cols}</div>
+    ${done.length?`<p class="muted donenote">${done.length} finalizada(s) · <button class="linkbtn" onclick="openMore['agDone']=!openMore['agDone'];renderApp()">${openMore['agDone']?'ocultar':'ver finalizadas'}</button></p>${openMore['agDone']?`<div class="tasklist donelist">${done.map(chip).join('')}</div>`:''}`:''}</div>
+    <div>${selTask && byId('tasks',selTask) && byId('tasks',selTask).Area ? taskPanel(selTask) : '<section class="panel"><p class="empty">Abre una tarea para ver su estado, resumen y seguimiento.</p></section>'}</div></div>`;
+}
+
+/* ---------- Menú, vistas y «Hoy» ---------- */
+renderNav = (function(prev){ return function(){
+  prev();
+  const nav = document.getElementById('navList'); if(!nav) return;
+  const fu = activeProspects().filter(p => p.NextFollowUp && p.NextFollowUp <= today()).length;
+  const ag = agencyTasks().filter(t => t.Done!=='Hecha').length;
+  nav.insertAdjacentHTML('beforeend',
+    `<button class="navbtn stepnav ${currentView==='captacion'?'active':''}" onclick="selProspect='';goView('captacion')"><span class="navemoji" aria-hidden="true">🎯</span><span>Captación</span>${fu?`<span class="cnt">${fu}</span>`:''}</button>`
+   +`<button class="navbtn stepnav ${currentView==='agencia'?'active':''}" onclick="selTask='';goView('agencia')"><span class="navemoji" aria-hidden="true">🏢</span><span>Agencia</span>${ag?`<span class="cnt">${ag}</span>`:''}</button>`);
+}; })(renderNav);
+renderApp = (function(prev){ return function(){
+  if(currentView!=='captacion' && currentView!=='agencia') return prev();
+  renderBrandSwitcher(); renderNav(); if(migrateData()) persistDB();
+  const c = document.getElementById('content');
+  c.innerHTML = (PRUEBA ? '<div class="prueba-banner">Versión de prueba: los cambios no se guardan en la app oficial.</div>' : '') + (currentView==='captacion' ? viewCaptacion() : viewAgencia());
+  if(currentView==='captacion') initDrag('prospects');
+}; })(renderApp);
+initDrag = (function(prev){ return function(kind){
+  if(kind!=='prospects') return prev(kind);
+  sortableInstances.forEach(s=>{ try{ s.destroy(); }catch(e){} }); sortableInstances = [];
+  if(typeof Sortable === 'undefined') return;
+  document.querySelectorAll('.cardlist[data-pstage]').forEach(list => {
+    sortableInstances.push(new Sortable(list, { group:'dnd-prospects', animation:150, forceFallback:true, fallbackTolerance:4, filter:'.empty', draggable:'.pcard',
+      onEnd: evt => { const id = evt.item.dataset.id, st = evt.to.dataset.pstage; if(id && st){ const p = byId('prospects', id); if(p && p.Stage!==st){ p.Stage = st; persistDB(); } } renderApp(); } }));
+  });
+}; })(initDrag);
+suggestedActions = (function(prev){ return function(){
+  const fu = activeProspects().filter(p => p.NextFollowUp && p.NextFollowUp <= today())
+    .map(p => ({ text: (p.NextFollowUp < today() ? 'Seguimiento atrasado: ' : 'Seguimiento de hoy: ') + p.Name, label: 'Abrir prospecto', action: `selProspect='${p.id}';goView('captacion')` }));
+  const ag = agencyTasks().filter(t => t.Date && t.Date <= today() && t.Done!=='Hecha')
+    .map(t => ({ text: 'Agencia: ' + t.Title, label: 'Abrir tarea', action: `selTask='${t.id}';goView('agencia')` }));
+  return fu.concat(ag).concat(prev()).slice(0, 3);
 }; })(suggestedActions);
 
 /* ======================= INIT ======================= */
