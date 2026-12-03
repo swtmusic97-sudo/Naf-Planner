@@ -2284,7 +2284,9 @@ function budgetHtml(c, results){
   if(c.StartDate && c.EndDate && c.EndDate>=c.StartDate){
     const d0 = new Date(c.StartDate+'T00:00:00'), d1 = new Date(c.EndDate+'T00:00:00'), now = new Date(today()+'T00:00:00');
     const total = Math.round((d1-d0)/864e5)+1, day = Math.min(total, Math.max(0, Math.round((now-d0)/864e5)+1));
-    if(day>0){
+    if(day>0 && !results.some(isAdResult)){
+      pace = `<div class="pace"><span class="badge">Todavía sin anuncios</span> la pauta aún no empieza · día ${day} de ${total}</div>`;
+    } else if(day>0){
       const expected = budget*day/total;
       const st = spent > expected*1.15 ? ['amber','Vas por encima del ritmo'] : spent < expected*0.85 ? ['amber','Vas por debajo del ritmo'] : ['green','Al ritmo previsto'];
       pace = `<div class="pace"><span class="badge ${st[0]}">${st[1]}</span> día ${day} de ${total} · lo esperado hoy: ${fmtMoney(expected,tot.cur)}</div>`;
@@ -2320,13 +2322,16 @@ function overlaps(a0,a1,b0,b1){ return a0<=b1 && a1>=b0; }
 function nextMonth(ym){ const [y,m] = ym.split('-').map(Number); const d = new Date(y, m, 1); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`; }
 function reportData(bid, ym){
   const [m0,m1] = monthBounds(ym), [n0,n1] = monthBounds(nextMonth(ym));
-  const ads = DB.results.filter(r=>r.BrandId===bid && isAdResult(r) && r.PublishedOn && overlaps(r.PublishedOn, r.MetaTo||r.PublishedOn, m0, m1));
-  const adStories = new Set(DB.results.filter(r=>r.BrandId===bid && isAdResult(r) && r.Story && r.PublishedOn && overlaps(r.PublishedOn, r.MetaTo||r.PublishedOn, m0, m1)).map(r=>r.Story));
+  // Un anuncio cuenta en el mes de su campaña (o, sin campaña, en el mes en que empezó). Nunca en dos meses.
+  const campOk = DB.campaigns.filter(c=>c.BrandId===bid && c.StartDate && c.StartDate<=m1 && (c.EndDate||c.StartDate)>=m0).map(c=>c.id);
+  const inMonth = r => r.Campaign && byId('campaigns', r.Campaign) ? campOk.includes(r.Campaign) : (r.PublishedOn && r.PublishedOn>=m0 && r.PublishedOn<=m1);
+  const ads = DB.results.filter(r=>r.BrandId===bid && isAdResult(r) && inMonth(r));
+  const adStories = new Set(ads.filter(r=>r.Story).map(r=>r.Story));
   const published = DB.stories.filter(s=>s.BrandId===bid && s.Stage!=='Archivada' && ((s.PublishDate && s.PublishDate>=m0 && s.PublishDate<=m1) || adStories.has(s.id)));
   const camps = DB.campaigns.filter(c=>c.BrandId===bid && (c.StartDate||c.EndDate ? overlaps(c.StartDate||'0000', c.EndDate||'9999', m0, m1) : c.Status==='Activa'));
   const upcoming = DB.stories.filter(s=>s.BrandId===bid && !published.includes(s) && s.Stage!=='Archivada' && ((s.PublishDate && s.PublishDate>=n0 && s.PublishDate<=n1) || (!DONE_STAGES.includes(s.Stage) && s.Stage!=='Idea')));
   const meetings = DB.meetings.filter(x=>x.BrandId===bid && x.Date && x.Date<=m1).sort((a,b)=>b.Date.localeCompare(a.Date));
-  const lessons = DB.results.filter(r=>r.BrandId===bid && (r.NextTest||r.Verdict) && r.PublishedOn && overlaps(r.PublishedOn, r.MetaTo||r.PublishedOn, m0, m1));
+  const lessons = DB.results.filter(r=>r.BrandId===bid && (r.NextTest||r.Verdict) && inMonth(r));
   return { m0, m1, ads, published, camps, upcoming, meeting:meetings[0], lessons };
 }
 function syncReportMonth(){ reportMonth = monthCursor.getFullYear()+'-'+String(monthCursor.getMonth()+1).padStart(2,'0'); }
