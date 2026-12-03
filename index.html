@@ -479,6 +479,69 @@ input,select,textarea{border-radius:10px;}
 .tabs button,.seg button{border-radius:10px;}
 th{font:700 .76rem Figtree,sans-serif!important;letter-spacing:0!important;text-transform:none!important;color:var(--muted);}
 .panel .mono{color:var(--muted);}
+.navbtn.stepnav{gap:10px;min-height:46px;}
+.navbtn.stepnav.active .stepdot{box-shadow:0 0 0 2px #fff;}
+.navsep{height:1px;background:rgba(255,255,255,.12);margin:12px 4px;}
+.navbtn.small{font-size:.85rem;min-height:36px;}
+.stephead{margin-bottom:18px;}
+.stephead .stepbar{margin-bottom:0;}
+.vh-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;}
+.chips{display:flex;flex-wrap:wrap;gap:6px;}
+.chip{display:inline-flex;align-items:center;font:700 .76rem Figtree,sans-serif;padding:3px 10px;border-radius:999px;background:#F0F3F9;color:var(--muted);}
+.chip.st-draft{background:var(--p2t);color:#4F2A9A;} .chip.st-rev{background:#FFF1CC;color:#6B4A00;} .chip.st-ok{background:var(--p1t);color:#173E9E;}
+.chip.due{background:var(--p3t);color:#7A3410;} .chip.late{background:#FDE4E1;color:#912018;}
+.writegrid{display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start;}
+.scriptcols{flex:1 1 340px;max-width:420px;display:flex;flex-direction:column;gap:18px;}
+.scriptgroup{display:flex;flex-direction:column;gap:8px;}
+.scriptgroup h3{font-size:.95rem;margin:0;}
+.scriptgroup h3.s2{color:#4F2A9A;} .scriptgroup h3.sr{color:#6B4A00;} .scriptgroup h3.s1{color:#173E9E;}
+.scriptitem{display:flex;flex-direction:column;gap:3px;text-align:left;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font:inherit;color:var(--ink);}
+.scriptitem:hover{background:#F7F8FB;}
+.scriptitem.on{border:2px solid var(--p2);padding:11px 13px;}
+.scriptitem strong{font-weight:700;line-height:1.35;}
+.scriptitem span{font-size:.8rem;color:var(--muted);}
+.dashed{margin:0;font-size:.88rem;color:var(--muted);border:2px dashed #D5DCEA;border-radius:12px;padding:12px 14px;}
+.scriptdetail{flex:999 1 480px;min-width:0;padding:26px;display:flex;flex-direction:column;gap:16px;}
+.sd-title{font-size:1.6rem;margin:0;}
+.sd-ctx{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}
+.sd-ctx div{background:#F7F8FB;border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:4px;font-size:.92rem;}
+.sd-ctx strong,.sd-block strong{font-size:.78rem;color:var(--muted);}
+.sd-block p{margin:4px 0 0;font-size:1rem;line-height:1.6;}
+.sd-body{white-space:pre-line;border:1px solid #D5DCEA;border-radius:12px;padding:16px;max-width:70ch;}
+.sd-actions{display:flex;flex-wrap:wrap;gap:10px;}
+.prodboard{display:grid;grid-template-columns:repeat(4,minmax(220px,1fr));gap:14px;overflow-x:auto;padding-bottom:6px;margin-bottom:16px;}
+.pcol{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:10px;min-height:300px;}
+.pcol h3{display:flex;justify-content:space-between;font-size:.95rem;margin:0 2px;}
+.pcol.c3 h3{color:#7A3410;} .pcol.c4 h3{color:#0A5A4D;}
+.pcol.hot{border:2px solid var(--p3);padding:13px;}
+.pcol .cardlist{display:flex;flex-direction:column;gap:10px;min-height:60px;}
+.pcard{display:flex;flex-direction:column;gap:8px;padding:14px;}
+.pc-t{border:0;background:none;padding:0;text-align:left;font:700 .95rem Figtree,sans-serif;color:var(--ink);line-height:1.35;}
+.pc-t:hover{text-decoration:underline;text-underline-offset:3px;}
+.pc-m{font-size:.82rem;color:var(--muted);line-height:1.4;}
+.pcard .chip{align-self:flex-start;}
+.pill.rec{background:var(--p3t);color:#7A3410;}
+.rules h3{font-size:1rem;margin-bottom:4px;} .rules p{margin:0;color:var(--muted);}
+.measuregrid{display:flex;flex-wrap:wrap;gap:16px;margin-bottom:16px;}
+.measuregrid .panel{flex:1 1 320px;}
+.measuregrid .panel:last-child{flex:2 1 480px;}
+.bignum{font-size:2.4rem;font-weight:800;letter-spacing:-.02em;}
+.bignum span{font-size:1rem;font-weight:500;color:var(--muted);letter-spacing:0;}
+.bar{height:12px;border-radius:6px;background:#E3E8F4;margin:10px 0;}
+.bar span{display:block;height:12px;border-radius:6px;background:var(--p4);}
+.cplchart{display:flex;align-items:flex-end;gap:18px;height:170px;padding:0 6px;border-bottom:1px solid #D5DCEA;}
+.cplcol{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px;flex:1;min-width:0;height:100%;}
+.cplcol strong{font-size:.9rem;}
+.cplbar{width:48px;border-radius:6px 6px 0 0;background:var(--p4);}
+.cplbar.bad{background:var(--p3);}
+.cplcol em{font-style:normal;font-size:.78rem;color:var(--muted);position:relative;top:22px;}
+.hint{margin:30px 0 0;font-size:.9rem;background:var(--p4t);color:#0A5A4D;border-radius:10px;padding:10px 12px;}
+.adtable td,.adtable th{padding:10px 12px;}
+.adtable .num{text-align:right;}
+.adtable .good{color:#0A5A4D;font-weight:800;} .adtable .bad{color:#912018;font-weight:800;}
+.vsel{height:36px;border:1px solid #D5DCEA;padding:0 8px;font:600 .85rem Figtree,sans-serif;}
+.tleft{text-align:left;}
+.p4btn{background:var(--p4);border-color:var(--p4);} .p4btn:hover{background:#08564B;}
 </style>
 </head>
 <body>
@@ -908,7 +971,7 @@ const SCHEMA = {
       {key:'Title', label:'Título', type:'text', required:true, hint:'Nombre corto, por ejemplo "Miedo a quedar artificial · Botox".'},
       {key:'BrandId', label:'Cliente', type:'relation', relationTo:'brands', hint:'A qué cliente pertenece.'},
       {key:'Kind', label:'Tipo', type:'select', options:['Video UGC','Video de marca','Imagen','Carrusel','Texto de anuncio'], defaultFirst:true, hint:'Qué tipo de creatividad es.'},
-      {key:'Status', label:'Estado', type:'select', options:['Borrador','Aprobado','Descartado'], defaultFirst:true, hint:'Aprobado = listo para producir.'},
+      {key:'Status', label:'Estado', type:'select', options:['Borrador','En revisión','Aprobado','Descartado'], defaultFirst:true, hint:'Aprobado = listo para producir.'},
       {key:'Angle', label:'Ángulo', type:'select', options:['Problema / dolor','Identidad','Mecanismo','Beneficio / resultado','Rompe-objeciones','Emocional','Estatus / aspiracional','Miedo / pérdida','Tiempo / comodidad','Precio / valor','Comparación','Rompe-mitos','Otro'], hint:'Desde dónde entra el anuncio (los 12 ángulos de AvatarHype).'},
       {key:'Persona', label:'Persona (a quién le habla)', type:'text', suggest:true, hint:'El tipo de cliente al que va dirigido, por ejemplo "Mujer 35-45 que trabaja y no tiene tiempo".'},
       {key:'Pain', label:'Dolor o deseo', type:'text', suggest:true, hint:'El problema o deseo concreto desde el que entra.'},
@@ -1138,6 +1201,9 @@ function renderApp(){
   const c = document.getElementById('content');
   if(currentView==='desk') c.innerHTML = viewMonth();
   else if(currentView==='plan') c.innerHTML = viewPlan();
+  else if(currentView==='write') c.innerHTML = viewWrite();
+  else if(currentView==='produce') c.innerHTML = viewProduce();
+  else if(currentView==='measure') c.innerHTML = viewMeasure();
   else if(currentView==='scripts') c.innerHTML = viewScripts();
   else if(currentView==='meetings') c.innerHTML = viewMeetings();
   else if(currentView==='report') c.innerHTML = viewReport();
@@ -1152,6 +1218,7 @@ function renderApp(){
   if(currentView==='signals') initDrag('signals');
   if(currentView==='stories') storyMode==='board' ? initDrag('stories') : initDrag('calendar');
   if(currentView==='results') initDrag('results');
+  if(currentView==='produce') initDrag('stories');
   c.classList.remove('fadein');
   void c.offsetWidth;
   c.classList.add('fadein');
@@ -2828,7 +2895,7 @@ function viewPlan(){
     ${missing.length?`<span class="pill warn">Falta: ${esc(missing.join(', '))}</span>`:`<span class="pill ok">Plan completo</span>`}</div>
   <div class="plangrid">
     <section class="panel">
-      <div class="panelhead"><h3>Ideas y comentarios</h3><span class="muted">${ideas.length} por usar</span></div>
+      <div class="panelhead"><h3>Ideas y comentarios</h3><span class="muted">${ideas.length} por usar · <button class="linkbtn" onclick="goView('signals')">Ver todas</button></span></div>
       <p class="muted" style="margin:0 0 12px;">Lo que cuenta el cliente sirve de contexto: se usa de fondo en los anuncios. Pásalo a guion solo si de verdad es un tema de video.</p>
       <form class="quickidea" onsubmit="event.preventDefault();quickAddIdea(this)">
         <label>Qué dijeron o qué viste<input name="t" required placeholder="Ej.: «¿Cuánto me dura?»" autocomplete="off"></label>
@@ -2844,12 +2911,12 @@ function viewPlan(){
     </section>
     <div class="planside">
       <section class="panel">
-        <div class="panelhead"><h3>Campaña del mes</h3>${camp?`<button class="linkbtn" onclick="openModal('campaigns','${camp.id}')">Editar</button>`:''}</div>
+        <div class="panelhead"><h3>Campaña del mes</h3><span>${camp?`<button class="linkbtn" onclick="openModal('campaigns','${camp.id}')">Editar</button> · `:''}<button class="linkbtn" onclick="goView('campaigns')">Todas</button></span></div>
         ${camp ? `<dl class="facts"><dt>Campaña</dt><dd>${esc(camp.Campaign)}</dd><dt>Promo</dt><dd>${esc(camp.Offer||'—')}</dd><dt>Pauta</dt><dd>${camp.Budget?money(camp.Budget):'—'}</dd><dt>Fechas</dt><dd>${camp.StartDate?fmtShort(camp.StartDate):'—'} al ${camp.EndDate?fmtShort(camp.EndDate):'—'}</dd></dl>`
           : `<p class="empty">Todavía no hay campaña para ${esc(mi.monthName)}.</p><button class="btn small" onclick="openModal('campaigns',null,{StartDate:'${mi.mStart}',EndDate:'${mi.mEnd}',Status:'Planeando'})">+ Crear la campaña del mes</button>`}
       </section>
       <section class="panel">
-        <div class="panelhead"><h3>Reunión del mes</h3>${meet?`<button class="linkbtn" onclick="openModal('meetings','${meet.id}')">Editar</button>`:''}</div>
+        <div class="panelhead"><h3>Reunión del mes</h3><span>${meet?`<button class="linkbtn" onclick="openModal('meetings','${meet.id}')">Editar</button> · `:''}<button class="linkbtn" onclick="goView('meetings')">Todas</button></span></div>
         ${meet ? `<p class="muted">${fmtShort(meet.Date)} · ${esc(meet.Title||'')}</p>${meet.Agreements?`<div class="pre">${esc(meet.Agreements)}</div>`:'<p class="empty">Sin acuerdos anotados.</p>'}`
           : `<p class="empty">No hay reunión registrada este mes.</p><button class="btn small" onclick="openModal('meetings',null,{Date:'${today()}'})">+ Registrar reunión</button>`}
       </section>
@@ -2879,6 +2946,129 @@ function quickAddIdea(form){
 /* ---------- Modo prueba (archivo descargable) ---------- */
 const PRUEBA = !!window.__NAF_PRUEBA;
 if(PRUEBA){ cloudSchedulePush = function(){}; }
+/* ======================= REDISEÑO 2: 4 PASOS CON PESTAÑAS ======================= */
+STEPS[0].views = ['plan','signals','meetings','campaigns','brandProfile'];
+STEPS[1].views = ['write','scripts'];
+STEPS[2].views = ['produce','stories'];
+STEPS[3].views = ['measure','results','report'];
+const STEP_TABS = {
+  1: [['plan','Plan del mes'],['signals','Ideas y comentarios'],['meetings','Reuniones'],['campaigns','Campañas'],['brandProfile','Ficha del cliente']],
+  2: [['write','Guiones del mes'],['scripts','Biblioteca de guiones']],
+  3: [['produce','Producción'],['stories','Todas las piezas y calendario']],
+  4: [['measure','Resumen'],['results','Resultados detallados'],['report','Informe mensual']],
+};
+let selScript = '';
+function stepCount(n){
+  const b = x => x.BrandId===currentBrand;
+  if(n===1) return DB.signals.filter(b).filter(s=>s.Status==='Nueva'||!s.Status).length;
+  if(n===2) return DB.scripts.filter(b).filter(s=>s.Status==='Borrador'||s.Status==='En revisión').length;
+  if(n===3) return DB.stories.filter(b).filter(s=>!DONE_STAGES.includes(s.Stage)).length;
+  return 0;
+}
+renderNav = function(){
+  const nav = document.getElementById('navList');
+  const cur = stepOfView(currentView);
+  nav.innerHTML = `<button class="navbtn ${currentView==='desk'?'active':''}" onclick="goView('desk')"><span>El mes</span></button>`
+    + STEPS.map(s=>{ const c = stepCount(s.n);
+      return `<button class="navbtn stepnav ${cur===s?'active':''}" onclick="goView('${s.views[0]}')"><span class="stepdot" style="background:${s.color}">${s.n}</span><span>${esc(s.name)}</span>${c?`<span class="cnt">${c}</span>`:''}</button>`; }).join('')
+    + `<div class="navsep"></div><button class="navbtn small ${currentView==='brands'?'active':''}" onclick="goView('brands')"><span>Clientes</span></button>`;
+};
+stepBar = function(){
+  const s = stepOfView(currentView); if(!s) return '';
+  const next = STEPS[s.n];
+  return `<div class="stephead">
+    <nav class="stepbar" aria-label="Pasos del mes">${STEPS.map(x=>`<button class="stepchip ${x.n===s.n?'on':''}" style="--c:${x.color};--t:${x.tint}" onclick="goView('${x.views[0]}')" ${x.n===s.n?'aria-current="step"':''}><span class="stepdot" style="background:${x.color}">${x.n}</span>${esc(x.name)}</button>`).join('<span class="steparrow" aria-hidden="true"></span>')}
+      <button class="btn secondary small stepnext" onclick="${next?`goView('${next.views[0]}')`:`goView('desk')`}">${next?`Sigue: ${esc(next.name)}`:'Volver al mes'}<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button></nav>
+  </div>`;
+};
+
+/* ---------- Paso 2: Guiones del mes ---------- */
+function setScriptStatus(id, st){ const r = byId('scripts', id); if(r){ r.Status = st; persistDB(); renderApp(); } }
+function copyScript(id){ const r = byId('scripts', id); if(!r) return; const t = [r.Hook, r.Body, r.CTA].filter(Boolean).join('\n\n'); (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(()=>{ const b=document.getElementById('copyok'); if(b){ b.textContent='Copiado'; setTimeout(()=>{b.textContent='Copiar texto';},1500);} }).catch(()=>showErrorBanner('No se pudo copiar: selecciona el texto y cópialo a mano.')); }
+function viewWrite(){
+  const all = DB.scripts.filter(inBrand).filter(s=>s.Status!=='Descartado').sort((a,b)=>(b.WrittenOn||'').localeCompare(a.WrittenOn||''));
+  const groups = [['Borrador','Por escribir','s2'],['En revisión','En revisión','sr'],['Aprobado','Aprobados','s1']];
+  if(!selScript || !all.some(s=>s.id===selScript)) selScript = (all.find(s=>s.Status==='Borrador') || all.find(s=>s.Status==='En revisión') || all[0] || {}).id || '';
+  const sel = byId('scripts', selScript);
+  const item = s => `<button class="scriptitem ${s.id===selScript?'on':''}" onclick="selScript='${s.id}';renderApp()"><strong>${esc(s.Title||'Sin título')}</strong><span>${esc([s.Kind, s.WrittenOn?fmtShort(s.WrittenOn):''].filter(Boolean).join(' · '))}</span></button>`;
+  const detail = !sel ? `<article class="panel scriptdetail"><p class="empty">Todavía no hay guiones. Crea uno o pídele a Claude que lo escriba con AvatarHype.</p></article>` : `
+    <article class="panel scriptdetail">
+      <div class="chips"><span class="chip st-${sel.Status==='Aprobado'?'ok':sel.Status==='En revisión'?'rev':'draft'}">${esc(sel.Status==='Borrador'?'Por escribir':sel.Status)}</span>${sel.Angle?`<span class="chip">${esc(sel.Angle)}</span>`:''}${sel.Kind?`<span class="chip">${esc(sel.Kind)}</span>`:''}</div>
+      <h3 class="sd-title">${esc(sel.Title||'')}</h3>
+      ${(sel.Persona||sel.Pain)?`<div class="sd-ctx">${sel.Persona?`<div><strong>Para quién</strong><span>${esc(sel.Persona)}</span></div>`:''}${sel.Pain?`<div><strong>De fondo</strong><span>${esc(sel.Pain)}</span></div>`:''}</div>`:''}
+      ${sel.Hook?`<div class="sd-block"><strong>Inicio</strong><p>${esc(sel.Hook)}</p></div>`:''}
+      <div class="sd-block"><strong>Texto que se dice</strong>${sel.Body?`<p class="sd-body">${esc(sel.Body)}</p>`:`<p class="empty">Aquí va solo el texto hablado. Escríbelo con AvatarHype y pégalo con «Editar».</p>`}</div>
+      ${sel.CTA?`<div class="sd-block"><strong>Cierre</strong><p>${esc(sel.CTA)}</p></div>`:''}
+      ${sel.Notes?`<p class="muted">${esc(sel.Notes)}</p>`:''}
+      <div class="sd-actions">
+        ${sel.Status==='Borrador'?`<button class="btn p2btn" onclick="setScriptStatus('${sel.id}','En revisión')">Mandar a revisión</button>`:''}
+        ${sel.Status==='En revisión'?`<button class="btn p2btn" onclick="setScriptStatus('${sel.id}','Aprobado')">Aprobado por el cliente</button><button class="btn secondary" onclick="setScriptStatus('${sel.id}','Borrador')">Volver a escribir</button>`:''}
+        ${sel.Status==='Aprobado'?`<button class="btn" onclick="openModal('stories',null,{Story:${JSON.stringify(sel.Title||'').replace(/"/g,'&quot;')},ScriptId:'${sel.id}',Stage:'Grabación',Campaign:'${sel.Campaign||''}'})">Crear pieza para grabar</button>`:''}
+        <button class="btn secondary" id="copyok" onclick="copyScript('${sel.id}')">Copiar texto</button>
+        <button class="btn secondary" onclick="openModal('scripts','${sel.id}')">Editar</button>
+      </div>
+    </article>`;
+  return `<div class="viewhead"><div><h2>Guiones</h2><p class="sub">Cada guion pasa por 3 estados: por escribir, en revisión y aprobado.</p></div><div class="vh-actions"><button class="btn secondary" onclick="goView('scripts')">Biblioteca completa</button><button class="btn p2btn" onclick="openModal('scripts',null,{Status:'Borrador'})">+ Nuevo guion</button></div></div>
+  <div class="writegrid"><section class="scriptcols">${groups.map(([st,label,cls])=>{ const list = all.filter(s=>(s.Status||'Borrador')===st);
+      return `<div class="scriptgroup"><h3 class="${cls}">${label} · ${list.length}</h3>${list.length?list.map(item).join(''):`<p class="dashed">${st==='En revisión'?'Cuando mandes un guion, queda aquí hasta que el cliente responda.':st==='Borrador'?'Nada por escribir.':'Todavía no hay guiones aprobados.'}</p>`}</div>`; }).join('')}</section>${detail}</div>`;
+}
+
+/* ---------- Paso 3: Producción ---------- */
+const PROD_COLS = [
+  {label:'Por grabar', stages:['Idea','Guion','Grabación'], drop:'Grabación', cls:'c3'},
+  {label:'En edición', stages:['Edición'], drop:'Edición', cls:'c3'},
+  {label:'En revisión', stages:['Aprobación cliente'], drop:'Aprobación cliente', cls:'c3'},
+  {label:'Lista o publicada', stages:['Lista','Programada','Publicada'], drop:'Lista', cls:'c4'},
+];
+const NEXT_STAGE = {'Idea':['Guion','Guion listo'],'Guion':['Grabación','Listo para grabar'],'Grabación':['Edición','Grabado'],'Edición':['Aprobación cliente','Pasar a revisión'],'Aprobación cliente':['Lista','Aprobado por el cliente'],'Lista':['Publicada','Marcar publicada'],'Programada':['Publicada','Marcar publicada']};
+function viewProduce(){
+  const all = DB.stories.filter(inBrand).filter(s=>s.Stage!=='Archivada');
+  const b = byId('brands', currentBrand) || {};
+  const nextRec = all.filter(s=>['Idea','Guion','Grabación'].includes(s.Stage) && s.DueDate && s.DueDate>=today()).sort((a,c)=>a.DueDate.localeCompare(c.DueDate))[0];
+  const card = s => { const nx = NEXT_STAGE[s.Stage]; const sc = s.ScriptId ? byId('scripts', s.ScriptId) : null;
+    return `<div class="card pcard" data-id="${s.id}">
+      ${s.DueDate && !DONE_STAGES.includes(s.Stage) ? `<span class="chip ${isOverdue(s)?'late':'due'}">${isOverdue(s)?'Atrasada · ':'Para el '}${fmtShort(s.DueDate)}</span>` : (s.PublishDate?`<span class="chip">${s.Stage==='Publicada'?'Publicada':'Sale'} ${fmtShort(s.PublishDate)}</span>`:'')}
+      <button class="pc-t" onclick="openModal('stories','${s.id}')">${esc(s.Story||'Pieza')}</button>
+      ${s.NextAction?`<span class="pc-m">${esc(s.NextAction)}</span>`:(sc?`<span class="pc-m">Guion: ${esc(sc.Title)}</span>`:'')}
+      ${nx?`<button class="btn small ${s.Stage==='Edición'||s.Stage==='Aprobación cliente'?'':'secondary'}" onclick="quickStage('${s.id}','${nx[0]}')">${esc(nx[1])}</button>`:''}
+    </div>`; };
+  return `<div class="viewhead"><div><h2>Producción</h2><p class="sub">Cada video o post avanza de izquierda a derecha hasta quedar listo para pautar. Puedes arrastrar las tarjetas.</p></div>
+    <div class="vh-actions">${nextRec?`<span class="pill rec">Próxima grabación: ${fmtShort(nextRec.DueDate)}</span>`:''}<button class="btn secondary" onclick="storyMode='calendar';goView('stories')">Calendario de publicación</button><button class="btn" onclick="openModal('stories',null,{Stage:'Grabación'})">+ Nueva pieza</button></div></div>
+  <div class="prodboard">${PROD_COLS.map((c,i)=>{ const list = all.filter(s=>c.stages.includes(s.Stage)).sort((a,z)=>(a.DueDate||a.PublishDate||'9').localeCompare(z.DueDate||z.PublishDate||'9'));
+    return `<section class="pcol ${c.cls} ${i===1&&list.length?'hot':''}"><h3>${c.label}<span>${list.length}</span></h3><div class="cardlist" data-stage="${c.drop}">${list.map(card).join('') || `<p class="dashed">${i===2?'Aquí esperan hasta que el cliente los apruebe por WhatsApp.':'Vacío'}</p>`}</div></section>`; }).join('')}</div>
+  ${b.P_ShootRules?`<section class="panel rules"><h3>Reglas para grabar</h3><p>${esc(b.P_ShootRules)}</p></section>`:''}`;
+}
+
+/* ---------- Paso 4: Resumen de pauta ---------- */
+function setVerdict(id, v){ const r = byId('results', id); if(r){ r.Verdict = v; persistDB(); renderApp(); } }
+function viewMeasure(){
+  const md = monthData();
+  const res = DB.results.filter(inBrand).filter(isAdResult);
+  const byMonth = {};
+  res.forEach(r => { const m = (monthsOfResult(r)||[])[0]; if(!m) return; const o = byMonth[m] = byMonth[m] || {spend:0, leads:0}; o.spend += numOrNull(r.Spend)||0; o.leads += numOrNull(r.Leads)||0; });
+  const months = Object.keys(byMonth).sort().slice(-6).map(m=>({m, ...byMonth[m], cpl: byMonth[m].leads ? byMonth[m].spend/byMonth[m].leads : null}));
+  const maxC = Math.max(...months.map(x=>x.cpl||0), 0.01);
+  const undated = res.filter(r=>!(monthsOfResult(r)||[]).length);
+  const best = undated.concat(res).filter(r=>numOrNull(r.Leads)).map(r=>({r, c:(numOrNull(r.Spend)||0)/numOrNull(r.Leads)})).sort((a,b)=>a.c-b.c)[0];
+  const cpl = md.convs ? md.spend/md.convs : null;
+  const rows = res.slice().sort((a,b)=>(b.MetaTo||b.PublishedOn||'').localeCompare(a.MetaTo||a.PublishedOn||'')).map(r=>{ const l = numOrNull(r.Leads); const c = l ? (numOrNull(r.Spend)||0)/l : null;
+    return `<tr><td><button class="linkbtn tleft" onclick="openModal('results','${r.id}')">${esc(r.Result||'')}</button></td><td class="num">${money(r.Spend)}</td><td class="num">${l??'—'}</td><td class="num ${c!==null&&best&&c<=best.c*1.5?'good':c!==null&&c>2?'bad':''}">${c!==null?money(c):'—'}</td>
+      <td><select class="vsel" aria-label="Qué hacemos con este anuncio" onchange="setVerdict('${r.id}',this.value)"><option value="" ${!r.Verdict?'selected':''}>Por decidir</option>${['Reutilizar','Refinar','Retirar'].map(v=>`<option ${r.Verdict===v?'selected':''}>${v}</option>`).join('')}</select></td></tr>`; }).join('');
+  return `<div class="viewhead"><div><h2>Pauta y resultados</h2><p class="sub">Lo que importa: cuántas personas escriben por WhatsApp y cuánto cuesta cada una.</p></div><div class="vh-actions"><button class="btn secondary" onclick="goView('report')">Informe mensual</button><button class="btn p4btn" onclick="openMetaImport()">Traer datos de Meta</button></div></div>
+  <div class="measuregrid">
+    <section class="panel"><h3>${esc(md.mi.monthName.charAt(0).toUpperCase()+md.mi.monthName.slice(1))}</h3>
+      <div class="bignum">${money(md.spend)} <span>de ${money(md.budget)} gastados</span></div>
+      <div class="bar"><span style="width:${md.budget?Math.min(100,Math.round(md.spend/md.budget*100)):0}%"></span></div>
+      <p class="muted">${md.convs?`${md.convs} conversaciones · ${money(cpl)} cada una`:(md.budget?'Todavía no hay anuncios de este mes.':'Este mes no tiene pauta definida.')}</p></section>
+    <section class="panel"><h3>Costo por conversación, mes a mes</h3>
+      ${months.length?`<div class="cplchart" role="img" aria-label="${esc(months.map(x=>ymLabel(x.m)+': '+(x.cpl!==null?money(x.cpl):'sin conversaciones')).join('; '))}">${months.map(x=>`<div class="cplcol"><strong>${x.cpl!==null?money(x.cpl):'—'}</strong><span class="cplbar ${x.cpl!==null&&x.cpl>2?'bad':''}" style="height:${x.cpl?Math.max(6,Math.round(x.cpl/maxC*120)):4}px"></span><em>${esc(ymLabel(x.m))}</em></div>`).join('')}</div>`:'<p class="empty">Sin datos con fecha todavía.</p>'}
+      ${best?`<p class="hint">El más barato hasta ahora: <strong>${esc(best.r.Result)}</strong> a ${money(best.c)} por conversación.</p>`:''}
+      ${undated.length?`<p class="muted">${undated.length} anuncios viejos no tienen fecha y no entran en el gráfico.</p>`:''}</section>
+  </div>
+  <section class="panel"><div class="panelhead"><h3>Anuncios</h3><button class="linkbtn" onclick="goView('results')">Ver detalle completo</button></div>
+    <div class="scrollx"><table class="adtable"><thead><tr><th>Anuncio</th><th class="num">Gastado</th><th class="num">Conversaciones</th><th class="num">Costo c/u</th><th>Qué hacemos</th></tr></thead><tbody>${rows||'<tr><td colspan="5" class="empty">Sin anuncios todavía.</td></tr>'}</tbody></table></div></section>`;
+}
+
 
 /* ======================= INIT ======================= */
 (async function init(){
