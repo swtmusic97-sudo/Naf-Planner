@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <title>Naf Planner</title>
 <meta name="description" content="Planificador de campañas y contenido: clientes, ideas, campañas, calendario y resultados de Meta Ads.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Crect width=%22100%22 height=%22100%22 rx=%2218%22 fill=%22%2318251f%22/%3E%3Ctext x=%2250%22 y=%2268%22 font-size=%2256%22 text-anchor=%22middle%22 fill=%22%23c98a2c%22 font-family=%22Georgia%22%3EN%3C/text%3E%3C/svg%3E">
@@ -321,6 +323,162 @@ table.perf tr.best td, .report tr.best td{background:rgba(46,125,50,.08);}
   .report{border:none;padding:0;}
   .report tr,.report li{break-inside:avoid;}
 }
+
+/* ======================= REDISEÑO · Cúpulas de Cuenca ======================= */
+:root{
+  --paper:#F7F8FB; --surface:#FFFFFF; --ink:#14203A; --muted:#4A5878; --line:#E1E6F0;
+  --blue:#1B3A8C; --red:#B42318; --green:#0B6B5D; --amber:#B5532A;
+  --sidebar:#1B3A8C; --sidebar-ink:#EAF0FF; --sidebar-muted:#C9D6FA;
+  --radius:10px;
+  --p1:#2353C4; --p1t:#E6EDFC; --p2:#6B3FC4; --p2t:#EFE9FB; --p3:#B5532A; --p3t:#FBE9DC; --p4:#0B6B5D; --p4t:#DCF2EC;
+  --today:#B5532A; --todayt:#FFF4EB;
+}
+body{font:15px/1.5 Figtree,system-ui,-apple-system,sans-serif;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;}
+h1,h2,h3{font-family:Figtree,system-ui,sans-serif;font-weight:800;letter-spacing:-.015em;}
+.mono{font:700 .72rem/1.2 Figtree,system-ui,sans-serif;letter-spacing:.04em;text-transform:none;}
+::selection{background:#C9D6FA;color:var(--ink);}
+:focus-visible{outline:3px solid var(--today);outline-offset:2px;}
+*{scrollbar-color:#C3CBDC transparent;}
+
+#sidebar{width:252px;flex:0 0 252px;}
+#sidebar .brand{padding:22px 20px 10px;border-bottom:0;}
+#sidebar .brand .mono{color:#C9D6FA;letter-spacing:.08em;text-transform:uppercase;font-size:.7rem;}
+#sidebar .brand h1{font-size:1.15rem;margin-top:6px;}
+.brandbar{padding:8px 16px 14px;border-bottom:1px solid rgba(255,255,255,.12);}
+.brandbar label{display:none;}
+.brandbar select{height:44px;border:0;border-radius:10px;background:#244AA8;color:#fff;font:600 .95rem Figtree,sans-serif;padding:0 10px;}
+.brandbar button{margin-top:8px;background:transparent!important;border:1px solid rgba(255,255,255,.22)!important;color:#DCE4FB!important;}
+#sidebar nav{padding:12px 12px;display:flex;flex-direction:column;gap:2px;}
+.navbtn{min-height:40px;border-radius:10px;color:#DCE4FB;font-size:.93rem;padding:8px 12px;}
+.navbtn:hover{background:rgba(255,255,255,.08);}
+.navbtn.active{background:#fff;color:var(--blue);font-weight:700;}
+.navbtn .cnt{font:700 .72rem Figtree,sans-serif;color:#C9D6FA;background:rgba(255,255,255,.12);border-radius:999px;padding:1px 8px;}
+.navbtn.active .cnt{color:var(--blue);background:var(--p1t);}
+.navgroup{margin-top:10px;padding-top:10px;border-top:1px solid rgba(255,255,255,.10);display:flex;flex-direction:column;gap:2px;}
+.navstep{display:flex;align-items:center;gap:8px;padding:2px 12px 6px;font-weight:800;font-size:.8rem;color:#fff;letter-spacing:.01em;}
+.stepdot{width:22px;height:22px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:#fff;font:800 .72rem Figtree,sans-serif;flex:none;}
+#sidebar .foot{border-top:1px solid rgba(255,255,255,.12);}
+#sidebar .foot button{border-color:rgba(255,255,255,.22);color:#C9D6FA;border-radius:8px;}
+
+#content{max-width:1440px;padding:28px 32px 80px;}
+.viewhead{margin-bottom:20px;}
+.viewhead h2{font-size:2rem;}
+.viewhead .eyebrow{display:none;}
+.viewhead p.sub{color:var(--muted);font-size:.95rem;}
+.btn{min-height:40px;border-radius:10px;background:var(--blue);border-color:var(--blue);font:700 .88rem Figtree,sans-serif;transition:background .15s ease, transform .1s ease;}
+.btn:hover{background:#163070;}
+.btn:active{transform:translateY(1px);}
+.btn.secondary{background:#fff;color:var(--ink);border:1px solid #D5DCEA;}
+.btn.secondary:hover{background:#F0F3F9;}
+.btn.small{min-height:36px;padding:6px 12px;font-size:.82rem;}
+.panel,.card,.col{border-radius:14px;}
+.panel{background:#fff;border:1px solid var(--line);}
+input,select,textarea{border-radius:10px;}
+.modal{border-radius:16px;}
+
+/* Barra de pasos */
+.stepbar{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 18px;padding:8px;background:#fff;border:1px solid var(--line);border-radius:14px;}
+.stepchip{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 12px;border:0;border-radius:10px;background:transparent;color:var(--muted);font:700 .88rem Figtree,sans-serif;}
+.stepchip:hover{background:#F0F3F9;}
+.stepchip.on{background:var(--t);color:var(--ink);box-shadow:inset 0 0 0 2px var(--c);}
+.steparrow{width:14px;height:2px;background:#D5DCEA;border-radius:2px;}
+.stepnext{margin-left:auto;display:inline-flex;align-items:center;gap:6px;}
+
+/* El mes */
+.monthhead{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:18px;}
+.monthhead h2{font-size:2.1rem;}
+.monthhead .sub{margin:4px 0 0;color:var(--muted);}
+.monthnav{display:flex;gap:8px;align-items:center;}
+.iconbtn{width:44px;height:44px;border-radius:10px;border:1px solid #D5DCEA;background:#fff;color:var(--ink);display:inline-flex;align-items:center;justify-content:center;}
+.iconbtn:hover{background:#F0F3F9;}
+.steprow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:18px;}
+.stepcard{display:flex;align-items:center;gap:12px;text-align:left;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;color:var(--ink);transition:box-shadow .2s ease, transform .2s cubic-bezier(.2,.8,.2,1);}
+.stepcard:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(20,32,58,.08);}
+.stepcard.cur{border:2px solid var(--c);padding:11px 13px;box-shadow:0 8px 22px rgba(20,32,58,.10);}
+.dome{position:relative;width:56px;height:28px;border-radius:56px 56px 0 0;background:#E3E8F4;overflow:hidden;flex:none;}
+.dome span{position:absolute;left:0;top:0;bottom:0;background:var(--c);transition:width .6s cubic-bezier(.2,.8,.2,1);}
+.stepcard.done .dome span{width:100%!important;}
+.sc-txt{display:flex;flex-direction:column;gap:2px;min-width:0;}
+.sc-txt strong{font-size:.9rem;color:var(--c);filter:brightness(.8);}
+.sc-txt span{font-size:.82rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.monthgrid{display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start;}
+.monthcal{flex:999 1 620px;min-width:0;}
+.monthside{flex:1 1 300px;max-width:360px;display:flex;flex-direction:column;gap:14px;}
+.cal{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;}
+.cal-h{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));background:#F0F3F9;font-size:.75rem;font-weight:700;color:var(--muted);}
+.cal-h span{padding:9px 10px;}
+.cal-g{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));}
+.cal-c{min-height:104px;padding:6px;border-top:1px solid #EEF1F6;border-left:1px solid #EEF1F6;display:flex;flex-direction:column;gap:4px;min-width:0;}
+.cal-c:nth-child(7n+1){border-left:0;}
+.cal-c.out{background:#FAFBFD;}
+.cal-c.today{background:var(--todayt);}
+.cal-c.sel{box-shadow:inset 0 0 0 2px var(--blue);}
+.cal-d{align-self:flex-start;min-width:30px;height:30px;border-radius:50%;border:0;background:transparent;font:700 .9rem Figtree,sans-serif;color:var(--ink);}
+.cal-d:hover{background:#E6EDFC;}
+.cal-c.today .cal-d{background:var(--today);color:#fff;}
+.ev{display:block;width:100%;text-align:left;border:0;border-radius:6px;padding:3px 7px;font:600 .74rem/1.3 Figtree,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.ev.s1{background:var(--p1t);color:#173E9E;} .ev.s2{background:var(--p2t);color:#4F2A9A;}
+.ev.s3{background:var(--p3t);color:#7A3410;} .ev.s4{background:var(--p4t);color:#0A5A4D;}
+.ev.done{text-decoration:line-through;opacity:.65;}
+.ev.late{box-shadow:inset 0 0 0 1.5px #B42318;}
+.ev.more{background:transparent;color:var(--muted);}
+.hoy h3,.promos h3,.daypanel h3{font-size:1.15rem;margin-bottom:6px;}
+.hoyrow{display:flex;gap:12px;padding:12px 0;border-top:1px solid #EEF1F6;}
+.hoyrow:first-of-type{border-top:0;}
+.hoyrow p{margin:0 0 8px;font-weight:600;line-height:1.4;}
+.hoynum{width:24px;height:24px;border-radius:7px;background:#F0F3F9;color:var(--muted);font:800 .78rem Figtree,sans-serif;display:inline-flex;align-items:center;justify-content:center;flex:none;margin-top:1px;}
+.promos{background:var(--ink);color:#fff;border-color:var(--ink);}
+.promos p{margin:0 0 8px;line-height:1.7;}
+.promos .linkbtn{color:#C9D6FA;}
+.empty-promos{background:#fff;color:var(--ink);border-color:var(--line);}
+.dayhead{display:flex;justify-content:space-between;align-items:baseline;gap:8px;}
+.dayhead h3::first-letter{text-transform:uppercase;}
+.dayitem{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:1px solid var(--line);background:#fff;border-radius:10px;padding:10px;margin-top:8px;font:600 .9rem Figtree,sans-serif;color:var(--ink);}
+.dayitem:hover{background:#F7F8FB;}
+.dayitem.done span:last-child{text-decoration:line-through;opacity:.7;}
+.dayadd{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;}
+.linkbtn{border:0;background:none;color:var(--blue);font:700 .85rem Figtree,sans-serif;padding:4px 0;}
+.linkbtn:hover{text-decoration:underline;text-underline-offset:3px;}
+
+/* Plan del mes */
+.pill{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border-radius:999px;font-weight:700;font-size:.88rem;}
+.pill.warn{background:#FFF1CC;color:#6B4A00;} .pill.ok{background:var(--p4t);color:#0A5A4D;}
+.plangrid{display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start;}
+.plangrid > .panel{flex:999 1 520px;min-width:0;}
+.planside{flex:1 1 320px;max-width:420px;display:flex;flex-direction:column;gap:14px;}
+.panelhead{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:10px;}
+.muted{color:var(--muted);font-size:.88rem;}
+.quickidea{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;background:#F7F8FB;border-radius:12px;padding:14px;margin-bottom:6px;}
+.quickidea label{display:flex;flex-direction:column;gap:6px;font-size:.8rem;font-weight:700;color:var(--muted);flex:1 1 170px;}
+.quickidea label:first-child{flex:999 1 260px;}
+.quickidea input,.quickidea select{height:44px;border:1px solid #C9D2E3;padding:0 12px;font:500 .95rem Figtree,sans-serif;color:var(--ink);background:#fff;}
+.quickidea .btn{height:44px;}
+.idearow{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:12px 0;border-top:1px solid #EEF1F6;}
+.ideatxt{flex:999 1 260px;text-align:left;border:0;background:none;padding:0;display:flex;flex-direction:column;gap:3px;color:var(--ink);font:inherit;}
+.ideatxt strong{font-weight:600;line-height:1.4;}
+.ideatxt span{font-size:.8rem;color:var(--muted);}
+.ideatxt:hover strong{text-decoration:underline;text-underline-offset:3px;}
+.p2btn{background:var(--p2);border-color:var(--p2);}
+.p2btn:hover{background:#5A31AE;}
+.facts{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0;font-size:.9rem;}
+.facts dt{color:var(--muted);font-weight:700;}
+.facts dd{margin:0;}
+.pre{white-space:pre-line;font-size:.9rem;line-height:1.55;background:#F7F8FB;border-radius:10px;padding:12px;}
+.prueba-banner{background:#FFF1CC;color:#6B4A00;font-weight:700;font-size:.85rem;padding:8px 14px;border-radius:10px;margin-bottom:14px;}
+@media (max-width:900px){ .steprow{grid-template-columns:repeat(2,minmax(0,1fr));} .cal-c{min-height:72px;} .ev{font-size:.68rem;} }
+@media (prefers-reduced-motion:reduce){ *{transition:none!important;animation:none!important;} }
+
+.board .col{background:#EEF1F6;border:0;}
+.col h4{font:800 .85rem Figtree,sans-serif;letter-spacing:0;text-transform:none;color:var(--ink);}
+.col:has(.cardlist[data-stage="Idea"]) h4,.col:has(.cardlist[data-stage="Guion"]) h4{color:#4F2A9A;}
+.col:has(.cardlist[data-stage="Grabación"]) h4,.col:has(.cardlist[data-stage="Edición"]) h4,.col:has(.cardlist[data-stage="Aprobación cliente"]) h4{color:#7A3410;}
+.col:has(.cardlist[data-stage="Lista"]) h4,.col:has(.cardlist[data-stage="Programada"]) h4,.col:has(.cardlist[data-stage="Publicada"]) h4{color:#0A5A4D;}
+.card{border:1px solid var(--line);border-radius:12px;box-shadow:0 1px 2px rgba(20,32,58,.04);}
+.badge{font:700 .7rem Figtree,sans-serif;letter-spacing:0;text-transform:none;border-radius:999px;padding:2px 8px;}
+.empty{font-style:normal;color:var(--muted);}
+.tabs button,.seg button{border-radius:10px;}
+th{font:700 .76rem Figtree,sans-serif!important;letter-spacing:0!important;text-transform:none!important;color:var(--muted);}
+.panel .mono{color:var(--muted);}
 </style>
 </head>
 <body>
@@ -345,7 +503,7 @@ table.perf tr.best td, .report tr.best td{background:rgba(46,125,50,.08);}
       <input type="file" id="importFile" accept=".json" style="display:none" onchange="importAll(event)">
       <button onclick="openImportPasteModal()">…o pegar JSON aquí</button>
       <button id="syncStatus" onclick="onSyncStatusClick()" style="text-align:left;">☁ Guardar en la nube (desactivado)</button>
-      <div class="mono" style="color:#5a6a5f;font-size:.66rem;margin-top:8px;text-align:center;" title="Compara esto con lo que Claude te diga en el chat para saber si este link ya tiene el código más reciente.">BUILD 2026-12-02.9</div>
+      <div class="mono" style="color:#5a6a5f;font-size:.66rem;margin-top:8px;text-align:center;" title="Compara esto con lo que Claude te diga en el chat para saber si este link ya tiene el código más reciente.">REDISEÑO · PRUEBA</div>
     </div>
   </aside>
 
@@ -694,6 +852,7 @@ const SCHEMA = {
       {key:'Color', label:'Color', type:'select', options:BRAND_COLORS, defaultFirst:true, hint:'Para reconocerla rápido en el menú y las tarjetas.'},
       {key:'FilesUrl', label:'Carpeta de archivos (enlace)', type:'text', hint:'Enlace a la carpeta del cliente en Drive, Dropbox u OneDrive. Aparece como botón en su ficha.'},
       {key:'Notes', label:'Notas', type:'textarea', advanced:true, hint:'Cualquier contexto que quieras recordar sobre este negocio.'},
+      {key:'Context', label:'Contexto para los anuncios', type:'textarea', hint:'Lo que cuenta el cliente (miedos, preguntas, su diferencial). Se usa de fondo en los anuncios, no como tema del guion.'},
     ]},
   signals: { label:'Ideas', singular:'Idea', titleField:'Signal',
     fields:[
@@ -950,7 +1109,7 @@ function renderBrandSwitcher(){
     : `<option value="all">Sin clientes todavía</option>`;
   el.value = currentBrand;
 }
-function renderNav(){
+function renderNavOld(){
   const nav = document.getElementById('navList');
   const item = n => {
     let cnt = '';
@@ -977,7 +1136,8 @@ function renderApp(){
   renderNav();
   if(migrateData()) persistDB();
   const c = document.getElementById('content');
-  if(currentView==='desk') c.innerHTML = viewDesk();
+  if(currentView==='desk') c.innerHTML = viewMonth();
+  else if(currentView==='plan') c.innerHTML = viewPlan();
   else if(currentView==='scripts') c.innerHTML = viewScripts();
   else if(currentView==='meetings') c.innerHTML = viewMeetings();
   else if(currentView==='report') c.innerHTML = viewReport();
@@ -987,6 +1147,8 @@ function renderApp(){
   else if(currentView==='campaigns') c.innerHTML = viewCampaigns();
   else if(currentView==='brands') c.innerHTML = viewBrands();
   else if(currentView==='brandProfile') c.innerHTML = viewBrandProfile(editingBrandId);
+  if(stepOfView(currentView)) c.innerHTML = stepBar() + c.innerHTML;
+  if(PRUEBA) c.innerHTML = '<div class="prueba-banner">Versión de prueba del rediseño: los cambios no se guardan en la app oficial.</div>' + c.innerHTML;
   if(currentView==='signals') initDrag('signals');
   if(currentView==='stories') storyMode==='board' ? initDrag('stories') : initDrag('calendar');
   if(currentView==='results') initDrag('results');
@@ -2521,11 +2683,209 @@ function showErrorBanner(msg){
 window.addEventListener('error', e=>{ showErrorBanner(e.message||'Error desconocido'); });
 window.addEventListener('unhandledrejection', e=>{ showErrorBanner((e.reason&&e.reason.message)?e.reason.message:String(e.reason)); });
 
+/* ======================= REDISEÑO: EL MES Y LOS 4 PASOS ======================= */
+const STEPS = [
+  {n:1, name:'Planear',        color:'var(--p1)', tint:'var(--p1t)', views:['plan','meetings','campaigns','signals','brandProfile']},
+  {n:2, name:'Escribir',       color:'var(--p2)', tint:'var(--p2t)', views:['scripts']},
+  {n:3, name:'Producir',       color:'var(--p3)', tint:'var(--p3t)', views:['stories']},
+  {n:4, name:'Pautar y medir', color:'var(--p4)', tint:'var(--p4t)', views:['results','report']},
+];
+const NAV_GROUPS = [
+  {step:1, items:[{view:'plan',label:'Plan del mes'},{view:'signals',label:'Ideas y comentarios',entity:'signals'},{view:'meetings',label:'Reuniones',entity:'meetings'},{view:'campaigns',label:'Campañas',entity:'campaigns'},{view:'brandProfile',label:'Ficha del cliente'}]},
+  {step:2, items:[{view:'scripts',label:'Guiones',entity:'scripts'}]},
+  {step:3, items:[{view:'stories',label:'Contenido',entity:'stories'}]},
+  {step:4, items:[{view:'results',label:'Resultados',entity:'results'},{view:'report',label:'Informe mensual'}]},
+];
+let monthCursor = new Date(); monthCursor.setDate(1);
+let selDay = '';
+const pad2 = n => String(n).padStart(2,'0');
+const ymdOf = (y,m,d) => `${y}-${pad2(m+1)}-${pad2(d)}`;
+function stepOfView(v){ return STEPS.find(s=>s.views.includes(v)); }
+function goView(v){ if(v==='brandProfile') editingBrandId = currentBrand; selDay=''; switchView(v); }
+function shiftMonth(n){ monthCursor = new Date(monthCursor.getFullYear(), monthCursor.getMonth()+n, 1); selDay=''; renderApp(); }
+function pickDay(iso){ selDay = (selDay===iso) ? '' : iso; renderApp(); }
+function money(n){ const v = Number(n)||0; return '$'+(Math.round(v*100)/100).toLocaleString('es-EC',{minimumFractionDigits: v%1?2:0, maximumFractionDigits:2}); }
+
+function monthInfo(){
+  const y = monthCursor.getFullYear(), m = monthCursor.getMonth();
+  const last = new Date(y, m+1, 0).getDate();
+  const label = monthCursor.toLocaleDateString('es-ES',{month:'long', year:'numeric'});
+  return { y, m, last, ym: `${y}-${pad2(m+1)}`, mStart: ymdOf(y,m,1), mEnd: ymdOf(y,m,last), label: label.charAt(0).toUpperCase()+label.slice(1), monthName: label.split(' ')[0] };
+}
+function inMonthDate(d, mi){ return !!d && d >= mi.mStart && d <= mi.mEnd; }
+function monthData(){
+  const mi = monthInfo();
+  const camps = DB.campaigns.filter(inBrand).filter(c => c.StartDate && c.StartDate <= mi.mEnd && (c.EndDate || c.StartDate) >= mi.mStart);
+  const campIds = camps.map(c=>c.id);
+  const meets = DB.meetings.filter(inBrand).filter(x => inMonthDate(x.Date, mi)).sort((a,b)=>(b.Date||'').localeCompare(a.Date||''));
+  const scripts = DB.scripts.filter(inBrand).filter(s => s.Status!=='Descartado' && (campIds.includes(s.Campaign) || inMonthDate(s.WrittenOn, mi)));
+  const stories = DB.stories.filter(inBrand).filter(s => s.Stage!=='Archivada' && (campIds.includes(s.Campaign) || inMonthDate(s.DueDate, mi) || inMonthDate(s.PublishDate, mi)));
+  const results = DB.results.filter(inBrand).filter(r => isAdResult(r) && (r.Campaign ? campIds.includes(r.Campaign) : monthsOfResult(r).includes(mi.ym)));
+  const ideas = DB.signals.filter(inBrand).filter(s => s.Status==='Nueva' || s.Status==='En revisión' || !s.Status);
+  const budget = camps.reduce((a,c)=>a+(numOrNull(c.Budget)||0),0);
+  const spend = results.reduce((a,r)=>a+(numOrNull(r.Spend)||0),0);
+  const convs = results.reduce((a,r)=>a+(numOrNull(r.Leads)||0),0);
+  const aprob = scripts.filter(s=>s.Status==='Aprobado').length;
+  const done = stories.filter(s=>DONE_STAGES.includes(s.Stage)).length;
+  const editing = stories.filter(s=>s.Stage==='Edición').length;
+  const plan = camps.find(c=>c.Offer && numOrNull(c.Budget));
+  const steps = [
+    { done: !!plan, value: plan ? 'Hecho' : (camps.length ? 'Falta definir' : 'Sin campaña'), sub: meets[0] ? 'Reunión '+fmtShort(meets[0].Date) : (plan ? 'Campaña lista' : 'Falta la reunión del mes') },
+    { done: scripts.length>0 && aprob===scripts.length && !ideas.length, value: `${aprob} de ${scripts.length}`, sub: scripts.length ? 'guiones aprobados' : 'sin guiones del mes', pct: scripts.length? aprob/scripts.length : 0 },
+    { done: stories.length>0 && done===stories.length, value: `${done} de ${stories.length}`, sub: editing ? `listas · ${editing} en edición` : 'piezas listas', pct: stories.length? done/stories.length : 0 },
+    { done: budget>0 && spend >= budget*0.95, value: `${money(spend)} de ${money(budget)}`, sub: convs ? `${convs} conversaciones` : 'pauta del mes', pct: budget? Math.min(1, spend/budget) : 0 },
+  ];
+  steps[0].pct = steps[0].done ? 1 : (camps.length||meets.length ? 0.5 : 0);
+  const current = steps.findIndex(s=>!s.done);
+  return { mi, camps, meets, scripts, stories, results, ideas, budget, spend, convs, steps, current: current===-1 ? 3 : current };
+}
+function fmtShort(d){ if(!d) return ''; const dt = new Date(d+'T00:00:00'); return dt.toLocaleDateString('es-ES',{day:'numeric', month:'short'}).replace('.',''); }
+
+/* ---------- Navegación por pasos ---------- */
+function renderNav(){
+  const nav = document.getElementById('navList');
+  const cnt = it => !it.entity ? '' : (it.entity==='scripts' ? DB.scripts.filter(inBrand).filter(x=>x.Status!=='Descartado').length : DB[it.entity].filter(inBrand).length);
+  const btn = it => `<button class="navbtn ${currentView===it.view?'active':''}" onclick="goView('${it.view}')"><span>${esc(it.label)}</span>${it.entity?`<span class="cnt">${cnt(it)}</span>`:''}</button>`;
+  nav.innerHTML = btn({view:'desk', label:'El mes'})
+    + NAV_GROUPS.map(g=>{ const s = STEPS[g.step-1]; const on = stepOfView(currentView)===s;
+        return `<div class="navgroup ${on?'on':''}"><div class="navstep"><span class="stepdot" style="background:${s.color}">${s.n}</span>${esc(s.name)}</div>${g.items.map(btn).join('')}</div>`; }).join('')
+    + `<div class="navgroup"><button class="navbtn ${currentView==='brands'?'active':''}" onclick="goView('brands')"><span>Clientes</span><span class="cnt">${DB.brands.length}</span></button></div>`;
+}
+function stepBar(){
+  const s = stepOfView(currentView); if(!s) return '';
+  const next = STEPS[s.n];
+  return `<nav class="stepbar" aria-label="Pasos del mes">${STEPS.map(x=>`<button class="stepchip ${x.n===s.n?'on':''}" style="--c:${x.color};--t:${x.tint}" onclick="goView('${x.views[0]}')" ${x.n===s.n?'aria-current="step"':''}><span class="stepdot" style="background:${x.color}">${x.n}</span>${esc(x.name)}</button>`).join('<span class="steparrow" aria-hidden="true"></span>')}
+    <button class="btn secondary small stepnext" onclick="${next?`goView('${next.views[0]}')`:`goView('desk')`}">${next?`Sigue: ${esc(next.name)}`:'Volver al mes'}<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button></nav>`;
+}
+
+/* ---------- El mes (Inicio) ---------- */
+function calEvents(md){
+  const ev = {};
+  const add = (d, o) => { if(!d || !inMonthDate(d, md.mi)) return; (ev[d] = ev[d] || []).push(o); };
+  md.meets.forEach(x => add(x.Date, {t: x.Title||'Reunión', s:1, open:`openModal('meetings','${x.id}')`}));
+  DB.campaigns.filter(inBrand).forEach(c => { add(c.StartDate, {t:'Empieza: '+(c.Campaign||'campaña'), s:1, open:`openModal('campaigns','${c.id}')`}); if(c.EndDate && c.EndDate!==c.StartDate) add(c.EndDate, {t:'Termina: '+(c.Campaign||'campaña'), s:1, open:`openModal('campaigns','${c.id}')`}); });
+  DB.stories.filter(inBrand).forEach(s => {
+    const fin = DONE_STAGES.includes(s.Stage);
+    if(s.DueDate) add(s.DueDate, {t:(s.Story||'Pieza')+' · '+(s.Stage||''), s:3, done: fin, late: isOverdue(s), open:`openModal('stories','${s.id}')`});
+    if(s.PublishDate && s.PublishDate!==s.DueDate) add(s.PublishDate, {t:'Publicar: '+(s.Story||'pieza'), s: s.Stage==='Publicada'?4:3, done: s.Stage==='Publicada', open:`openModal('stories','${s.id}')`});
+  });
+  return ev;
+}
+function viewMonth(){
+  if(!DB.brands.length) return `<div class="viewhead"><div><h2>Bienvenido</h2><p class="sub">Crea tu primer cliente para empezar a organizar su mes.</p></div><button class="btn" onclick="openModal('brands')">+ Nuevo cliente</button></div>`;
+  const md = monthData(), mi = md.mi, ev = calEvents(md);
+  const firstDow = (new Date(mi.y, mi.m, 1).getDay()+6)%7; // lunes = 0
+  const cells = [];
+  for(let i=0;i<firstDow;i++) cells.push('');
+  for(let d=1; d<=mi.last; d++) cells.push(ymdOf(mi.y, mi.m, d));
+  while(cells.length%7) cells.push('');
+  const t = today();
+  const camp = md.camps[0];
+  const brand = byId('brands', currentBrand);
+  const stepCards = STEPS.map((s,i)=>{ const st = md.steps[i]; const cur = i===md.current;
+    return `<button class="stepcard ${cur?'cur':''} ${st.done?'done':''}" style="--c:${s.color};--t:${s.tint}" onclick="goView('${s.views[0]}')">
+      <span class="dome" aria-hidden="true"><span style="width:${Math.round((st.pct||0)*100)}%"></span></span>
+      <span class="sc-txt"><strong>${s.n} ${esc(s.name)}${cur?' · ahora':''}</strong><span>${esc(st.value)} · ${esc(st.sub)}</span></span></button>`; }).join('');
+  const cal = `<div class="cal" role="grid" aria-label="Calendario de ${esc(mi.label)}">
+    <div class="cal-h" role="row">${['Lun','Mar','Mié','Jue','Vie','Sáb','Dom'].map(d=>`<span role="columnheader">${d}</span>`).join('')}</div>
+    <div class="cal-g">${cells.map(iso=>{ if(!iso) return '<div class="cal-c out" aria-hidden="true"></div>';
+      const list = ev[iso]||[]; const day = +iso.slice(8);
+      return `<div class="cal-c ${iso===t?'today':''} ${iso===selDay?'sel':''}" role="gridcell"><button class="cal-d" onclick="pickDay('${iso}')" aria-label="Ver el ${day}">${day}</button>
+        ${list.slice(0,3).map(e=>`<button class="ev s${e.s} ${e.done?'done':''} ${e.late?'late':''}" onclick="${e.open}" title="${esc(e.t)}">${esc(e.t)}</button>`).join('')}
+        ${list.length>3?`<button class="ev more" onclick="pickDay('${iso}')">+${list.length-3} más</button>`:''}</div>`; }).join('')}</div></div>`;
+  const side = selDay ? dayPanel(selDay, ev[selDay]||[]) : todayPanel(camp);
+  return `<div class="monthhead">
+      <div><h2>${esc(mi.label)}</h2><p class="sub">${esc(brand?brand.Name:'')}${camp?` · ${esc(camp.Campaign)}`:''}${md.budget?` · pauta ${money(md.budget)}`:''} · vas en el paso ${md.current+1}: ${esc(STEPS[md.current].name)}</p></div>
+      <div class="monthnav"><button class="iconbtn" onclick="shiftMonth(-1)" aria-label="Mes anterior"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button><button class="btn secondary small" onclick="monthCursor=new Date();monthCursor.setDate(1);selDay='';renderApp()">Hoy</button><button class="iconbtn" onclick="shiftMonth(1)" aria-label="Mes siguiente"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button></div>
+    </div>
+    <div class="steprow">${stepCards}</div>
+    <div class="monthgrid"><section class="monthcal">${cal}</section><aside class="monthside">${side}</aside></div>`;
+}
+function todayPanel(camp){
+  const acts = suggestedActions();
+  return `<section class="panel hoy"><h3>Hoy</h3>
+    ${acts.map((a,i)=>`<div class="hoyrow"><span class="hoynum">${i+1}</span><div><p>${esc(a.text)}</p><button class="btn ${i===0?'':'secondary'} small" onclick="${a.action}">${esc(a.label)}</button></div></div>`).join('')}
+  </section>
+  ${camp && camp.Offer ? `<section class="panel promos"><h3>Promos del mes</h3><p>${esc(camp.Offer).replace(/ · /g,'<br>')}</p><button class="linkbtn" onclick="openModal('campaigns','${camp.id}')">Editar campaña</button></section>` : `<section class="panel promos empty-promos"><h3>Sin campaña este mes</h3><p>Define la promo y la pauta en el paso 1.</p><button class="btn small" onclick="goView('plan')">Ir a Planear</button></section>`}`;
+}
+function dayPanel(iso, list){
+  return `<section class="panel daypanel"><div class="dayhead"><h3>${esc(new Date(iso+'T00:00:00').toLocaleDateString('es-ES',{weekday:'long', day:'numeric', month:'long'}))}</h3><button class="linkbtn" onclick="pickDay('${iso}')">Volver a Hoy</button></div>
+    ${list.length ? list.map(e=>`<button class="dayitem s${e.s} ${e.done?'done':''}" onclick="${e.open}"><span class="stepdot" style="background:${STEPS[e.s-1].color}">${e.s}</span><span>${esc(e.t)}</span></button>`).join('') : '<p class="empty">Nada para este día.</p>'}
+    <div class="dayadd"><button class="btn secondary small" onclick="openModal('stories',null,{DueDate:'${iso}',Stage:'Idea'})">+ Pieza para este día</button><button class="btn secondary small" onclick="openModal('meetings',null,{Date:'${iso}'})">+ Reunión</button></div>
+  </section>`;
+}
+
+/* ---------- Paso 1: Plan del mes ---------- */
+function viewPlan(){
+  if(!DB.brands.length) return viewMonth();
+  const md = monthData(), mi = md.mi, camp = md.camps[0], meet = md.meets[0];
+  const b = byId('brands', currentBrand) || {};
+  const missing = [];
+  if(!camp) missing.push('la campaña'); else { if(!camp.Offer) missing.push('la promo'); if(!numOrNull(camp.Budget)) missing.push('la pauta'); }
+  if(!meet) missing.push('la reunión');
+  const ideas = md.ideas.slice().sort((a,c)=>(c.CapturedOn||'').localeCompare(a.CapturedOn||''));
+  return `<div class="viewhead"><div><h2>Plan de ${esc(mi.monthName)}</h2><p class="sub">Anota lo que dice el cliente, decide el plan del mes y manda las ideas a guion.</p></div>
+    ${missing.length?`<span class="pill warn">Falta: ${esc(missing.join(', '))}</span>`:`<span class="pill ok">Plan completo</span>`}</div>
+  <div class="plangrid">
+    <section class="panel">
+      <div class="panelhead"><h3>Ideas y comentarios</h3><span class="muted">${ideas.length} por usar</span></div>
+      <p class="muted" style="margin:0 0 12px;">Lo que cuenta el cliente sirve de contexto: se usa de fondo en los anuncios. Pásalo a guion solo si de verdad es un tema de video.</p>
+      <form class="quickidea" onsubmit="event.preventDefault();quickAddIdea(this)">
+        <label>Qué dijeron o qué viste<input name="t" required placeholder="Ej.: «¿Cuánto me dura?»" autocomplete="off"></label>
+        <label>De dónde salió<select name="src"><option>Reunión con el cliente</option><option>WhatsApp</option><option>Comentario en redes</option><option>Resultados de Meta</option><option>Idea del equipo</option></select></label>
+        <button class="btn" type="submit">Guardar</button>
+      </form>
+      <div class="idealist">${ideas.length ? ideas.map(s=>`<div class="idearow">
+          <button class="ideatxt" onclick="openModal('signals','${s.id}')"><strong>${esc(s.Signal)}</strong><span>${esc([s.Source, s.CapturedOn?fmtShort(s.CapturedOn):''].filter(Boolean).join(' · '))}</span></button>
+          <button class="btn small" onclick="ideaToContext('${s.id}')">Guardar como contexto</button>
+          <button class="btn secondary small" onclick="ideaToScript('${s.id}')">Pasar a guion</button>
+          <button class="linkbtn" onclick="quickSignalStatus('${s.id}','Archivada')">Descartar</button></div>`).join('')
+        : '<p class="empty">No hay ideas por usar. Anota lo que te dijeron en la reunión o por WhatsApp.</p>'}</div>
+    </section>
+    <div class="planside">
+      <section class="panel">
+        <div class="panelhead"><h3>Campaña del mes</h3>${camp?`<button class="linkbtn" onclick="openModal('campaigns','${camp.id}')">Editar</button>`:''}</div>
+        ${camp ? `<dl class="facts"><dt>Campaña</dt><dd>${esc(camp.Campaign)}</dd><dt>Promo</dt><dd>${esc(camp.Offer||'—')}</dd><dt>Pauta</dt><dd>${camp.Budget?money(camp.Budget):'—'}</dd><dt>Fechas</dt><dd>${camp.StartDate?fmtShort(camp.StartDate):'—'} al ${camp.EndDate?fmtShort(camp.EndDate):'—'}</dd></dl>`
+          : `<p class="empty">Todavía no hay campaña para ${esc(mi.monthName)}.</p><button class="btn small" onclick="openModal('campaigns',null,{StartDate:'${mi.mStart}',EndDate:'${mi.mEnd}',Status:'Planeando'})">+ Crear la campaña del mes</button>`}
+      </section>
+      <section class="panel">
+        <div class="panelhead"><h3>Reunión del mes</h3>${meet?`<button class="linkbtn" onclick="openModal('meetings','${meet.id}')">Editar</button>`:''}</div>
+        ${meet ? `<p class="muted">${fmtShort(meet.Date)} · ${esc(meet.Title||'')}</p>${meet.Agreements?`<div class="pre">${esc(meet.Agreements)}</div>`:'<p class="empty">Sin acuerdos anotados.</p>'}`
+          : `<p class="empty">No hay reunión registrada este mes.</p><button class="btn small" onclick="openModal('meetings',null,{Date:'${today()}'})">+ Registrar reunión</button>`}
+      </section>
+      <section class="panel">
+        <div class="panelhead"><h3>Ficha del cliente</h3><button class="linkbtn" onclick="goView('brandProfile')">Abrir</button></div>
+        ${b.Context?`<div class="pre" style="margin-bottom:10px;"><strong>Contexto para los anuncios</strong>\n${esc(b.Context)}</div>`:''}
+        <dl class="facts">${b.ProblemWords?`<dt>Lo que preguntan</dt><dd>${esc(b.ProblemWords)}</dd>`:''}${b.MustNotClaim?`<dt>No decir</dt><dd>${esc(b.MustNotClaim)}</dd>`:''}${b.P_Approval?`<dt>Aprueba</dt><dd>${esc(b.P_Approval)}</dd>`:''}</dl>
+      </section>
+    </div>
+  </div>`;
+}
+function ideaToContext(id){
+  const sig = byId('signals', id); if(!sig) return;
+  const b = byId('brands', sig.BrandId || currentBrand); if(!b) return;
+  const line = `• ${sig.Signal}${sig.Source ? ' ('+sig.Source+(sig.CapturedOn?', '+fmtShort(sig.CapturedOn):'')+')' : ''}`;
+  b.Context = ((b.Context||'').trim() + '\n' + line).trim();
+  sig.Status = 'Moldeada';
+  persistDB(); renderApp();
+}
+function quickAddIdea(form){
+  const t = (form.t.value||'').trim(); if(!t) return;
+  DB.signals.unshift({ id: uid('signals'), Signal: t, BrandId: currentBrand, Source: form.src.value, CapturedOn: today(), Status: 'Nueva' });
+  persistDB(); renderApp();
+  const f = document.querySelector('.quickidea input[name=t]'); if(f) f.focus();
+}
+
+/* ---------- Modo prueba (archivo descargable) ---------- */
+const PRUEBA = !!window.__NAF_PRUEBA;
+if(PRUEBA){ cloudSchedulePush = function(){}; }
+
 /* ======================= INIT ======================= */
 (async function init(){
   try{
-    await loadAll();
-    await cloudBoot();
+    { const hv = (location.hash.match(/v=([A-Za-z]+)/)||[])[1]; if(hv) currentView = hv; }
+    if(PRUEBA){ DB = Object.assign(DB, JSON.parse(JSON.stringify(window.__NAF_PRUEBA.DB||{}))); }
+    else { await loadAll(); await cloudBoot(); }
     renderApp();
   }catch(e){
     showErrorBanner('No se pudo iniciar: '+(e&&e.message?e.message:e));
